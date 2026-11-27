@@ -91,12 +91,12 @@
           <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
           <div class="row-between">
             <span></span>
-            <a href="https://api.aaronalphax.com/sign-in?redirect=%2Fdashboard%2Foverview">Forgot password?</a>
+            <a href="/sign-in?redirect=%2Fdashboard%2Foverview">Forgot password?</a>
           </div>
           <button id="signin-btn" class="btn" type="submit">Sign in</button>
           <p id="login-error" class="error" role="alert"></p>
         </form>
-        <p class="fine">Prefer the platform page? <a href="https://api.aaronalphax.com/sign-in?redirect=%2Fdashboard%2Foverview">Go to the platform sign-in page</a></p>
+        <p class="fine">Prefer the platform page? <a href="/sign-in?redirect=%2Fdashboard%2Foverview">Go to the platform sign-in page</a></p>
       </div>
 
       <div id="panel-register" class="panel">
@@ -110,13 +110,13 @@
 
   <footer>
     Nanhai Data Port &middot; Shenzhen Lingyue Technology Co., Ltd.<br>
-    Platform: <a href="https://api.aaronalphax.com/dashboard/overview">api.aaronalphax.com/dashboard/overview</a>
+    Platform: <a href="/dashboard/overview">aaronalphax.com/dashboard/overview</a>
     &nbsp;&middot;&nbsp; <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a>
   </footer>
 
 <script>
-  var PLATFORM_LOGIN = "https://api.aaronalphax.com/api/user/login";
-  var PLATFORM_DASHBOARD = "https://api.aaronalphax.com/dashboard/overview";
+  var PLATFORM_LOGIN = "/api/user/login";
+  var PLATFORM_DASHBOARD = "/dashboard/overview";
 
   function showPanel(which){
     document.getElementById("panel-signin").classList.toggle("active", which === "signin");
