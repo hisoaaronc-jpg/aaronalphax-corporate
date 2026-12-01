@@ -3,7 +3,7 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "/sign-in?redirect=%2Fdashboard%2Foverview",
+      "destination": "/pricing",
       "permanent": false
     }
   ],
