@@ -1,0 +1,122 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: '南海数港 · 词元交易所——一个港，管获客，也管算力',
+  ignoreTitleTemplate: true,
+  description:
+    '南海数港 · 词元交易所，一个品牌两条线：AI 获客系统帮你把客户带进来，词元交易所供你的 AI 天天干活。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="南海数港 · 词元交易所"
+    actions={[
+      { variant: 'primary', text: '看获客系统', href: '/zh/systems', icon: 'tabler:radar' },
+      { text: '看词元交易所', href: '/zh/token', icon: 'tabler:route' },
+    ]}
+  >
+    <Fragment slot="title">
+      一个港，管<span class="text-accent dark:text-white">获客</span>，也管算力。
+    </Fragment>
+    <Fragment slot="subtitle">
+      系统帮你把客户带进来，token 供你的 AI 天天干活。两条线一个品牌——可以单用，更可以组合：我们交付的每一套系统，
+      出厂就跑在自家的 token 通道上。
+    </Fragment>
+  </Hero>
+
+  <Stats
+    stats={[
+      { amount: 134, title: '个模型，一个端点全调通' },
+      { amount: 12, title: '家模型厂商聚合接入' },
+      { amount: 3149, title: '条首个品类现成名单池，随系统交付' },
+      { amount: '24/7', title: 'AI 客服在线：聊、评级、转人工' },
+    ]}
+  />
+
+  <Features2
+    id="doors"
+    tagline="两条线，一个港"
+    title="两扇门，单用组合都行"
+    subtitle="每条线都能独立成立。合在一起更顺：系统负责找客户、伺候客户，通道负责让 AI 一直跑——用量就从同一个港里过。"
+    columns={2}
+    items={[
+      {
+        title: 'AI 获客系统',
+        description:
+          '会自己找客户、自己聊客户的 AI 获客系统。从提单、注册库与社群活人信号里找真实买家；AI 24 小时聊、评级、转人工。买断部署在你自己服务器，名单是你的资产。',
+        icon: 'tabler:radar',
+        callToAction: { text: '看系统与价格', href: '/zh/systems' },
+      },
+      {
+        title: '词元交易所',
+        description:
+          '一个 key，调全部主流模型。OpenAI 兼容端点，改一行地址即接入；按量计费，用多少算多少。我们的获客系统出厂就跑在这条通道上——自用验证过的，才卖给你。',
+        icon: 'tabler:route',
+        callToAction: { text: '看通道与开通方式', href: '/zh/token' },
+      },
+    ]}
+  />
+
+  <Features
+    id="moat"
+    tagline="港主模式"
+    title="为什么是港，不是又一个 SaaS"
+    subtitle="港是我们建的，航道是我们开的。你把生意停进来——资产始终在你那边。"
+    columns={3}
+    items={[
+      {
+        title: '数据私有，名单归你',
+        description:
+          '系统买断、部署在你自己的服务器。名单是你的资产，不回流、不转卖给你的同行。大厂卖的是共享库，人人买到同一批名单；我们的结构决定了我们做不到这一点。',
+        icon: 'tabler:lock',
+      },
+      {
+        title: '一个品类做穿',
+        description:
+          '不做全行业浅数据。一次做深一个品类——它的采购信号、术语、群组地图与认证门道——跑通了，再把打法复制到下一个品类。',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: '全闭环，不只卖名单',
+        description:
+          '发现→验真→补全→AI 对话→评级→转人工，整条闭环装进一个买断产品。同行大多只卖数据或只卖工具，我们卖的是能直接干活的整套。',
+        icon: 'tabler:refresh',
+      },
+    ]}
+  />
+
+  <Steps
+    title="靠岸三步"
+    items={[
+      {
+        title: '第一步：<span class="font-medium">联系我们</span>',
+        description: '一次沟通说清你要什么——获客系统、token 通道，还是两样都要。账号人工开通，配置从第一天就贴合你的生意。',
+        icon: 'tabler:message-circle',
+      },
+      {
+        title: '第二步：<span class="font-medium">部署 / 开户</span>',
+        description: '系统按你的品类配置好、部署到你的服务器；token 账号开好 key 与额度。没有自助迷宫，没有隐藏档位。',
+        icon: 'tabler:anchor',
+      },
+      {
+        title: '第三步：<span class="font-medium">开始跑</span>',
+        description: '系统开始找客户、聊客户；key 开始调模型。用量按天计量，流过港的每一笔都看得见。',
+        icon: 'tabler:sailboat',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="靠一次岸，天天跑。"
+    subtitle="告诉我们你要哪条线——系统、token，或者两样都要——我们给你开对门。"
+    actions={[{ variant: 'primary', text: '联系与开通', href: '/zh/contact', icon: 'tabler:arrow-right' }]}
+  />
+</Layout>

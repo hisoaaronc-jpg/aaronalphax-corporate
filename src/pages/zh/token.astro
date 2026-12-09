@@ -1,0 +1,131 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: '词元交易所——一个 key，调全部主流模型',
+  description:
+    '南海数港词元交易所：一个 OpenAI 兼容端点调全部主流模型，按量计费。账号人工开通——先联系申请。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="词元交易所 · 门 A"
+    actions={[
+      { variant: 'primary', text: '申请开户', href: '/zh/contact', icon: 'tabler:key' },
+      { text: '计费怎么算', href: '#billing' },
+    ]}
+  >
+    <Fragment slot="title">
+      一个 key，<span class="text-accent dark:text-white">调全部主流模型。</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      OpenAI 兼容端点，改一行地址，就能用一个 key 调全部主流模型。按量计费，用多少算多少。
+      我们的获客系统出厂就跑在这条通道上——自用验证过的，才卖给你。
+    </Fragment>
+  </Hero>
+
+  <Stats
+    stats={[
+      { amount: 134, title: '个模型，一个端点可达' },
+      { amount: 12, title: '家模型厂商聚合' },
+      { amount: 1, title: '行代码切换——只改 base URL' },
+      { amount: '24/7', title: '自家系统天天跑的同一条通道' },
+    ]}
+  />
+
+  <Features
+    id="mechanism"
+    tagline="通道机制"
+    title="一条通道，三重保证"
+    columns={3}
+    items={[
+      {
+        title: '聚合路由',
+        description: '一个 key 调全部主流模型家族。换模型只改名字，不用每换一家厂商就重接一套 API。',
+        icon: 'tabler:route',
+      },
+      {
+        title: '多供应商冗余',
+        description: '通道背后是多家上游供应商，单家出故障不拖停你的产品。同一套配置每天扛着我们自家生产系统在跑。',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '用量看得见',
+        description: '调用与花费按 key 计量。流过港的每一笔都清楚——没有席位捆绑，没有不透明的档位。',
+        icon: 'tabler:chart-bar',
+      },
+    ]}
+  />
+
+  <Steps
+    title="开通三步"
+    subtitle="目前账号人工开通，暂未开放自助注册。这是有意的：额度和路由按你的用途设，不套通用档位。"
+    items={[
+      {
+        title: '第一步：<span class="font-medium">联系申请</span>',
+        description: '告诉我们你在做什么、预计调哪些模型。',
+        icon: 'tabler:message-circle',
+      },
+      {
+        title: '第二步：<span class="font-medium">拿 key</span>',
+        description: '我们给你开户、发 API key，额度按你的负载设好。',
+        icon: 'tabler:key',
+      },
+      {
+        title: '第三步：<span class="font-medium">改一行接入</span>',
+        description: '把 OpenAI 兼容客户端的 base URL 指过来，代码不动，开始调用。',
+        icon: 'tabler:code',
+      },
+    ]}
+  />
+
+  <FAQs
+    id="billing"
+    tagline="计费，明码"
+    title="计费怎么算"
+    subtitle="token 生意靠计费透明立身。以下是我们的计费原则；具体费率在开户报价时书面确认，你再开始调用。"
+    items={[
+      {
+        title: '怎么收费？',
+        description: '按量：按你 key 实际消耗的 token 逐次计量。没有订阅费、没有席位费——不调用，不花钱。',
+      },
+      {
+        title: '平台的钱赚在哪？',
+        description: '赚在通道本身：报价上的费率就是你付的费率，对着上游模型价格定。数字在第一次调用之前就谈定，不会出现在账单上才发现。',
+      },
+      {
+        title: '失败的请求计费吗？',
+        description: '我们这边失败的调用不按成功用量计量。你的用量视图里只有真正交付成功的部分。',
+      },
+      {
+        title: '怎么付款？',
+        description: '付款方式在开户时确认，统一以联系页口径为准——全站收款口径只在那一页维护。',
+      },
+      {
+        title: '能开票吗？',
+        description: '开户时提出——开票方式取决于你的主体，开通前书面确认。',
+      },
+      {
+        title: '有自助控制台吗？',
+        description:
+          '控制台在平台子域名上、正在恢复上线；恢复前开户与账户变更都直接找我们办。下面按钮是去申请开户——不会把你带到一个打不开的页面。',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="离全部模型，只差一个 key。"
+    subtitle="控制台恢复中——眼下账号人工开通，一般一个工作日内办好。"
+    actions={[
+      { variant: 'primary', text: '申请开户', href: '/zh/contact', icon: 'tabler:arrow-right' },
+      { text: '做工厂的？看获客系统', href: '/zh/systems' },
+    ]}
+  />
+</Layout>

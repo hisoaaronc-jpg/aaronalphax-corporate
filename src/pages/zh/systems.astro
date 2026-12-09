@@ -1,0 +1,186 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'AI 获客系统——潮信 TideSignal 与 TentReach',
+  description:
+    '会自己找客户、自己聊客户的 AI 获客系统：找真实海外买家、24 小时聊与评级、转人工。买断部署在你自己服务器，名单是你的资产。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="获客系统 · 门 B"
+    actions={[
+      { variant: 'primary', text: '打开潮信工作台', href: 'https://leadreach-roan.vercel.app', icon: 'tabler:radar' },
+      { text: '先联系我们', href: '/zh/contact' },
+    ]}
+    image={{ src: '~/assets/images/workbench.png', alt: 'TentReach 工作台——AI 对话、评级与移交' }}
+  >
+    <Fragment slot="title">
+      会自己找客户、<span class="text-accent dark:text-white">自己聊客户</span>的 AI 获客系统。
+    </Fragment>
+    <Fragment slot="subtitle">
+      潮信 TideSignal 是通用版：行业配置一次，系统就从提单、企业注册库、地图与目录里拉真实买家——
+      然后 AI 24 小时接着聊、评级，把高意向的交到你团队手上。
+    </Fragment>
+  </Hero>
+
+  <Features
+    id="pillars"
+    tagline="三根支柱"
+    title="为真做外贸的人造，不是演示品"
+    columns={3}
+    items={[
+      {
+        title: '一个品类做穿',
+        description: '系统按你的品类配置——采购信号、行业术语、买家画像与认证要求——不是拿共享数据库全行业乱撒。',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'AI 自己聊、评级、转人工',
+        description:
+          'AI 客服 24 小时在线：自然地聊，把五件事问清（品类、数量、市场、认证、交期），按 A/B/C 评级，意向一真立刻转人工。',
+        icon: 'tabler:messages',
+      },
+      {
+        title: '名单是你的资产',
+        description: '买断、部署在你自己服务器。名单池是你的资产，永不回流、永不转卖给你的同行。',
+        icon: 'tabler:lock',
+      },
+    ]}
+  />
+
+  <Content
+    id="loop"
+    tagline="闭环"
+    title="从原始数据到评好级的买家，一套系统走完"
+    subtitle="发现（提单＋注册库＋地图＋目录，外加社群里的活人需求信号）→验真→补全→AI 对话→评级→转人工。社群信号是活人的真实需求、不是底册数据；它作为支线接入，碰不到验真过的核心池。"
+    items={[
+      { title: '来源真实可核', description: '每条线索都带来源链接，当场可查。' },
+      { title: '先验真再计数', description: '新批次自动跑注册库与税号核验（GLEIF / VIES）。' },
+      { title: '付费数据自备 key', description: '海关档案、联系人补全等付费源用你自己的 API key——费用走你的账，不经过我们。' },
+    ]}
+    image={{ src: '~/assets/images/ai-brain.png', alt: 'AI 大脑三轮真实模型对话验证记录' }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">卖的不是名单，是整套在干活的闭环。</h3>
+      别人卖你一堆表格行。这套系统交付之后还在干活：新线索持续进来，AI 一直在聊，你的团队只花时间在真正要下单的买家身上。
+    </Fragment>
+  </Content>
+
+  <Pricing
+    id="pricing"
+    tagline="价格"
+    title="TentReach——帐篷户外版"
+    subtitle="第一个做穿的品类。买断价，部署在你的服务器。通用版潮信按行业配置报价，联系我们。"
+    prices={[
+      {
+        title: '首单',
+        subtitle: '首次部署，整套系统',
+        price: '¥12,000',
+        period: '一次性买断',
+        items: [
+          { description: '随系统交付 3,149 条品类现成名单池' },
+          { description: 'AI 客服：聊、评级、转人工，24 小时' },
+          { description: '部署在你的服务器，数据归你' },
+          { description: '团队共用一套，业务员协同跟进' },
+        ],
+        callToAction: { text: '从首单开始', href: '/zh/contact' },
+      },
+      {
+        title: '标准版',
+        subtitle: '买断，标准配置',
+        price: '¥19,800',
+        period: '一次性买断',
+        items: [
+          { description: '含首单全部内容' },
+          { description: '按你的工厂实际调品类配置' },
+          { description: '第三方数据层接好（用你的 key）' },
+          { description: '团队上手培训' },
+        ],
+        callToAction: { text: '选标准版', href: '/zh/contact' },
+        hasRibbon: true,
+        ribbonTitle: '标准',
+      },
+      {
+        title: '旗舰版',
+        subtitle: '买断，全配置',
+        price: '¥29,800',
+        period: '一次性买断',
+        items: [
+          { description: '含标准版全部内容' },
+          { description: '含社群活人信号支线' },
+          { description: '优先配置与培训' },
+          { description: '含首年服务费' },
+        ],
+        callToAction: { text: '选旗舰版', href: '/zh/contact' },
+      },
+    ]}
+  />
+
+  <Features
+    id="extras"
+    title="同港其他泊位"
+    subtitle="同一套规矩：买断、部署在你这边。"
+    columns={2}
+    items={[
+      {
+        title: '制造业 AI 员工两件套——¥39,800',
+        description: '给制造工厂的 AI 员工系统（系统＋老板工作法手册），部署在你自己服务器，50/30/20 分期付款。样板部署 ¥29,800。',
+        icon: 'tabler:building-factory',
+      },
+      {
+        title: '泊位费——年服务费 ¥3,800／代运营 ¥1,800 每月',
+        description: '年服务费保系统更新；代运营是我们替你把整套循环跑起来。都是可选项，不买系统照样永久能用。',
+        icon: 'tabler:anchor',
+      },
+    ]}
+  />
+
+  <FAQs
+    id="trial"
+    tagline="试用"
+    title="先开工作台试试"
+    subtitle="试用走带密钥链接：从你首次打开起算 72 小时，按浏览器计。找我们拿密钥——已经有密钥的直接打开工作台。"
+    items={[
+      {
+        title: '数据从哪来？',
+        description:
+          '公开可查的来源：提单、企业注册库（GLEIF）、欧盟税号库（VIES）、地图与目录——支线再加社群里的活人需求帖。每条线索保留来源链接。',
+      },
+      {
+        title: '名单归谁？',
+        description: '归你。系统买断、部署在你的服务器；名单池是你的资产，永不回流、不进任何共享库。',
+      },
+      {
+        title: '要不要自己备 API key？',
+        description:
+          '付费第三方数据（海关档案、联系人补全）需要——你直接向服务商注册付费，费用和数据都在你的账户里。基础系统不依赖它们也能跑。',
+      },
+      {
+        title: '在国内能打开吗？',
+        description: '试用版跑在海外托管，国内无合适网络可能打不开或很慢。付费部署装在你自己的服务器，不存在这个问题。',
+      },
+      {
+        title: '交付后谁管售后？',
+        description: '我们管——年服务费 ¥3,800 保更新；代运营 ¥1,800/月是我们替你跑。买断本身永久有效。',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="你的买家已经在外面了。"
+    subtitle="告诉我们你的品类。系统按品类配置——第一批线索来自真实贸易数据，不是从别人手里租来的名单。"
+    actions={[
+      { variant: 'primary', text: '拿试用密钥', href: '/zh/contact', icon: 'tabler:key' },
+      { text: '打开工作台', href: 'https://leadreach-roan.vercel.app' },
+    ]}
+  />
+</Layout>

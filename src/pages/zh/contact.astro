@@ -1,0 +1,81 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import { CONTACT } from '~/site-nav';
+
+const metadata = {
+  title: '联系与开通',
+  description: '南海数港 · 词元交易所全站唯一的联系与收款口径：系统试用、token 开户与付款方式都在这一页。',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="联系"
+    title="一个港，一个前台"
+    subtitle="两条线的联系方式与收款口径只在这一页维护——不在这页上的，就不是官方口径。"
+  />
+
+  <Features2
+    title="联系我们"
+    columns={3}
+    items={[
+      {
+        title: 'WhatsApp',
+        description: `试用与开通最快走这里。${CONTACT.phoneDisplay}，点开就聊。`,
+        icon: 'tabler:brand-whatsapp',
+        callToAction: { text: 'WhatsApp 聊', href: CONTACT.whatsapp, target: '_blank' },
+      },
+      {
+        title: '电话',
+        description: `${CONTACT.phoneDisplay}（中国）。工作时间内接听；其他时间请走 WhatsApp。`,
+        icon: 'tabler:phone',
+        callToAction: { text: '拨打', href: CONTACT.phoneHref },
+      },
+      {
+        title: '邮箱',
+        description: `${CONTACT.email}——报价、开票与需要留痕的事走这里。`,
+        icon: 'tabler:mail',
+        callToAction: { text: '写邮件', href: `mailto:${CONTACT.email}` },
+      },
+    ]}
+  />
+
+  <Features
+    title="开通怎么办"
+    columns={2}
+    items={[
+      {
+        title: '获客系统——试用与部署',
+        description:
+          '告诉我们你的品类与工厂基本情况。我们发带密钥的试用链接（首次打开起算 72 小时），你确认后把买断系统部署到你的服务器。首单 ¥12,000；适用分期的按 50/30/20 走。',
+        icon: 'tabler:radar',
+      },
+      {
+        title: '词元交易所——开户',
+        description: '告诉我们你在做什么、预计调哪些模型。我们人工开户、设好 key 与额度，费率在第一次调用前书面确认。',
+        icon: 'tabler:key',
+      },
+    ]}
+  />
+
+  <Features2
+    title="收款口径"
+    subtitle="全站唯一出处。付款细节以你的报价单/账单为准——不要向其他任何地方出现的账号付款。"
+    columns={2}
+    items={[
+      {
+        title: '国内（人民币）',
+        description: '微信、支付宝或对公转账。付款细节随报价单一并发你；系统部署按约定节点付款。',
+        icon: 'tabler:building-bank',
+      },
+      {
+        title: '国际',
+        description: '可用通道时有变化，开户时书面确认后再付款。报价单上没确认的通道，不要用。',
+        icon: 'tabler:world',
+      },
+    ]}
+  />
+</Layout>

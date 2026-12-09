@@ -1,0 +1,127 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Nanhai Data Port · Token Exchange — One port for AI customers and AI compute',
+  ignoreTitleTemplate: true,
+  description:
+    'Nanhai Data Port · Token Exchange runs two lines under one brand: AI lead-gen systems that find your buyers and talk to them, and a multi-model token exchange that powers the work.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Nanhai Data Port · Token Exchange"
+    actions={[
+      { variant: 'primary', text: 'See the systems', href: '/systems', icon: 'tabler:radar' },
+      { text: 'Explore the Token Exchange', href: '/token', icon: 'tabler:route' },
+    ]}
+  >
+    <Fragment slot="title">
+      One port for <span class="text-accent dark:text-white">AI customers</span> and AI compute.
+    </Fragment>
+    <Fragment slot="subtitle">
+      Systems that bring you buyers. Tokens that power the work. Two lines, one brand — use either, or berth them
+      together: every system we ship runs on our own token channel out of the box.
+    </Fragment>
+  </Hero>
+
+  <Stats
+    stats={[
+      { amount: 134, title: 'AI models on one endpoint' },
+      { amount: 12, title: 'model providers aggregated' },
+      { amount: 3149, title: 'leads in the first category pool, delivered with the system' },
+      { amount: '24/7', title: 'AI customer service — chats, grades, hands off' },
+    ]}
+  />
+
+  <Features2
+    id="doors"
+    tagline="Two lines, one port"
+    title="Pick a door — or use both"
+    subtitle="Each line stands on its own. Together they compound: the systems find and serve your customers, the channel keeps their AI running — and usage flows through the same port."
+    columns={2}
+    items={[
+      {
+        title: 'AI Lead-Gen Systems',
+        description:
+          'AI lead-gen systems that find your buyers — and talk to them. Real buyers from trade & registry data, plus live demand signals from social groups. The AI chats, grades and hands off to your team, 24/7. Deployed on your server — your lead list stays yours.',
+        icon: 'tabler:radar',
+        callToAction: { text: 'See the system', href: '/systems' },
+      },
+      {
+        title: 'Token Exchange',
+        description:
+          'One API key. Every major model. An OpenAI-compatible endpoint — change one line of code. Pay as you go, billed by usage. The same channel powers our AI systems out of the box: proven on our own products before we sell it to you.',
+        icon: 'tabler:route',
+        callToAction: { text: 'Explore the Token Exchange', href: '/token' },
+      },
+    ]}
+  />
+
+  <Features
+    id="moat"
+    tagline="The port model"
+    title="Why a port, not another SaaS"
+    subtitle="We build the port and run the channel. You berth your business here — and the assets stay on your side of the dock."
+    columns={3}
+    items={[
+      {
+        title: 'Your data stays yours',
+        description:
+          'Systems are bought out and deployed on your own server. Your lead list is your asset — never pooled, never resold to your competitors. The big platforms sell everyone the same shared database; we structurally cannot.',
+        icon: 'tabler:lock',
+      },
+      {
+        title: 'One category, done deep',
+        description:
+          'Instead of shallow data on every industry, we go deep on one category at a time — its buying signals, terminology, group maps and certification rules — then replicate the playbook to the next.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'A full loop, not a list',
+        description:
+          'Discovery → verification → enrichment → AI conversation → grading → human hand-off, inside one bought-out product. Most vendors sell you data or a tool; we sell the whole loop, working.',
+        icon: 'tabler:refresh',
+      },
+    ]}
+  />
+
+  <Steps
+    title="Three steps to berth"
+    items={[
+      {
+        title: 'Step 1: <span class="font-medium">Talk to us</span>',
+        description:
+          'One conversation to scope what you need — a lead-gen system, token access, or both. Accounts are opened manually so the setup matches your business from day one.',
+        icon: 'tabler:message-circle',
+      },
+      {
+        title: 'Step 2: <span class="font-medium">We deploy / open your account</span>',
+        description:
+          'Systems are deployed on your server with your category configured. Token accounts are provisioned with your key and limits. No self-serve maze, no surprise tiers.',
+        icon: 'tabler:anchor',
+      },
+      {
+        title: 'Step 3: <span class="font-medium">Start running</span>',
+        description:
+          'Your system starts finding and talking to buyers; your key starts calling models. Usage is metered by the day — you see exactly what flowed through the port.',
+        icon: 'tabler:sailboat',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Berth once. Run every day."
+    subtitle="Tell us which line you need — systems, tokens, or both — and we will open the right door."
+    actions={[
+      { variant: 'primary', text: 'Contact & onboarding', href: '/contact', icon: 'tabler:arrow-right' },
+    ]}
+  />
+</Layout>

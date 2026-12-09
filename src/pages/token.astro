@@ -1,0 +1,138 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Token Exchange — One API key. Every major model.',
+  description:
+    'The Nanhai Data Port token exchange: one OpenAI-compatible endpoint for every major model, pay as you go. Accounts are opened manually — onboarding is by application.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Token Exchange · 门 A"
+    actions={[
+      { variant: 'primary', text: 'Apply for an account', href: '/contact', icon: 'tabler:key' },
+      { text: 'How billing works', href: '#billing' },
+    ]}
+  >
+    <Fragment slot="title">
+      One API key. <span class="text-accent dark:text-white">Every major model.</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      An OpenAI-compatible endpoint — change one line of code and call every major model through a single key.
+      Pay as you go, billed by usage. This is the same channel our own AI systems run on, out of the box.
+    </Fragment>
+  </Hero>
+
+  <Stats
+    stats={[
+      { amount: 134, title: 'models reachable through one endpoint' },
+      { amount: 12, title: 'model providers aggregated' },
+      { amount: 1, title: 'line of code to switch — the base URL' },
+      { amount: '24/7', title: 'the channel our own systems run on' },
+    ]}
+  />
+
+  <Features
+    id="mechanism"
+    tagline="How the channel works"
+    title="One channel, three guarantees"
+    columns={3}
+    items={[
+      {
+        title: 'Aggregated routing',
+        description:
+          'One key reaches every major model family. Switch models by name, not by re-integrating a new vendor API each time your roadmap changes.',
+        icon: 'tabler:route',
+      },
+      {
+        title: 'Built on redundancy',
+        description:
+          'Multiple upstream providers sit behind the channel, so a single vendor outage does not stop your product. The same setup carries our own production systems every day.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Usage you can see',
+        description:
+          'Calls and spend are metered per key. You always know what flowed through the port — no bundled seats, no opaque tiers.',
+        icon: 'tabler:chart-bar',
+      },
+    ]}
+  />
+
+  <Steps
+    title="Three steps to open the channel"
+    subtitle="Accounts are opened manually for now — no self-serve registration yet. That is deliberate: limits and routing are set for your use case, not a generic tier."
+    items={[
+      {
+        title: 'Step 1: <span class="font-medium">Apply</span>',
+        description: 'Contact us with what you are building and the models you expect to call.',
+        icon: 'tabler:message-circle',
+      },
+      {
+        title: 'Step 2: <span class="font-medium">Get your key</span>',
+        description: 'We provision your account and API key, with limits matched to your workload.',
+        icon: 'tabler:key',
+      },
+      {
+        title: 'Step 3: <span class="font-medium">Change one line</span>',
+        description: 'Point your OpenAI-compatible client at our base URL, keep your code, start calling.',
+        icon: 'tabler:code',
+      },
+    ]}
+  />
+
+  <FAQs
+    id="billing"
+    tagline="Billing, in plain terms"
+    title="How billing works"
+    subtitle="Token businesses run on billing trust. Here are the principles we bill by; exact rates are confirmed on your account quote before you start."
+    items={[
+      {
+        title: 'How am I charged?',
+        description:
+          'By usage: tokens consumed through your key, metered per call. There is no subscription and no seat fee — if you do not call, you do not pay.',
+      },
+      {
+        title: 'Where does the platform take its cut?',
+        description:
+          'On the channel itself: the rate on your quote is the rate you pay, set against upstream model pricing. The number is agreed before your first call, not discovered on an invoice.',
+      },
+      {
+        title: 'Are failed requests billed?',
+        description:
+          'Calls that fail on our side are not metered as successful usage. Your usage view shows what was actually delivered.',
+      },
+      {
+        title: 'How do I pay?',
+        description:
+          'Payment terms are confirmed at onboarding and shown on the Contact page — the single site-wide source for payment details.',
+      },
+      {
+        title: 'Can I get an invoice?',
+        description: 'Ask at onboarding — invoicing options depend on your entity and are confirmed in writing before you start.',
+      },
+      {
+        title: 'Is there a self-serve console?',
+        description:
+          'The console exists on our platform subdomain and is being brought back online; until then, onboarding and account changes run through us directly. The button below takes you to application — not to a dead page.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="One key away from every model."
+    subtitle="Console access is being restored — accounts are opened manually in the meantime, usually within one business day."
+    actions={[
+      { variant: 'primary', text: 'Apply for an account', href: '/contact', icon: 'tabler:arrow-right' },
+      { text: 'Running a factory? See the systems', href: '/systems' },
+    ]}
+  />
+</Layout>

@@ -1,0 +1,195 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'AI Lead-Gen Systems — TideSignal & TentReach',
+  description:
+    'AI lead-gen systems that find real overseas buyers, chat and grade them 24/7, and hand off to your team. Bought out, deployed on your server — your lead list stays yours.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Systems · 门 B"
+    actions={[
+      { variant: 'primary', text: 'Open the TideSignal workbench', href: 'https://leadreach-roan.vercel.app', icon: 'tabler:radar' },
+      { text: 'Talk to us first', href: '/contact' },
+    ]}
+    image={{ src: '~/assets/images/workbench.png', alt: 'TentReach workbench — AI chat, grading and hand-off' }}
+  >
+    <Fragment slot="title">
+      AI lead-gen systems that find your buyers — <span class="text-accent dark:text-white">and talk to them.</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      TideSignal is the general-purpose edition: set your industry once, and it pulls real buyers from trade data,
+      company registries, maps and directories — then the AI chats with them around the clock, grades intent, and
+      hands the hot ones to your team.
+    </Fragment>
+  </Hero>
+
+  <Features
+    id="pillars"
+    tagline="Three pillars"
+    title="Built for exporters who sell, not for demos"
+    columns={3}
+    items={[
+      {
+        title: 'One category, done deep',
+        description:
+          'The system is configured around your category — its buying signals, terminology, buyer profiles and certification requirements — not a generic blast over a shared database.',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'AI chats, grades, hands off',
+        description:
+          'A conversational AI front desk works 24/7: it chats naturally, collects the five facts that matter (category, quantity, market, certification, timing), grades A/B/C and hands off to a human the moment intent is real.',
+        icon: 'tabler:messages',
+      },
+      {
+        title: 'Your list stays yours',
+        description:
+          'Bought out and deployed on your own server. The lead pool is your asset — it never flows back to us and is never resold to your competitors.',
+        icon: 'tabler:lock',
+      },
+    ]}
+  />
+
+  <Content
+    id="loop"
+    tagline="The loop"
+    title="From raw data to a graded buyer, in one system"
+    subtitle="Discovery (bills of lading, registries, maps, directories — plus live demand signals from social groups) → verification → enrichment → AI conversation → grading → human hand-off. Social-group signals are live human demand, not registry data; they plug in as a branch line and never touch the verified core."
+    items={[
+      { title: 'Real sources, verifiable', description: 'Every lead carries its source link — check it yourself, on the spot.' },
+      { title: 'Verified before it counts', description: 'Registry and tax-ID checks (GLEIF / VIES) run automatically on new batches.' },
+      { title: 'Bring your own keys', description: 'Paid data sources (customs profiles, contact enrichment) run on your own API keys — costs stay in your account, never ours.' },
+    ]}
+    image={{ src: '~/assets/images/ai-brain.png', alt: 'AI front desk verified in three live model conversations' }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Not a list. A working loop.</h3>
+      Most vendors sell you rows in a spreadsheet. This system keeps working after delivery: new leads flow in, the AI
+      keeps talking, and your team only spends time on buyers who are ready.
+    </Fragment>
+  </Content>
+
+  <Pricing
+    id="pricing"
+    tagline="Pricing"
+    title="TentReach — the tent & outdoor edition"
+    subtitle="Our first deep category. Buyout pricing, deployed on your server. The general-purpose TideSignal edition is configured per industry — ask for a quote."
+    prices={[
+      {
+        title: 'First order',
+        subtitle: 'First deployment, full system',
+        price: '¥12,000',
+        period: 'one-time buyout',
+        items: [
+          { description: 'Lead pool of 3,149 category leads included' },
+          { description: 'AI front desk: chat, grade, hand off — 24/7' },
+          { description: 'Deployed on your server, your data stays yours' },
+          { description: 'Team-shared access for your sales team' },
+        ],
+        callToAction: { text: 'Start with first order', href: '/contact' },
+      },
+      {
+        title: 'Standard',
+        subtitle: 'Buyout, standard configuration',
+        price: '¥19,800',
+        period: 'one-time buyout',
+        items: [
+          { description: 'Everything in First order' },
+          { description: 'Category configuration tuned to your factory' },
+          { description: 'Third-party data layers wired (your keys)' },
+          { description: 'Onboarding for your team' },
+        ],
+        callToAction: { text: 'Choose Standard', href: '/contact' },
+        hasRibbon: true,
+        ribbonTitle: 'standard',
+      },
+      {
+        title: 'Flagship',
+        subtitle: 'Buyout, full configuration',
+        price: '¥29,800',
+        period: 'one-time buyout',
+        items: [
+          { description: 'Everything in Standard' },
+          { description: 'Social-group demand-signal branch included' },
+          { description: 'Priority configuration & training' },
+          { description: 'First-year service included' },
+        ],
+        callToAction: { text: 'Choose Flagship', href: '/contact' },
+      },
+    ]}
+  />
+
+  <Features
+    id="extras"
+    title="Also on the menu"
+    subtitle="Same port, same rules — bought out, deployed at yours."
+    columns={2}
+    items={[
+      {
+        title: 'Manufacturing AI employee system — ¥39,800',
+        description:
+          'A two-piece AI employee system for manufacturers (system + owner playbook), deployed on your own server. 50/30/20 payment milestones. Sample deployment ¥29,800.',
+        icon: 'tabler:building-factory',
+      },
+      {
+        title: 'Berthing fees — ¥3,800/yr service · ¥1,800/mo managed',
+        description:
+          'Annual service keeps your system updated; managed operation lets us run the loop for you month to month. Optional — the buyout works without either.',
+        icon: 'tabler:anchor',
+      },
+    ]}
+  />
+
+  <FAQs
+    id="trial"
+    tagline="Trial"
+    title="Try the workbench first"
+    subtitle="Trials run on a keyed link: your 72 hours start at your first open, per browser. Ask us for a key — or open the workbench if you already have one."
+    items={[
+      {
+        title: 'Where does the data come from?',
+        description:
+          'Public, checkable sources: bills of lading, company registries (GLEIF), EU VAT registry (VIES), maps and directories — plus, on the branch line, live demand posts from social groups. Every lead keeps its source link.',
+      },
+      {
+        title: 'Who owns the lead list?',
+        description:
+          'You do. The system is bought out and deployed on your server; the pool is your asset and never flows back to us or to any shared database.',
+      },
+      {
+        title: 'Do I need my own API keys?',
+        description:
+          'For paid third-party data (customs profiles, contact enrichment) yes — you register and pay those providers directly, so the cost and the data stay in your account. The base system runs without them.',
+      },
+      {
+        title: 'I am in mainland China — will it open?',
+        description:
+          'The trial runs on overseas hosting and can be slow or unreachable without a suitable network. Paid deployments are installed on your own server, where this is not an issue.',
+      },
+      {
+        title: 'Who supports it after delivery?',
+        description:
+          'We do — annual service (¥3,800/yr) covers updates; managed operation (¥1,800/mo) means we run it for you. The buyout itself never expires.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Your buyers are already out there."
+    subtitle="Tell us your category. We configure the system around it — and the first leads come from real trade data, not a rented list."
+    actions={[
+      { variant: 'primary', text: 'Get a trial key', href: '/contact', icon: 'tabler:key' },
+      { text: 'Open the workbench', href: 'https://leadreach-roan.vercel.app' },
+    ]}
+  />
+</Layout>

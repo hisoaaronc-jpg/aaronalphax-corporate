@@ -1,0 +1,85 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Features from '~/components/widgets/Features.astro';
+import { CONTACT } from '~/site-nav';
+
+const metadata = {
+  title: 'Contact & Onboarding',
+  description:
+    'The single site-wide contact and payment reference for Nanhai Data Port · Token Exchange: systems trials, token accounts, and payment terms.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Contact"
+    title="One port, one front desk"
+    subtitle="Every contact and payment detail for both lines lives on this page only — if it is not here, it is not official."
+  />
+
+  <Features2
+    title="Reach us"
+    columns={3}
+    items={[
+      {
+        title: 'WhatsApp',
+        description: `Fastest for trials and onboarding. ${CONTACT.phoneDisplay} — scan or tap to chat.`,
+        icon: 'tabler:brand-whatsapp',
+        callToAction: { text: 'Chat on WhatsApp', href: CONTACT.whatsapp, target: '_blank' },
+      },
+      {
+        title: 'Phone',
+        description: `${CONTACT.phoneDisplay} (China). Business hours, China time; WhatsApp reaches us outside them.`,
+        icon: 'tabler:phone',
+        callToAction: { text: 'Call', href: CONTACT.phoneHref },
+      },
+      {
+        title: 'Email',
+        description: `${CONTACT.email} — for quotes, invoices and anything that needs a paper trail.`,
+        icon: 'tabler:mail',
+        callToAction: { text: 'Write to us', href: `mailto:${CONTACT.email}` },
+      },
+    ]}
+  />
+
+  <Features
+    title="How onboarding works"
+    columns={2}
+    items={[
+      {
+        title: 'Systems — trial & deployment',
+        description:
+          'Tell us your category and factory basics. We issue a keyed trial link (72 hours from your first open), then deploy the bought-out system on your server once you confirm. First order ¥12,000; milestones 50/30/20 where they apply.',
+        icon: 'tabler:radar',
+      },
+      {
+        title: 'Token Exchange — account opening',
+        description:
+          'Tell us what you are building and which models you expect to call. We open the account manually, set your key and limits, and confirm rates in writing before your first call.',
+        icon: 'tabler:key',
+      },
+    ]}
+  />
+
+  <Features2
+    title="Payment terms"
+    subtitle="The site-wide reference. Details are confirmed on your quote or invoice — never pay to details from anywhere else."
+    columns={2}
+    items={[
+      {
+        title: 'China (CNY)',
+        description:
+          'WeChat Pay, Alipay or corporate bank transfer. Payment details are provided with your quote; system deployments follow the agreed milestone schedule.',
+        icon: 'tabler:building-bank',
+      },
+      {
+        title: 'International',
+        description:
+          'Available channels vary and are confirmed in writing at onboarding, before any payment. If a channel is not confirmed on your quote, do not use it.',
+        icon: 'tabler:world',
+      },
+    ]}
+  />
+</Layout>

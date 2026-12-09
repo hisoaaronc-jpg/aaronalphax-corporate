@@ -1,16 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
     {
-      "source": "/",
-      "destination": "/pricing",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "destination": "https://api.aaronalphax.com/$1",
-      "source": "/(.*)"
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
