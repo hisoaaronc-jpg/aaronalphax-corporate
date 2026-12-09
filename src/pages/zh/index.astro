@@ -4,11 +4,12 @@ import EditorialHero from '~/components/widgets/EditorialHero.astro';
 import DraftWall from '~/components/widgets/DraftWall.astro';
 import StoryBeats from '~/components/widgets/StoryBeats.astro';
 import BerthCards from '~/components/widgets/BerthCards.astro';
+import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 import CaseCard from '~/components/widgets/CaseCard.astro';
 import RulesGrid from '~/components/widgets/RulesGrid.astro';
 import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import { CONTACT } from '~/site-nav';
-import workbench from '~/assets/images/workbench.png';
+import tidesignalWorkbench from '~/assets/images/tidesignal-workbench.png';
 
 const metadata = {
   title: '南海数港 · 词元交易所 — AI 获客系统与模型 token 通道',
@@ -34,8 +35,8 @@ const metadata = {
       { text: '看两个泊位', href: '#berths' },
     ]}
     image={{
-      src: workbench,
-      alt: '潮信工作台实景——品类买家名单池，带来源链接与 A/B/C 评级',
+      src: tidesignalWorkbench,
+      alt: '潮信工作台实景——在线获客总览看板与四层数据引擎',
       urlLabel: 'go.aaronalphax.com — 工作台 · 实时',
     }}
   />
@@ -108,8 +109,35 @@ const metadata = {
   />
 
   <div class="pb-[76px] lg:pb-[112px]">
+    <ProductShowcase
+      tag="泊位 01 · 系统本体 — 潮信 TideSignal"
+      title="潮信 TideSignal：为你找买家的通用型获客系统。"
+      layersTitle="怎么找客户 · 四层引擎"
+      layers={[
+        { no: '01', title: '发现层', description: '贸易记录、注册库、地图与名录持续扫描你的品类——不是一次性导出。' },
+        { no: '02', title: '验真层', description: '官方注册库逐条确认买家真实存在、在经营。死记录到不了你手里。' },
+        { no: '03', title: '补全层', description: '决策人与联系方式从专业数据源补齐——用你自己名下的账号。' },
+        { no: '04', title: '触达层', description: 'AI 在 WhatsApp 上开口聊，按你的规矩评 A / B / C，热线索转人工。' },
+      ]}
+      loopLabel="全闭环"
+      loopSteps={['发现', '验真', '补全', '对话', '评级', '转人工']}
+      image={{
+        src: tidesignalWorkbench,
+        alt: '潮信工作台内部——获客看板、四层数据源与实时买家名单池',
+        urlLabel: 'go.aaronalphax.com · 实时',
+      }}
+      linkText="看系统"
+      linkHref="/zh/systems"
+    >
+      <p>
+        一套系统，任何出口品类通用：买家类型、行话、认证门槛、评级五问，全部按品类配置，部署在你的服务器上。下面就是一个品类在它上面跑起来的样子。
+      </p>
+    </ProductShowcase>
+  </div>
+
+  <div class="pb-[76px] lg:pb-[112px]">
     <CaseCard
-      tag="已交付案例 · 泊位 01"
+      tag="品类落地案例 · 已交付 — 帐篷户外"
       title="帐篷工厂：让海外询盘自己找上门。"
       results={[
         { amount: '3,149', label: '交付名单池的买家数' },

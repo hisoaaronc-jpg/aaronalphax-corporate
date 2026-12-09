@@ -1,0 +1,100 @@
+---
+import type { ImageMetadata } from 'astro';
+
+export interface ShowcaseLayer {
+  no: string;
+  title: string;
+  description: string;
+}
+
+export interface Props {
+  tag: string;
+  title: string;
+  layersTitle: string;
+  layers: ShowcaseLayer[];
+  loopLabel: string;
+  loopSteps: string[];
+  image: { src: ImageMetadata; alt: string; urlLabel?: string };
+  linkText?: string;
+  linkHref?: string;
+}
+
+const { tag, title, layersTitle, layers, loopLabel, loopSteps, image, linkText, linkHref } = Astro.props;
+---
+
+<div class="mx-auto max-w-[1120px] px-[22px]">
+  <div class="rv overflow-hidden rounded-[24px] border border-[var(--port-line)] bg-[var(--port-card)]">
+    <div class="p-[30px_24px] pb-0 lg:p-11 lg:pb-0">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-[var(--port-line)] px-3 py-1 text-xs text-accent"
+      >
+        <span class="live-dot"></span>
+        {tag}
+      </span>
+      <h2 class="mt-5 max-w-[22em] text-[clamp(1.75rem,3.6vw,2.625rem)] text-heading">{title}</h2>
+      <div class="mt-4 max-w-[46em] text-muted">
+        <slot />
+      </div>
+      {
+        linkText && linkHref && (
+          <a href={linkHref} class="btn mt-7 !h-[34px] !px-4 !text-[13px]">
+            {linkText} →
+          </a>
+        )
+      }
+    </div>
+
+    <div class="px-[24px] pt-9 lg:px-11">
+      <div class="overflow-hidden rounded-t-[14px] border border-b-0 border-[var(--port-line)] bg-[var(--port-card)]">
+        <div class="flex items-center gap-[7px] border-b border-[var(--port-line)] px-4 py-2.5 text-xs text-muted">
+          <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]"></span>
+          <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]"></span>
+          <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]"></span>
+          {
+            image.urlLabel && (
+              <span class="ml-auto flex items-center gap-1.5">
+                <span class="live-dot" />
+                {image.urlLabel}
+              </span>
+            )
+          }
+        </div>
+        <img
+          src={image.src.src}
+          alt={image.alt}
+          width={image.src.width}
+          height={image.src.height}
+          class="block w-full"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <div class="border-t border-[var(--port-line)] p-[30px_24px] lg:p-11">
+      <span class="text-xs tracking-[0.06em] text-muted">{layersTitle}</span>
+      <div class="mt-5 grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-4">
+        {
+          layers.map((layer) => (
+            <div>
+              <span class="text-xs tracking-[0.12em] text-accent">{layer.no}</span>
+              <h3 class="mt-2 text-lg text-heading">{layer.title}</h3>
+              <p class="mt-1.5 text-sm text-muted">{layer.description}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-9 flex flex-wrap items-center gap-x-2.5 gap-y-2 border-t border-[var(--port-line)] pt-6">
+        <span class="mr-1 text-xs tracking-[0.06em] text-muted">{loopLabel}</span>
+        {
+          loopSteps.map((step, i) => (
+            <>
+              <span class="rounded-full border border-[var(--port-line)] px-3 py-1 text-[13px]">{step}</span>
+              {i < loopSteps.length - 1 && <span class="text-muted">→</span>}
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 import CaseCard from '~/components/widgets/CaseCard.astro';
 import StoryBeats from '~/components/widgets/StoryBeats.astro';
 import Content from '~/components/widgets/Content.astro';
@@ -13,6 +14,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import { CONTACT } from '~/site-nav';
 import workbench from '~/assets/images/workbench.png';
+import tidesignalWorkbench from '~/assets/images/tidesignal-workbench.png';
 
 const metadata = {
   title: 'AI 获客系统 — 潮信 TideSignal · 南海数港',
@@ -38,15 +40,56 @@ const metadata = {
       { text: '先找我们聊聊', href: CONTACT.whatsapp, target: '_blank', rel: 'noopener noreferrer' },
     ]}
     image={{
-      src: workbench,
-      alt: '潮信工作台——已交付的买家名单池，带来源链接与评级',
+      src: tidesignalWorkbench,
+      alt: '潮信工作台——在线获客总览看板与四层数据引擎',
       urlLabel: 'go.aaronalphax.com — 工作台 · 实时',
     }}
   />
 
   <div class="pb-[76px] lg:pb-[112px]">
+    <ProductShowcase
+      tag="泊位 01 · 系统本体 — 潮信 TideSignal"
+      title="一套系统，任何出口品类通用：找买家、开口聊、逐条评级。"
+      layersTitle="怎么找客户 · 四层引擎"
+      layers={[
+        {
+          no: '01',
+          title: '发现层',
+          description: '贸易与海关记录、企业注册库、地图与名录持续扫描你的品类——不是一次性导出，是持续在线获客。',
+        },
+        {
+          no: '02',
+          title: '验真层',
+          description: '官方注册与税务数据库逐条核对买家真实存在、在经营。死记录在到你手里之前就被扔掉。',
+        },
+        {
+          no: '03',
+          title: '补全层',
+          description: '决策人、邮箱、电话从专业数据源补齐——用你自己名下的账号，按成本计费，账单不经我们的手。',
+        },
+        {
+          no: '04',
+          title: '触达层',
+          description: 'AI 前台在 WhatsApp 上开口，在自然聊天里问清你的五问，按 A / B / C 评级，热线索立刻转人工。',
+        },
+      ]}
+      loopLabel="全闭环"
+      loopSteps={['发现', '验真', '补全', '对话', '评级', '转人工']}
+      image={{
+        src: tidesignalWorkbench,
+        alt: '潮信工作台内部——获客看板、四层数据源与实时买家名单池',
+        urlLabel: 'go.aaronalphax.com · 实时',
+      }}
+    >
+      <p>
+        潮信是通用型获客系统：把你的产品和目标市场配进去，它就为这个品类建买家池、再把池子跑起来。它不绑死任何一个行业——买家类型、行话、认证门槛、评级五问，全部按品类配置，部署在你的服务器上、你的账号名下。
+      </p>
+    </ProductShowcase>
+  </div>
+
+  <div class="pb-[76px] lg:pb-[112px]">
     <CaseCard
-      tag="已交付案例 · 泊位 01"
+      tag="品类落地案例 · 已交付 — 帐篷户外"
       title="帐篷工厂：让海外询盘自己找上门。"
       results={[
         { amount: '3,149', label: '交付名单池的买家数' },
@@ -207,7 +250,7 @@ const metadata = {
       { title: '转人工', description: 'A 级线索连同完整聊天记录交到业务员面前。人负责成交，系统负责跑腿。' },
     ]}
     image={{
-      src: workbench,
+      src: tidesignalWorkbench,
       alt: '整个闭环装在一个工作台里——名单池、评级与对话同屏可见',
     }}
   />

@@ -4,11 +4,12 @@ import EditorialHero from '~/components/widgets/EditorialHero.astro';
 import DraftWall from '~/components/widgets/DraftWall.astro';
 import StoryBeats from '~/components/widgets/StoryBeats.astro';
 import BerthCards from '~/components/widgets/BerthCards.astro';
+import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 import CaseCard from '~/components/widgets/CaseCard.astro';
 import RulesGrid from '~/components/widgets/RulesGrid.astro';
 import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import { CONTACT } from '~/site-nav';
-import workbench from '~/assets/images/workbench.png';
+import tidesignalWorkbench from '~/assets/images/tidesignal-workbench.png';
 
 const metadata = {
   title: 'Nanhai Data Port · Token Exchange — AI lead-gen systems & model token channel',
@@ -33,8 +34,8 @@ const metadata = {
       { text: 'See the two berths', href: '#berths' },
     ]}
     image={{
-      src: workbench,
-      alt: 'The live lead workbench — a category buyer pool with source links and A/B/C grades',
+      src: tidesignalWorkbench,
+      alt: 'The TideSignal workbench, live — the acquisition dashboard and the four-layer data engine',
       urlLabel: 'go.aaronalphax.com — the workbench, live',
     }}
   />
@@ -107,8 +108,54 @@ const metadata = {
   />
 
   <div class="pb-[76px] lg:pb-[112px]">
+    <ProductShowcase
+      tag="Berth 01 · The system — TideSignal"
+      title="TideSignal: the general-purpose system that finds your buyers."
+      layersTitle="HOW IT FINDS BUYERS · THE FOUR-LAYER ENGINE"
+      layers={[
+        {
+          no: '01',
+          title: 'Discover',
+          description:
+            'Trade records, registries, maps and directories, scanned for your category — continuously, not as a one-off export.',
+        },
+        {
+          no: '02',
+          title: 'Verify',
+          description: 'Official registries confirm every buyer is real and trading. Dead records never reach you.',
+        },
+        {
+          no: '03',
+          title: 'Enrich',
+          description: 'Decision-makers and contacts filled in from professional sources, under your own accounts.',
+        },
+        {
+          no: '04',
+          title: 'Reach & grade',
+          description: 'The AI chats on WhatsApp, grades A / B / C against your rules, and hands hot leads to a human.',
+        },
+      ]}
+      loopLabel="THE LOOP"
+      loopSteps={['Discover', 'Verify', 'Enrich', 'Chat', 'Grade', 'Hand off']}
+      image={{
+        src: tidesignalWorkbench,
+        alt: 'Inside TideSignal — the acquisition dashboard, the four-layer data sources and the live buyer pool',
+        urlLabel: 'go.aaronalphax.com — live',
+      }}
+      linkText="See the system"
+      linkHref="/systems"
+    >
+      <p>
+        One system, any export category: configured per deployment — buyer types, trade vocabulary, certification
+        thresholds, the five grading questions — and deployed on your server. Below is what it looks like when a
+        category goes live on it.
+      </p>
+    </ProductShowcase>
+  </div>
+
+  <div class="pb-[76px] lg:pb-[112px]">
     <CaseCard
-      tag="Delivered · Berth 01"
+      tag="Category case · Delivered — tents & outdoor"
       title="A tent factory: overseas inquiries that come to them."
       results={[
         { amount: '3,149', label: 'Buyers in the delivered pool' },
