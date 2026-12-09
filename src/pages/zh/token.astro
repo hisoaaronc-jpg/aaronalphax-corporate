@@ -41,6 +41,41 @@ const metadata = {
   />
 
   <Features
+    id="pains"
+    tagline="问题"
+    title="难的不是模型本身"
+    subtitle="供给变了，用量变了，规则变了。模型越来越多，能稳定、合规、划算地用起来的企业却不多。"
+    columns={3}
+    items={[
+      {
+        title: '接入分散',
+        description: '多供应商、多账号、多套凭证，每接一个模型，集成与维护成本就高一分。',
+        icon: 'tabler:apps',
+      },
+      {
+        title: '选型困难',
+        description: '模型迭代快，推理型与生成型能力差异大，按任务匹配全凭猜测。',
+        icon: 'tabler:search',
+      },
+      {
+        title: '合规不清',
+        description: '跨境数据传输、结算与本地化部署没有明确路径，大买家因此却步。',
+        icon: 'tabler:scale',
+      },
+      {
+        title: '成本与账单不透明',
+        description: '用量、价格与账单归属跨供应商、跨币种、跨账期，难以追溯。',
+        icon: 'tabler:receipt',
+      },
+      {
+        title: '渠道风险',
+        description: '非正规转售、二手额度与账号风控——企业不敢把生产业务交出去。',
+        icon: 'tabler:alert-triangle',
+      },
+    ]}
+  />
+
+  <Features
     id="rules"
     tagline="先讲规矩"
     title="规矩放前面，先说清再往下看"
@@ -85,6 +120,95 @@ const metadata = {
         title: '用量看得见',
         description: '调用与花费按 key 计量。流过港的每一笔都清楚——没有席位捆绑，没有不透明的档位。',
         icon: 'tabler:chart-bar',
+      },
+    ]}
+  />
+
+  <Features
+    id="lineup"
+    tagline="模型目录"
+    title="航道里跑什么"
+    subtitle="134+ 模型、12 家供应商——经过筛选，有序进场：模型按客户需求逐单开通，测试先行。目录按活儿分，不按厂商分。"
+    columns={3}
+    items={[
+      {
+        title: '视频生成',
+        description: '文生视频、图生视频——企业级调用里增长最快的工作负载，从产品片到批量短视频内容，按生产规模交付。',
+        icon: 'tabler:video',
+      },
+      {
+        title: '文本与推理',
+        description: '前沿推理与长上下文语言模型，覆盖对话、智能体、代码与长文档；简单任务走轻量模型，复杂任务走旗舰模型。',
+        icon: 'tabler:messages',
+      },
+      {
+        title: '图片生成',
+        description: '图片生成与编辑模型，服务产品视觉、营销素材与设计工作，按任务开通。',
+        icon: 'tabler:photo',
+      },
+      {
+        title: '语音',
+        description: '语音识别与合成，服务语音产品、通话流程与多语言内容。',
+        icon: 'tabler:microphone',
+      },
+      {
+        title: '向量与重排',
+        description: '向量与重排模型，撑起搜索、检索增强（RAG）与推荐流水线。',
+        icon: 'tabler:database',
+      },
+    ]}
+  />
+
+  <Features
+    id="architecture"
+    tagline="甲板之下"
+    title="你和模型之间的四层"
+    columns={2}
+    items={[
+      {
+        title: '接入层',
+        description: '统一模型接入、协议兼容、统一鉴权。Key 按团队与业务线管理，带费用上限与模型权限。',
+        icon: 'tabler:api',
+      },
+      {
+        title: '调度层',
+        description: '智能模型路由、负载均衡、失败重试。每次调用按可用性、延迟、错误率与成本，自动选最优通道。',
+        icon: 'tabler:route',
+      },
+      {
+        title: '治理层',
+        description: '用量计量、费用结算、全链路可观测。用量可按用户、日期、模型与子账户拆分；反复使用的资料沉淀为缓存，不再重复计费。',
+        icon: 'tabler:chart-bar',
+      },
+      {
+        title: '网络层',
+        description: '全球加速、就近接入、跨区域冗余——用户在哪，通道都像在本地。',
+        icon: 'tabler:world',
+      },
+    ]}
+  />
+
+  <Features
+    id="deploy"
+    tagline="部署"
+    title="三种靠岸方式"
+    subtitle="同一条航道，三种深度——按场景与合规要求定。"
+    columns={3}
+    items={[
+      {
+        title: '云端直接调用',
+        description: '最快上线、按量付费、弹性扩容，无需自建机房与运维团队。适合绝大多数企业客户。',
+        icon: 'tabler:cloud',
+      },
+      {
+        title: '专属网关',
+        description: '统一入口管理多家模型，自带用量统计、账单拆分与权限管理。适合多部门、多项目的大客户。',
+        icon: 'tabler:server',
+      },
+      {
+        title: '私有化部署',
+        description: '开源模型部署于你自有服务器，数据不出门。适合高校、机构与数据敏感行业。',
+        icon: 'tabler:building',
       },
     ]}
   />
@@ -136,6 +260,11 @@ const metadata = {
       {
         title: '能开票吗？',
         description: '开户时提出——开票方式取决于你的主体，开通前书面确认。',
+      },
+      {
+        title: '服务标准是什么？',
+        description:
+          '两档明码：企业级 7×24 支持、15 分钟首响；标准级 5×8 支持、2 小时首响。测试阶段如有需要，厂商产品专家可以进群一起测。',
       },
       {
         title: '有自助控制台吗？',

@@ -1,0 +1,61 @@
+---
+/**
+ * ProductFilm — prepared video slot for the /systems case area.
+ *
+ * STATUS: layout ready, NOT yet wired into any page.
+ * The bilingual-subtitled cut must NOT be published (owner decision,
+ * 2026-12-09). An all-English cut (English UI + voice + subtitles) is in
+ * production. When it lands:
+ *   1. drop the file at public/assets/tentreach-film-en.mp4 (+ poster jpg)
+ *   2. add to src/pages/systems.astro (after the case-delivery Content):
+ *        <ProductFilm lang="en" />
+ *      and to src/pages/zh/systems.astro:
+ *        <ProductFilm lang="zh" />
+ */
+interface Props {
+  lang?: 'en' | 'zh';
+  src?: string;
+  poster?: string;
+}
+
+const {
+  lang = 'en',
+  src = '/assets/tentreach-film-en.mp4',
+  poster = '/assets/tentreach-film-en-poster.jpg',
+} = Astro.props;
+
+const copy =
+  lang === 'zh'
+    ? {
+        tagline: '交付系统，影像版',
+        title: '看 TentReach 怎么干活',
+        subtitle:
+          '完整产品讲解：名单池怎么来、AI 客服怎么聊、意向怎么评级、什么时候转人工。全英文版：英文界面、英文配音、英文字幕。',
+        caption: 'TentReach 产品讲解片（全英文版）',
+      }
+    : {
+        tagline: 'The delivered system, on film',
+        title: 'Watch TentReach work',
+        subtitle:
+          'The full product walkthrough — where the pool comes from, how the AI front desk chats, how intent is graded, and when a human takes over.',
+        caption: 'TentReach product walkthrough (English edition)',
+      };
+---
+
+<section id="film" class="relative scroll-mt-24 px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+  <div class="mx-auto max-w-4xl">
+    <div class="mb-10 text-center">
+      <p class="text-sm font-bold uppercase tracking-widest text-accent">{copy.tagline}</p>
+      <h2 class="font-heading mt-3 text-4xl font-bold tracking-tight dark:text-white md:text-5xl">{copy.title}</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-muted dark:text-slate-400">{copy.subtitle}</p>
+    </div>
+    <video
+      class="w-full rounded-lg border border-gray-200 shadow-sm dark:border-gray-700"
+      controls
+      preload="none"
+      poster={poster}
+      src={src}
+      aria-label={copy.caption}></video>
+    <p class="mt-3 text-center text-sm text-muted dark:text-slate-400">{copy.caption}</p>
+  </div>
+</section>

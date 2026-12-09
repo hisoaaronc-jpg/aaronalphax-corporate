@@ -58,6 +58,31 @@ const metadata = {
     ]}
   />
 
+  <Features
+    id="method"
+    tagline="方法"
+    title="真实客户是怎么来的"
+    subtitle="规矩不弯：只要真实数据——不编造线索、不猜联系方式，每条记录都可追溯到来源。"
+    columns={3}
+    items={[
+      {
+        title: '从意向信号起步',
+        description: '近期真进口过你这个品类的买家，本身就在市场上。从海关提单里找他们——这是购买行为的硬证据，不是猜出来的名单。',
+        icon: 'tabler:radar',
+      },
+      {
+        title: '用官方来源验真',
+        description: '企业注册、增值税号查询与实时地图信息交叉核对，验不过的公司不进池子——验不明的买家，不当买家卖。',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '在买家会回复的地方触达',
+        description: '联系方式来自公开商业信息与官方来源——每条线索都留着来源链接，团队投入时间之前，一点就能复核。',
+        icon: 'tabler:send',
+      },
+    ]}
+  />
+
   <Content
     id="loop"
     tagline="闭环"
@@ -66,7 +91,7 @@ const metadata = {
     items={[
       { title: '来源真实可核', description: '每条线索都带来源链接，当场可查。' },
       { title: '先验真再计数', description: '新批次自动跑注册库与税号核验（GLEIF / VIES）。' },
-      { title: '付费数据自备 key', description: '海关档案、联系人补全等付费源用你自己的 API key——费用走你的账，不经过我们。' },
+      { title: '付费数据自备 key', description: '海关档案、联系人补全等付费源用你自己的 API key——费用走你的账，不经过我们。再说句实话：整条链里最便宜的一环恰恰是模型 token，花钱的是授权数据——那是固定成本，用得越多、每条线索摊得越薄。' },
     ]}
     image={{ src: '~/assets/images/ai-brain.png', alt: 'AI 大脑三轮真实模型对话验证记录' }}
   >
@@ -260,6 +285,11 @@ const metadata = {
       {
         title: '名单归谁？',
         description: '归你。系统买断、部署在你的服务器；名单池是你的资产，永不回流、不进任何共享库。',
+      },
+      {
+        title: '真实获客为什么非得烧数据费和 token？',
+        description:
+          '因为真实买家变不出来。任何号称「不接第三方数据、不烧 token 就能批量抓真实海外客户」的系统，只有两种：拿样例数据演示，或者违规爬取——后者封号、惹官司。真能交付的系统，为授权数据和算力付费，而且把账摆在明处给你看。',
       },
       {
         title: '要不要自己备 API key？',

@@ -41,6 +41,46 @@ const metadata = {
   />
 
   <Features
+    id="pains"
+    tagline="The problem"
+    title="The hard part was never the models"
+    subtitle="Supply changed, usage changed, the rules changed. Models are plentiful — what enterprises cannot easily buy is stable, compliant, economical production use."
+    columns={3}
+    items={[
+      {
+        title: 'Fragmented access',
+        description:
+          'Every vendor means another account, another credential set, another integration. Each model you add raises the cost of keeping them all running.',
+        icon: 'tabler:apps',
+      },
+      {
+        title: 'Selection is guesswork',
+        description:
+          'Models iterate fast, and reasoning models and generation models are good at different things. Matching model to task is trial and error without a guide.',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Unclear compliance',
+        description:
+          'Cross-border data transfer, settlement and local deployment have no obvious path — and that uncertainty alone keeps large buyers on the shore.',
+        icon: 'tabler:scale',
+      },
+      {
+        title: 'Opaque cost and billing',
+        description:
+          'Usage, prices and billing ownership are scattered across vendors, currencies and billing cycles. Nobody can say what a workload actually cost.',
+        icon: 'tabler:receipt',
+      },
+      {
+        title: 'Channel risk',
+        description:
+          'Informal reselling, second-hand credits and account crackdowns. No enterprise puts production traffic on a channel it cannot diligence.',
+        icon: 'tabler:alert-triangle',
+      },
+    ]}
+  />
+
+  <Features
     id="rules"
     tagline="Rules first"
     title="The rules, before the tour"
@@ -88,6 +128,104 @@ const metadata = {
         description:
           'Calls and spend are metered per key. You always know what flowed through the port — no bundled seats, no opaque tiers.',
         icon: 'tabler:chart-bar',
+      },
+    ]}
+  />
+
+  <Features
+    id="lineup"
+    tagline="The catalogue"
+    title="What flows through the channel"
+    subtitle="134+ models across 12 providers — curated, not dumped. Every model is activated per customer, after testing, against the work it will actually do. The catalogue is organised by the work, not by vendor."
+    columns={3}
+    items={[
+      {
+        title: 'Video generation',
+        description:
+          'Text-to-video and image-to-video generation — the fastest-growing enterprise workload on the channel, from product films to short-form content at production scale.',
+        icon: 'tabler:video',
+      },
+      {
+        title: 'Language & reasoning',
+        description:
+          'Frontier reasoning and long-context language models for chat, agents, code and long documents — matched to the task: light models for simple work, flagships for complex work.',
+        icon: 'tabler:messages',
+      },
+      {
+        title: 'Image generation',
+        description: 'Image generation and editing models for product visuals, marketing assets and design work, activated per task.',
+        icon: 'tabler:photo',
+      },
+      {
+        title: 'Speech',
+        description: 'Speech recognition and synthesis for voice products, call workflows and multilingual content.',
+        icon: 'tabler:microphone',
+      },
+      {
+        title: 'Embeddings & reranking',
+        description: 'Embedding and reranking models that power search, retrieval (RAG) and recommendation pipelines.',
+        icon: 'tabler:database',
+      },
+    ]}
+  />
+
+  <Features
+    id="architecture"
+    tagline="Under the deck"
+    title="Four layers between you and the models"
+    columns={2}
+    items={[
+      {
+        title: 'Access layer',
+        description:
+          'Unified model access, protocol compatibility and one authentication. Keys are managed per team and per business line, with spend caps and model permissions.',
+        icon: 'tabler:api',
+      },
+      {
+        title: 'Scheduling layer',
+        description:
+          'Intelligent routing, load balancing and failure retry. Every call is steered to the best available channel by availability, latency, error rate and cost.',
+        icon: 'tabler:route',
+      },
+      {
+        title: 'Governance layer',
+        description:
+          'Metering, settlement and end-to-end observability. Usage breaks down by user, date, model and sub-account — and repeated material is cached, never charged twice.',
+        icon: 'tabler:chart-bar',
+      },
+      {
+        title: 'Network layer',
+        description:
+          'Global acceleration, nearest-point access and cross-region redundancy — the channel feels local wherever your users are.',
+        icon: 'tabler:world',
+      },
+    ]}
+  />
+
+  <Features
+    id="deploy"
+    tagline="Deployment"
+    title="Three ways to berth"
+    subtitle="The same channel at three depths of commitment — chosen by your use case and compliance needs."
+    columns={3}
+    items={[
+      {
+        title: 'Cloud API',
+        description:
+          'Call the channel directly. Fastest to production, pay as you go, elastic by default — no machine room or ops team of your own. Right for most enterprise customers.',
+        icon: 'tabler:cloud',
+      },
+      {
+        title: 'Dedicated gateway',
+        description:
+          'Your own gateway: one entry managing many models, with usage statistics, bill splitting and permission management built in. For multi-department, multi-project organisations.',
+        icon: 'tabler:server',
+      },
+      {
+        title: 'On-premise',
+        description:
+          'Open models deployed on your own servers — data never leaves your premises. For universities, institutions and data-sensitive industries.',
+        icon: 'tabler:building',
       },
     ]}
   />
@@ -143,6 +281,11 @@ const metadata = {
       {
         title: 'Can I get an invoice?',
         description: 'Ask at onboarding — invoicing options depend on your entity and are confirmed in writing before you start.',
+      },
+      {
+        title: 'What support do I get?',
+        description:
+          'Two published tiers. Enterprise: 7×24 support with a 15-minute first response. Standard: 5×8 support with a 2-hour first response. During testing, a vendor product specialist can join your session when the work needs one.',
       },
       {
         title: 'Is there a self-serve console?',
