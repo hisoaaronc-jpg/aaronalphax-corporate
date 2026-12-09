@@ -1,168 +1,167 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Features from '~/components/widgets/Features.astro';
-import Steps from '~/components/widgets/Steps.astro';
+import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import DraftWall from '~/components/widgets/DraftWall.astro';
+import StoryBeats from '~/components/widgets/StoryBeats.astro';
+import BerthCards from '~/components/widgets/BerthCards.astro';
+import CaseCard from '~/components/widgets/CaseCard.astro';
+import RulesGrid from '~/components/widgets/RulesGrid.astro';
 import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import { CONTACT } from '~/site-nav';
+import workbench from '~/assets/images/workbench.png';
 
 const metadata = {
-  title: 'Nanhai Data Port · Token Exchange — One port for AI customers and AI compute',
-  ignoreTitleTemplate: true,
+  title: 'Nanhai Data Port · Token Exchange — AI lead-gen systems & model token channel',
   description:
-    'Nanhai Data Port · Token Exchange runs two lines under one brand: AI lead-gen systems that find your buyers and talk to them, and a multi-model token exchange that powers the work.',
+    'One port, run by its owner: an AI system that finds overseas buyers for factories, and a token channel that puts many AI models behind one key. Built, sold and supported by the same person.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <Hero
-    tagline="Nanhai Data Port · Token Exchange"
+  <EditorialHero
+    eyebrow="Enter the port · Nanhai Data Port · Token Exchange"
+    title="One port for AI customers and AI compute."
+    subtitle="Run by the owner, in person. One berth runs an AI system that finds overseas buyers for factories. The other runs a token channel that puts many AI models behind one key. One accountable human behind both — no account managers, no hand-offs."
     actions={[
-      { variant: 'primary', text: 'See the systems', href: '/systems', icon: 'tabler:radar' },
-      { text: 'Explore the Token Exchange', href: '/token', icon: 'tabler:route' },
+      {
+        variant: 'primary',
+        text: 'Talk to a human on WhatsApp',
+        href: CONTACT.whatsapp,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      },
+      { text: 'See the two berths', href: '#berths' },
     ]}
-    image={{ src: '~/assets/images/workbench.png', alt: 'The dock at work — the lead-gen workbench: find, chat, grade, hand off' }}
-  >
-    <Fragment slot="title">
-      One port for <span class="text-accent dark:text-white">AI customers</span> and AI compute.
-    </Fragment>
-    <Fragment slot="subtitle">
-      One port, three things done in a single stop: systems that bring you buyers, tokens that power the work, and a
-      real human one scan away. Use either line on its own — or berth them together: every system we ship runs on our
-      own token channel out of the box.
-    </Fragment>
-  </Hero>
+    image={{
+      src: workbench,
+      alt: 'The live lead workbench — a category buyer pool with source links and A/B/C grades',
+      urlLabel: 'go.aaronalphax.com — the workbench, live',
+    }}
+  />
 
-  <Stats
-    countUp
+  <DraftWall
     stats={[
-      { amount: 10, title: 'AI models on one endpoint' },
-      { amount: 1, title: 'model provider aggregated' },
-      { amount: 3149, title: 'leads in the first category pool, delivered with the system' },
-      { amount: '24/7', title: 'AI customer service — chats, grades, hands off' },
+      { value: 10, label: 'AI models live on the channel' },
+      { value: 1, label: 'Provider behind them — one key, one bill' },
+      { value: 3149, comma: true, label: 'Buyers in the first category pool, delivered with the system' },
+      { value: 24, suffix: '/7', label: 'The AI front desk works — the channel never closes' },
     ]}
   />
 
-  <Features
+  <StoryBeats
     id="about"
-    isDark
-    tagline="About the port"
-    title="Who runs this port"
-    subtitle="The exchange, the systems and the mission — in one place, from the people who built them."
-    columns={2}
+    eyebrow="The harbormaster's note · About"
+    title="Why a harbor, not another platform."
+    subtitle="A platform leaves you to figure it out. A harbor has someone on the quay. We put growth and compute in one port, because the two ends of a business were always connected — and because both lines are run by the same person: the founder."
     items={[
-      {
-        title: 'What we are',
-        description:
-          'Nanhai Data Port is an enterprise exchange for global models and tokens — and the builder of the AI lead-gen systems in the other berth. Three pillars hold the business up: token export, AI development, and compute infrastructure. We sell enterprise model-service capability, not undifferentiated tokens.',
-        icon: 'tabler:compass',
-      },
       {
         title: 'The founder',
         description:
-          'The port was founded by Aaron Huang — Thai-Chinese, of Chaozhou merchant stock, from a family line that has traded out of Siam for generations. It is run the way it is sold: a shipowner’s company, amplified by AI. When you scan the code on this site, you reach the founder — not a ticket queue.',
-        icon: 'tabler:user',
+          'Nanhai Data Port is founded and run by Aaron Huang — strategy, system design, building and delivery are one pair of hands. The port runs as a one-person company on purpose: the person who sells you the system is the person who built it, and the person you call when something breaks. Fewer layers, no hand-offs, and decisions made in one conversation instead of three meetings.',
       },
       {
-        title: 'The bench behind the port',
+        title: 'Small team, heavy machinery',
         description:
-          'A small core, a working bench: compute-infrastructure operators, cloud architects and cross-border compliance specialists across China and Thailand, assembled per engagement. No borrowed names on the wall — the capability shows up in the work.',
-        icon: 'tabler:users',
+          'The leverage is AI. A fleet of AI agents works as the crew — research, building, testing, first-line support — directed by the founder. That is how one company ships an enterprise-grade lead system, keeps a model channel stable, and still answers messages in person. You get big-company output with a named human attached to it.',
       },
       {
         title: 'The mission',
         description:
-          'Let anyone with an idea use the world’s best models. We are not building for a single transaction; we are building a channel meant to last decades — Chinese AI capacity carried to the world through one accountable port, so machines do the repetitive work and hands go back to creating.',
-        icon: 'tabler:flag',
+          'Put enterprise-grade AI within reach of the businesses that were never the big vendors’ priority — a factory that wants its own overseas buyers, a team that wants frontier models without enterprise paperwork. Big capability, small-company directness, prices agreed in the open. That is the port’s whole business model.',
       },
     ]}
   />
 
-  <Features2
-    id="doors"
-    tagline="Step one · Pick your berth"
-    title="Two berths in one port"
-    subtitle="Each line stands on its own. Together they compound: the systems find and serve your customers, the channel keeps their AI running — and usage flows through the same port."
-    columns={2}
+  <BerthCards
+    id="berths"
+    flushTop
+    eyebrow="Two berths"
+    title="Two berths. One harbormaster."
+    note="Scoped to your needs — just start a chat."
     items={[
       {
-        title: 'AI Lead-Gen Systems',
-        description:
-          'AI lead-gen systems that find your buyers — and talk to them. Real buyers from trade & registry data, plus live demand signals from social groups. The AI chats, grades and hands off to your team, 24/7. Deployed on your server — your lead list stays yours.',
-        icon: 'tabler:radar',
-        callToAction: { text: 'See the system', href: '/systems' },
+        no: 'BERTH 01',
+        title: 'AI Acquisition System',
+        description: 'Turn strangers into conversations, and conversations into orders.',
+        list: [
+          'Real buyers found from public records — not a resold list',
+          'The AI chats, grades A/B/C, and hands hot leads to a human',
+          'Runs on your server — the list is yours, never resold',
+        ],
+        ctaText: 'See the system',
+        ctaHref: '/systems',
       },
       {
-        title: 'Token Exchange',
-        description:
-          'One API key. Every major model. An OpenAI-compatible endpoint — change one line of code. Pay as you go, billed by usage. The same channel powers our AI systems out of the box: proven on our own products before we sell it to you.',
-        icon: 'tabler:route',
-        callToAction: { text: 'Explore the Token Exchange', href: '/token' },
+        no: 'BERTH 02',
+        title: 'Token Lane',
+        description: 'A steady, transparent, fallback-ready supply of tokens.',
+        list: [
+          'One key for every model — video, image, language, speech',
+          'Metered by usage, no subscription; calls that fail on our side are not billed',
+          'Rates agreed in writing before the first call',
+        ],
+        ctaText: 'See the exchange',
+        ctaHref: '/token',
       },
     ]}
   />
 
-  <Features
+  <div class="pb-[76px] lg:pb-[112px]">
+    <CaseCard
+      tag="Delivered · Berth 01"
+      title="A tent factory: overseas inquiries that come to them."
+      results={[
+        { amount: '3,149', label: 'Buyers in the delivered pool' },
+        { amount: '93%', label: 'Records with a checkable source link' },
+        { amount: 'A·B·A', label: 'First pool’s grade mix' },
+      ]}
+      vizTitle="FIVE-QUESTION WEIGHTS · SET FOR THIS CATEGORY"
+      bars={[
+        { label: 'Monthly volume', pct: 25, display: '25%' },
+        { label: 'Category fit', pct: 20, display: '20%' },
+        { label: 'Target markets', pct: 20, display: '20%' },
+        { label: 'Certifications', pct: 18, display: '18%' },
+        { label: 'Lead time', pct: 17, display: '17%' },
+      ]}
+      linkText="See the full case"
+      linkHref="/systems"
+    >
+      <p>
+        An export tent factory used to rely on trade shows and manual prospecting. With the acquisition system in
+        place, finding buyers, first replies and grading run on their own server — sales only talks to buyers the AI
+        has already graded worth their time.
+      </p>
+    </CaseCard>
+  </div>
+
+  <RulesGrid
     id="moat"
-    tagline="The port rules"
-    title="Why a port, not another SaaS"
-    subtitle="We build the port and run the channel. You berth your business here — and the assets stay on your side of the dock."
-    columns={3}
+    flushTop
+    eyebrow="Port rules"
+    title="Rules first. Then we sail."
     items={[
       {
         title: 'Your data stays yours',
         description:
-          'Systems are bought out and deployed on your own server. Your lead list is your asset — never pooled, never resold to your competitors. The big platforms sell everyone the same shared database; we structurally cannot.',
-        icon: 'tabler:lock',
+          'The system is bought outright and deployed on your server. The buyer list it builds is your asset — we never see it, pool it, or sell it to the factory down the road.',
       },
       {
         title: 'One category, done deep',
         description:
-          'Instead of shallow data on every industry, we go deep on one category at a time — its buying signals, terminology, group maps and certification rules — then replicate the playbook to the next.',
-        icon: 'tabler:target-arrow',
+          'We do one category properly instead of fifty shallowly: its buyer types, its trade vocabulary, its certification thresholds, tuned into the grading until the list reads like an insider made it.',
       },
       {
-        title: 'A full loop, not a list',
+        title: 'The full loop, not just a list',
         description:
-          'Discovery → verification → enrichment → AI conversation → grading → human hand-off, inside one bought-out product. Most vendors sell you data or a tool; we sell the whole loop, working.',
-        icon: 'tabler:refresh',
+          'A spreadsheet of names is where most tools stop. Here the same system finds, verifies, enriches, chats, grades and hands over — the loop closes, so leads turn into conversations.',
+      },
+      {
+        title: 'Every lead traceable',
+        description:
+          'Every record carries its source link — where it came from and when it was found. Outreach, calls and usage are recorded and auditable, never a black box.',
       },
     ]}
   />
 
-  <Steps
-    title="Paperwork first, then open water"
-    items={[
-      {
-        title: 'Step 1: <span class="font-medium">Talk to us</span>',
-        description:
-          'One conversation to scope what you need — a lead-gen system, token access, or both. Accounts are opened manually so the setup matches your business from day one.',
-        icon: 'tabler:message-circle',
-      },
-      {
-        title: 'Step 2: <span class="font-medium">We deploy / open your account</span>',
-        description:
-          'Systems are deployed on your server with your category configured. Token accounts are provisioned with your key and limits. No self-serve maze, no surprise tiers.',
-        icon: 'tabler:anchor',
-      },
-      {
-        title: 'Step 3: <span class="font-medium">Start running</span>',
-        description:
-          'Your system starts finding and talking to buyers; your key starts calling models. Usage is metered by the day — you see exactly what flowed through the port.',
-        icon: 'tabler:sailboat',
-      },
-    ]}
-  />
-
-  <WhatsAppQR id="whatsapp" lang="en" />
-
-  <CallToAction
-    title="Berth once. Run every day."
-    subtitle="Tell us which line you need — systems, tokens, or both — and we will open the right door."
-    actions={[
-      { variant: 'primary', text: 'Contact & onboarding', href: '/contact', icon: 'tabler:arrow-right' },
-    ]}
-  />
+  <WhatsAppQR id="whatsapp" />
 </Layout>

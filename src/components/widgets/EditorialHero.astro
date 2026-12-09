@@ -1,0 +1,83 @@
+---
+import Button from '~/components/ui/Button.astro';
+import type { CallToAction as Action } from '~/types';
+import type { ImageMetadata } from 'astro';
+
+export interface Props {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  actions?: string | Action[];
+  image?: { src: ImageMetadata; alt: string; urlLabel?: string };
+  compact?: boolean;
+}
+
+const { eyebrow, title, subtitle, actions, image, compact = false } = Astro.props;
+---
+
+<section class:list={['relative overflow-hidden', compact ? 'pt-16 pb-4 lg:pt-20' : 'pt-[56px] pb-[96px] lg:pt-[88px]']}>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <span class="port-blob" style="width:520px;height:520px;left:-120px;top:-160px;opacity:.2"></span>
+    <span class="port-blob" style="width:420px;height:420px;right:-100px;top:80px;opacity:.14;animation-duration:24s"></span>
+    <span class="port-blob" style="width:360px;height:360px;left:35%;bottom:-200px;opacity:.12;animation-duration:30s"></span>
+  </div>
+
+  <div class="relative mx-auto max-w-[1120px] px-[22px]">
+    {eyebrow && <p class="port-eyebrow rv" set:html={eyebrow} />}
+    {
+      title && (
+        <h1
+          class="rv mt-[18px] max-w-[12em] text-[clamp(2.5rem,7.4vw,5.25rem)] text-heading"
+          style="--d:.08s"
+          set:html={title}
+        />
+      )
+    }
+    {
+      subtitle && (
+        <p class="rv mt-[22px] max-w-[36em] text-[clamp(1.0625rem,2vw,1.25rem)] text-muted" style="--d:.16s" set:html={subtitle} />
+      )
+    }
+    {
+      actions && (
+        <div class="rv mt-[34px] flex flex-wrap gap-3" style="--d:.24s">
+          {Array.isArray(actions) ? (
+            actions.map((action) => <Button {...(action || {})} />)
+          ) : (
+            <Fragment set:html={actions} />
+          )}
+        </div>
+      )
+    }
+    <slot name="below" />
+    {
+      image && (
+        <div
+          class="rv mt-16 origin-top overflow-hidden rounded-[18px] border border-[var(--port-line)] bg-[var(--port-card)] shadow-[0_40px_90px_-40px_var(--port-glow)] lg:[transform:perspective(1400px)_rotateX(4deg)]"
+          style="--d:.3s"
+        >
+          <div class="flex items-center gap-[7px] border-b border-[var(--port-line)] px-4 py-3 text-xs text-muted">
+            <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]" />
+            <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]" />
+            <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]" />
+            {image.urlLabel && (
+              <span class="ml-auto flex items-center gap-1.5">
+                <span class="live-dot" />
+                {image.urlLabel}
+              </span>
+            )}
+          </div>
+          <img
+            src={image.src.src}
+            alt={image.alt}
+            width={image.src.width}
+            height={image.src.height}
+            class="block w-full"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      )
+    }
+  </div>
+</section>

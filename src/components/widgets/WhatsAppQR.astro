@@ -1,6 +1,5 @@
 ---
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import { Icon } from 'astro-icon/components';
 import { CONTACT } from '~/site-nav';
 import qrImage from '~/assets/images/whatsapp-qr.png';
 
@@ -15,51 +14,47 @@ const zh = lang === 'zh';
 // The owner's real WhatsApp QR (points at CONTACT.whatsapp / wa.me number).
 // If the number ever changes, regenerate the code and replace
 // src/assets/images/whatsapp-qr.png — never edit the image by hand.
+// Draft-format contact block: centered, serif title, white QR card.
 const copy = zh
   ? {
-      tagline: '找真人谈 · WhatsApp',
-      title: '扫码直达 WhatsApp，和真人谈',
-      text: '手机对着码一扫，WhatsApp 聊天直接打开——不用存号码、不用填表。试用、报价、开通，都从这一次对话开始。手边不方便扫码，点按钮一样直达。',
-      button: '在 WhatsApp 上开聊',
-      frameCaption: '扫码直达 WhatsApp 聊天',
+      tagline: '扫码找真人',
+      title: '靠岸之前，先打个招呼。',
+      text: '手机对着码一扫，WhatsApp 聊天直接打开。试用、报价、开通，都从这一次对话开始。',
+      button: 'WhatsApp 直达聊天',
+      note: '号码不公开展示，扫码或点击直达聊天。',
       alt: 'WhatsApp 二维码——扫码直达聊天',
     }
   : {
-      tagline: 'Talk to a human · WhatsApp',
-      title: 'Scan the code, talk to a human',
-      text: 'Point your camera at the code and the WhatsApp chat opens — no number to save, no form to fill. Trials, quotes and onboarding all start with that one conversation. No camera handy? The button lands in the same chat.',
-      button: 'Chat on WhatsApp',
-      frameCaption: 'Scan to open the WhatsApp chat',
+      tagline: 'Scan to reach a person',
+      title: 'Before you dock, say hello.',
+      text: 'Point your camera at the code and the WhatsApp chat opens. Trials, quotes and onboarding all start with that one conversation.',
+      button: 'Open chat on WhatsApp',
+      note: 'The number is never shown; scan or tap to open the chat.',
       alt: 'WhatsApp QR code — scan to open the chat',
     };
 ---
 
-<WidgetWrapper id={id} containerClass="max-w-6xl mx-auto">
-  <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-    <div class="text-center md:text-left">
-      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-accent">{copy.tagline}</p>
-      <h2 class="font-heading text-heading text-3xl font-bold tracking-tighter text-balance md:text-[2.6rem] md:leading-[1.08]">
-        {copy.title}
-      </h2>
-      <p class="mt-5 text-lg leading-relaxed text-muted">{copy.text}</p>
-      <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row md:justify-start sm:justify-center">
-        <a href={CONTACT.whatsapp} target="_blank" rel="noopener" class="btn-primary whitespace-nowrap">
-          <Icon name="tabler:brand-whatsapp" class="mr-2 h-5 w-5" />
-          {copy.button}
-        </a>
-      </div>
-    </div>
-    <div class="mx-auto w-full max-w-[280px]">
+<WidgetWrapper id={id} containerClass="pt-10 lg:pt-10">
+  <div class="text-center">
+    <p class="port-eyebrow rv">{copy.tagline}</p>
+    <h2 class="rv mt-3.5 text-[clamp(1.875rem,4.6vw,3.25rem)] text-heading" style="--d:.08s">{copy.title}</h2>
+    <p class="rv mx-auto mt-4 max-w-[36em] text-muted" style="--d:.16s">{copy.text}</p>
+    <div class="rv" style="--d:.24s">
       <a
         href={CONTACT.whatsapp}
         target="_blank"
         rel="noopener"
-        class="block rounded-2xl border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 dark:border-zinc-800"
+        class="my-9 inline-block rounded-[20px] bg-white p-4 shadow-[0_30px_70px_-30px_var(--port-glow)]"
         aria-label={copy.alt}
       >
-        <img src={qrImage.src} alt={copy.alt} width={qrImage.width} height={qrImage.height} class="h-auto w-full" loading="lazy" />
+        <img src={qrImage.src} alt={copy.alt} width={176} height={176} class="block h-[176px] w-[176px]" loading="lazy" />
       </a>
-      <p class="mt-3 text-center text-sm font-medium text-muted">{copy.frameCaption}</p>
+    </div>
+    <p class="rv text-xs text-muted opacity-70">{copy.note}</p>
+    <div class="rv mt-6 flex justify-center" style="--d:.08s">
+      <a href={CONTACT.whatsapp} target="_blank" rel="noopener" class="btn-primary">
+        {copy.button} →
+      </a>
     </div>
   </div>
 </WidgetWrapper>

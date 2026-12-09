@@ -1,0 +1,27 @@
+---
+import { getFooterData } from '~/site-nav';
+
+const { links, footNote } = getFooterData(Astro.url.pathname);
+const flatLinks = links.flatMap((g) => g.links);
+---
+
+<footer class="border-t border-[var(--port-line)]">
+  <div
+    class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-[22px] pt-[30px] pb-10 text-[13px] text-muted"
+  >
+    <span>{footNote}</span>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
+      {
+        flatLinks.map((l) => (
+          <a
+            href={l.href}
+            class="transition-colors hover:text-accent"
+            {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {l.text}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</footer>

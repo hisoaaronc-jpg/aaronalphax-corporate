@@ -1,0 +1,44 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+export interface Beat {
+  title: string;
+  description: string;
+}
+
+export interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  items: Beat[];
+  flushTop?: boolean;
+}
+
+const { id, eyebrow, title, subtitle, items, flushTop = false } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass={flushTop ? 'pt-0 lg:pt-0' : ''}>
+  <div class="grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-14">
+    <div class="rv self-start lg:sticky lg:top-[110px]">
+      {eyebrow && <p class="port-eyebrow">{eyebrow}</p>}
+      {title && <h2 class="mt-3.5 text-[clamp(1.875rem,4.6vw,3.25rem)] text-heading" set:html={title} />}
+      {subtitle && <p class="mt-[18px] text-muted" set:html={subtitle} />}
+      <slot name="left" />
+    </div>
+    <div>
+      {
+        items.map((item, i) => (
+          <div class="rv grid grid-cols-[44px_1fr] gap-x-3.5 border-t border-[var(--port-line)] py-[30px] first:pt-0 lg:first:pt-[30px]">
+            <span class="pt-1.5 text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="mb-2 text-2xl text-heading">{item.title}</h3>
+              <p class="text-muted" set:html={item.description} />
+            </div>
+          </div>
+        ))
+      }
+      <slot name="right" />
+    </div>
+  </div>
+</WidgetWrapper>

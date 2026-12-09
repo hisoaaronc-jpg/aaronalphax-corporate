@@ -1,305 +1,344 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import Features from '~/components/widgets/Features.astro';
-import Steps from '~/components/widgets/Steps.astro';
+import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import DraftWall from '~/components/widgets/DraftWall.astro';
+import StoryBeats from '~/components/widgets/StoryBeats.astro';
+import CardsGrid from '~/components/widgets/CardsGrid.astro';
+import RulesGrid from '~/components/widgets/RulesGrid.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
+import { CONTACT } from '~/site-nav';
 
 const metadata = {
-  title: 'Token Exchange — One API key. Every major model.',
+  title: 'Token Exchange — one key for many AI models · Nanhai Data Port',
   description:
-    'The Nanhai Data Port token exchange: one OpenAI-compatible endpoint for every major model, pay as you go. Accounts are opened manually — onboarding is by application.',
+    'A model-agnostic token channel for builders: video, image, language and speech models behind one OpenAI-compatible key. Metered billing, failed calls on our side are free, rates agreed in writing first.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <Hero
-    tagline="Token Exchange · The channel"
+  <EditorialHero
+    eyebrow="Berth 02 · The lane — token exchange"
+    title="Every model you need. One key, one lane."
+    subtitle="The exchange puts video, image, language and speech models behind a single OpenAI-compatible endpoint. You integrate once; we keep the lane open, meter it honestly, and put the rates in writing before your first call."
     actions={[
-      { variant: 'primary', text: 'Apply for an account', href: '/contact', icon: 'tabler:key' },
+      { variant: 'primary', text: 'Apply for an account', href: '/contact' },
       { text: 'How billing works', href: '#billing' },
     ]}
   >
-    <Fragment slot="title">
-      One API key. <span class="text-accent dark:text-white">Every major model.</span>
-    </Fragment>
-    <Fragment slot="subtitle">
-      An OpenAI-compatible endpoint — change one line of code and call every major model through a single key.
-      Pay as you go, billed by usage. This is the same channel our own AI systems run on, out of the box.
-    </Fragment>
-  </Hero>
+    <div slot="below" class="rv mt-9" style="--d:.3s">
+      <span
+        class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--port-line)] bg-[var(--port-card)] px-4 py-2 font-mono text-[13px] text-muted"
+      >
+        <span class="live-dot"></span>
+        <span class="truncate">api.aaronalphax.com/v1</span>
+        <span class="hidden flex-none opacity-60 sm:inline">| OpenAI-compatible</span>
+      </span>
+    </div>
+  </EditorialHero>
 
-  <Stats
-    stats={[
-      { amount: 10, title: 'models reachable through one endpoint' },
-      { amount: 1, title: 'model provider aggregated' },
-      { amount: '24/7', title: 'the channel our own systems run on' },
-    ]}
-  />
-
-  <Features
+  <RulesGrid
     id="rules"
-    tagline="Rules first"
-    title="The rules, before the tour"
-    subtitle="A port states its rules at the gate. These three govern every account on the channel — the billing FAQ below carries the detail."
-    columns={3}
+    flushTop
+    eyebrow="Port rules · Read these first"
+    title="The rules of this lane"
+    subtitle="No sailing before the paperwork. These four rules are the whole contract in plain language — they come before everything else on this page, on purpose."
     items={[
       {
-        title: 'Billed by usage, nothing else',
-        description: 'No subscription, no seat fee, no minimum tier. If you do not call, you do not pay.',
-        icon: 'tabler:receipt',
+        title: 'Metered, never subscribed',
+        description: 'You pay for the tokens you actually use. No monthly seat fees, no minimum spend, no auto-renewing anything.',
       },
       {
-        title: 'Failed on our side? Not billed',
-        description: 'Calls that fail on our side are not metered as successful usage. Your usage view shows what was actually delivered.',
-        icon: 'tabler:shield-check',
+        title: 'Our failures are free',
+        description: 'A call that fails on our side — routing, gateway, upstream outage — is not billed. Your bugs are yours; ours are ours.',
       },
       {
-        title: 'Rates agreed before your first call',
-        description: 'Your rate is confirmed in writing at onboarding, set against upstream model pricing — never discovered on an invoice.',
-        icon: 'tabler:file-check',
-      },
-    ]}
-  />
-
-  <Features
-    id="pains"
-    tagline="The problem"
-    title="The hard part was never the models"
-    subtitle="Supply changed, usage changed, the rules changed. Models are plentiful — what enterprises cannot easily buy is stable, compliant, economical production use."
-    columns={3}
-    items={[
-      {
-        title: 'Fragmented access',
-        description:
-          'Every vendor means another account, another credential set, another integration. Each model you add raises the cost of keeping them all running.',
-        icon: 'tabler:apps',
-      },
-      {
-        title: 'Selection is guesswork',
-        description:
-          'Models iterate fast, and reasoning models and generation models are good at different things. Matching model to task is trial and error without a guide.',
-        icon: 'tabler:search',
-      },
-      {
-        title: 'Unclear compliance',
-        description:
-          'Cross-border data transfer, settlement and local deployment have no obvious path — and that uncertainty alone keeps large buyers on the shore.',
-        icon: 'tabler:scale',
-      },
-      {
-        title: 'Opaque cost and billing',
-        description:
-          'Usage, prices and billing ownership are scattered across vendors, currencies and billing cycles. Nobody can say what a workload actually cost.',
-        icon: 'tabler:receipt',
-      },
-      {
-        title: 'Channel risk',
-        description:
-          'Informal reselling, second-hand credits and account crackdowns. No enterprise puts production traffic on a channel it cannot diligence.',
-        icon: 'tabler:alert-triangle',
-      },
-    ]}
-  />
-
-  <Features
-    id="mechanism"
-    tagline="How the channel works"
-    title="One channel, three guarantees"
-    columns={3}
-    items={[
-      {
-        title: 'Aggregated routing',
-        description:
-          'One key reaches every major model family. Switch models by name, not by re-integrating a new vendor API each time your roadmap changes.',
-        icon: 'tabler:route',
-      },
-      {
-        title: 'Built on redundancy',
-        description:
-          'Multiple upstream providers sit behind the channel, so a single vendor outage does not stop your product. The same setup carries our own production systems every day.',
-        icon: 'tabler:shield-check',
+        title: 'Rates in writing, first',
+        description: 'Your rate card is agreed in writing before the account opens. It does not change quietly mid-month; changes arrive as a new quote, not a surprise.',
       },
       {
         title: 'Usage you can see',
-        description:
-          'Calls and spend are metered per key. You always know what flowed through the port — no bundled seats, no opaque tiers.',
-        icon: 'tabler:chart-bar',
+        description: 'Every key meters its own usage — model, tokens, cost — visible in the console at any time. The bill never needs faith.',
       },
     ]}
   />
 
-  <Features
-    id="lineup"
-    tagline="The catalogue"
-    title="What flows through the channel"
-    subtitle="10 models — curated, not dumped. Every model is activated per customer, after testing, against the work it will actually do. The catalogue is organised by the work, not by vendor."
-    columns={3}
+  <div class="pb-[76px] lg:pb-[112px]">
+    <DraftWall
+      stats={[
+        { value: 10, label: 'Models live on the channel today' },
+        { value: 1, label: 'Provider behind them — one integration, one bill' },
+        { value: 24, suffix: '/7', label: 'The lane is watched — routing and fallback never sleep' },
+      ]}
+    />
+  </div>
+
+  <StoryBeats
+    id="pains"
+    flushTop
+    eyebrow="Why teams switch"
+    title="The hard part was never the model."
+    subtitle="Every builder who lands here has already integrated a model API somewhere. They switch because of everything around the call — the accounts, the bills, the 3 a.m. outages. Five pains, in the order we hear them."
     items={[
       {
+        title: 'Five vendors, five dashboards',
+        description:
+          'One vendor for video, one for images, one for chat, one for speech — five keys, five top-ups, five bills to reconcile at month-end.',
+      },
+      {
+        title: 'Top-up or stop',
+        description:
+          'Prepaid balances run dry mid-campaign and the feature dies in production. Somebody has to watch balances like a hawk, forever.',
+      },
+      {
+        title: 'Prices that move quietly',
+        description:
+          'A rate changes, a tier is renamed, a “temporary” surcharge becomes permanent — and you find out from the invoice, not from an email.',
+      },
+      {
+        title: 'One outage, no fallback',
+        description:
+          'Your single provider goes down and your product goes with it. Rebuilding the integration under fire is the most expensive way to learn about redundancy.',
+      },
+      {
+        title: 'Support that answers in templates',
+        description:
+          'When billing looks wrong, you get a ticket number and a macro. The amount is too small to fight over and too annoying to forget — every single month.',
+      },
+    ]}
+  />
+
+  <CardsGrid
+    id="mechanism"
+    flushTop
+    columns={3}
+    eyebrow="How the lane works"
+    title="Three guarantees, built into the mechanism"
+    items={[
+      {
+        kicker: '01',
+        title: 'One key, every model',
+        description:
+          'A single OpenAI-compatible endpoint and key for the whole shelf. Adding a model is a parameter change, not a new integration project.',
+      },
+      {
+        kicker: '02',
+        title: 'Metering you can audit',
+        description:
+          'Usage is metered per key and per model, and failed-on-our-side calls are filtered before billing — the guarantee is in the code path, not in a refund policy.',
+      },
+      {
+        kicker: '03',
+        title: 'A human on the quay',
+        description:
+          'Billing questions reach the person who runs the exchange — on WhatsApp, in plain language, with the usage record open on both sides.',
+      },
+    ]}
+  />
+
+  <CardsGrid
+    id="lineup"
+    flushTop
+    eyebrow="The shelf"
+    title="What is on the channel"
+    subtitle="Organised by the job, not by vendor. One provider stands behind the shelf today — 10 models live — and the shelf grows by task, not by press release."
+    items={[
+      {
+        kicker: 'VIDEO',
         title: 'Video generation',
         description:
-          'Text-to-video and image-to-video generation — the fastest-growing enterprise workload on the channel, from product films to short-form content at production scale.',
-        icon: 'tabler:video',
+          'Text-to-video and image-to-video for product films, ads and social cuts — the heavy generation your own GPU corner cannot run.',
       },
       {
+        kicker: 'LANGUAGE',
         title: 'Language & reasoning',
-        description:
-          'Frontier reasoning and long-context language models for chat, agents, code and long documents — matched to the task: light models for simple work, flagships for complex work.',
-        icon: 'tabler:messages',
+        description: 'Chat, reasoning and long-form generation for agents, support desks and content pipelines — the everyday workhorse shelf.',
       },
       {
+        kicker: 'IMAGE',
         title: 'Image generation',
-        description: 'Image generation and editing models for product visuals, marketing assets and design work, activated per task.',
-        icon: 'tabler:photo',
+        description: 'Stills for commerce and campaigns — product scenes, covers, variations — generated through the same key as everything else.',
       },
       {
+        kicker: 'SPEECH',
         title: 'Speech',
-        description: 'Speech recognition and synthesis for voice products, call workflows and multilingual content.',
-        icon: 'tabler:microphone',
+        description: 'Synthesis and transcription for voice products, narration and meeting pipelines.',
       },
       {
+        kicker: 'EMBEDDINGS',
         title: 'Embeddings & reranking',
-        description: 'Embedding and reranking models that power search, retrieval (RAG) and recommendation pipelines.',
-        icon: 'tabler:database',
+        description: 'The quiet infrastructure of retrieval — vectors and rerankers behind the same endpoint as your chat calls.',
+      },
+      {
+        kicker: 'BY TASK',
+        title: 'Opened per task',
+        description:
+          'Tell us the job — a pipeline, a product feature, a campaign — and the account is scoped to exactly the models it needs, at rates quoted for that usage.',
       },
     ]}
   />
 
-  <Features
+  <RulesGrid
     id="architecture"
-    tagline="Under the deck"
+    flushTop
+    eyebrow="Under the quay"
     title="Four layers between you and the models"
-    columns={2}
     items={[
       {
-        title: 'Access layer',
-        description:
-          'Unified model access, protocol compatibility and one authentication. Keys are managed per team and per business line, with spend caps and model permissions.',
-        icon: 'tabler:api',
+        title: 'The gateway',
+        description: 'One OpenAI-compatible endpoint absorbs every model’s quirks — your code speaks one dialect, forever.',
       },
       {
-        title: 'Scheduling layer',
-        description:
-          'Intelligent routing, load balancing and failure retry. Every call is steered to the best available channel by availability, latency, error rate and cost.',
-        icon: 'tabler:route',
+        title: 'Routing & fallback',
+        description: 'Requests are routed per model with health checks; a sick route is drained before your users notice.',
       },
       {
-        title: 'Governance layer',
-        description:
-          'Metering, settlement and end-to-end observability. Usage breaks down by user, date, model and sub-account — and repeated material is cached, never charged twice.',
-        icon: 'tabler:chart-bar',
+        title: 'Metering & billing',
+        description: 'Per-key, per-model metering with the failure filter applied in-line — the same record you see is the record you are billed from.',
       },
       {
-        title: 'Network layer',
-        description:
-          'Global acceleration, nearest-point access and cross-region redundancy — the channel feels local wherever your users are.',
-        icon: 'tabler:world',
+        title: 'The console',
+        description: 'Keys, usage and balances in one place — the harbour office window, open around the clock.',
       },
     ]}
   />
 
-  <Features
+  <CardsGrid
     id="deploy"
-    tagline="Deployment"
-    title="Three ways to berth"
-    subtitle="The same channel at three depths of commitment — chosen by your use case and compliance needs."
+    flushTop
     columns={3}
+    eyebrow="Three ways to berth"
+    title="Use the lane the way your team works"
     items={[
       {
-        title: 'Cloud API',
-        description:
-          'Call the channel directly. Fastest to production, pay as you go, elastic by default — no machine room or ops team of your own. Right for most enterprise customers.',
-        icon: 'tabler:cloud',
+        kicker: 'CLOUD',
+        title: 'Hosted channel',
+        description: 'Use our endpoint and console as-is. Zero infrastructure on your side — apply, get a key, call.',
       },
       {
-        title: 'Dedicated gateway',
+        kicker: 'GATEWAY',
+        title: 'Your own gateway',
         description:
-          'Your own gateway: one entry managing many models, with usage statistics, bill splitting and permission management built in. For multi-department, multi-project organisations.',
-        icon: 'tabler:server',
+          'Your domain, your branding, our channel underneath — for teams reselling capacity or serving their own clients.',
       },
       {
-        title: 'On-premise',
+        kicker: 'ON-PREM',
+        title: 'Deployed in your walls',
         description:
-          'Open models deployed on your own servers — data never leaves your premises. For universities, institutions and data-sensitive industries.',
-        icon: 'tabler:building',
+          'The whole stack deployed inside your infrastructure, for compliance or volume — scoped and quoted as a project.',
       },
     ]}
   />
 
-  <Steps
-    title="Three steps to open the channel"
-    subtitle="Accounts are opened manually for now — no self-serve registration yet. That is deliberate: limits and routing are set for your use case, not a generic tier."
+  <RulesGrid
+    id="steps"
+    flushTop
+    eyebrow="Berthing procedure"
+    title="Three steps to your first call"
     items={[
       {
-        title: 'Step 1: <span class="font-medium">Apply</span>',
-        description: 'Contact us with what you are building and the models you expect to call.',
-        icon: 'tabler:message-circle',
+        title: 'Apply',
+        description: 'One WhatsApp conversation: what you are building, which models, roughly what volume. No forms, no sales funnel.',
       },
       {
-        title: 'Step 2: <span class="font-medium">Get your key</span>',
-        description: 'We provision your account and API key, with limits matched to your workload.',
-        icon: 'tabler:key',
+        title: 'Get your key',
+        description: 'Rates confirmed in writing, account opened by hand, key issued with your metering console.',
       },
       {
-        title: 'Step 3: <span class="font-medium">Change one line</span>',
-        description: 'Point your OpenAI-compatible client at our base URL, keep your code, start calling.',
-        icon: 'tabler:code',
+        title: 'Call',
+        description: 'Point your SDK at the endpoint and ship. Usage appears in your console from the first request.',
+      },
+    ]}
+  />
+
+  <Pricing
+    currency="¥"
+    id="billing"
+    classes={{ container: 'pt-0 lg:pt-0' }}
+    tagline="Billing"
+    title="Metered. In writing. No surprises."
+    subtitle="The standing models bill per call from the rate card below. Project and volume work is quoted per task — the number you agree in writing is the number on the bill."
+    prices={[
+      {
+        title: 'Video generation',
+        subtitle: 'Per generated video, by duration',
+        price: 30,
+        currency: '¥',
+        period: 'per video · 5s',
+        items: [
+          { description: '10-second video — ¥50 per video' },
+          { description: 'Text-to-video and image-to-video' },
+          { description: 'Calls that fail on our side are not billed' },
+        ],
+        callToAction: { text: 'Apply for an account', href: '/contact' },
+      },
+      {
+        title: 'Language models',
+        subtitle: 'Per million tokens, in / out',
+        price: 1,
+        currency: '¥',
+        period: 'per 1M tokens · from',
+        items: [
+          { description: 'DeepSeek V3.2 — ¥1 in / ¥1.5 out' },
+          { description: 'DeepSeek R1 — ¥2 in / ¥8 out' },
+          { description: 'Qwen3 235B — ¥1.5 in / ¥6 out' },
+          { description: 'Kimi K2 — ¥2 in / ¥8 out' },
+          { description: 'GLM-4.6 — ¥2 in / ¥8 out' },
+          { description: 'MiniMax M2 — ¥2 in / ¥8 out' },
+          { description: 'Doubao Seed 1.6 — ¥0.4 in / ¥4 out' },
+          { description: 'Hunyuan — ¥1 in / ¥4 out' },
+        ],
+        callToAction: { text: 'Apply for an account', href: '/contact' },
+      },
+      {
+        title: 'Image & speech',
+        subtitle: 'Per call, flat',
+        price: 0.2,
+        currency: '¥',
+        period: 'per image · from',
+        items: [
+          { description: 'Seedream 4.0 image — ¥0.2 per image' },
+          { description: 'Doubao speech synthesis — ¥0.2 per call' },
+          { description: 'Same failure rule: our side fails, you do not pay' },
+        ],
+        callToAction: { text: 'Apply for an account', href: '/contact' },
       },
     ]}
   />
 
   <FAQs
-    id="billing"
-    tagline="Billing, in plain terms"
-    title="How billing works"
-    subtitle="Token businesses run on billing trust. Here are the principles we bill by; exact rates are confirmed on your account quote before you start."
+    id="billing-faq"
+    classes={{ container: 'pt-0 lg:pt-0' }}
+    tagline="Billing FAQ"
+    title="The money questions, answered straight"
     items={[
       {
-        title: 'How am I charged?',
+        title: 'How am I billed, exactly?',
         description:
-          'By usage: tokens consumed through your key, metered per call. There is no subscription and no seat fee — if you do not call, you do not pay.',
+          'Per successful call or per token, metered by your key, at the rate card agreed in writing before the account opens. Usage is visible in your console at any time — the bill is just that record, totalled.',
       },
       {
-        title: 'Where does the platform take its cut?',
+        title: 'What counts as “failed on your side”?',
         description:
-          'On the channel itself: the rate on your quote is the rate you pay, set against upstream model pricing. The number is agreed before your first call, not discovered on an invoice.',
+          'Routing errors, gateway errors and upstream outages — anything where the failure happened after your request reached us and before a valid response existed. Malformed requests and quota stops on your side bill as usual; the metering record shows which is which.',
       },
       {
-        title: 'Are failed requests billed?',
+        title: 'Can rates change?',
         description:
-          'Calls that fail on our side are not metered as successful usage. Your usage view shows what was actually delivered.',
+          'Not quietly. A rate change arrives as a written notice with a date; what you called before that date bills at the old rate. If a new rate does not work for you, you can stop — there is no contract term holding your balance hostage.',
+      },
+      {
+        title: 'Is there a minimum spend or a subscription?',
+        description: 'Neither. Accounts are opened by application so the lane stays clean, but once open you pay only for usage.',
       },
       {
         title: 'How do I pay?',
         description:
-          'Payment terms are confirmed at onboarding and shown on the Contact page — the single site-wide source for payment details.',
-      },
-      {
-        title: 'Can I get an invoice?',
-        description: 'Ask at onboarding — invoicing options depend on your entity and are confirmed in writing before you start.',
-      },
-      {
-        title: 'What support do I get?',
-        description:
-          'Two published tiers. Enterprise: 7×24 support with a 15-minute first response. Standard: 5×8 support with a 2-hour first response. During testing, a vendor product specialist can join your session when the work needs one.',
-      },
-      {
-        title: 'Is there a self-serve console?',
-        description:
-          'The console exists on our platform subdomain and is being brought back online; until then, onboarding and account changes run through us directly. The button below takes you to application — not to a dead page.',
+          'Terms are confirmed in the same WhatsApp conversation as your application — see the payment terms on the contact page. No card is ever taken through this website.',
       },
     ]}
   />
 
-  <CallToAction
-    title="One key away from every model."
-    subtitle="Console access is being restored — accounts are opened manually in the meantime, usually within one business day."
-    actions={[
-      { variant: 'primary', text: 'Apply for an account', href: '/contact', icon: 'tabler:arrow-right' },
-      { text: 'Running a factory? See the systems', href: '/systems' },
-    ]}
-  />
+  <WhatsAppQR id="whatsapp" />
 </Layout>

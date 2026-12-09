@@ -1,284 +1,332 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import Features from '~/components/widgets/Features.astro';
-import Steps from '~/components/widgets/Steps.astro';
+import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import DraftWall from '~/components/widgets/DraftWall.astro';
+import StoryBeats from '~/components/widgets/StoryBeats.astro';
+import CardsGrid from '~/components/widgets/CardsGrid.astro';
+import RulesGrid from '~/components/widgets/RulesGrid.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
+import { CONTACT } from '~/site-nav';
 
 const metadata = {
-  title: '词元交易所——一个 key，调全部主流模型',
+  title: '词元交易所 — 一个 key 调多个 AI 模型 · 南海数港',
+  ignoreTitleTemplate: true,
   description:
-    '南海数港词元交易所：一个 OpenAI 兼容端点调全部主流模型，按量计费。账号人工开通——先联系申请。',
+    '给开发者用的、不挑厂商的 token 通道：视频、图像、语言、语音模型共用一个兼容 OpenAI 的 key。按量计费，我方失败不计费，费率先书面确认。',
 };
 ---
 
 <Layout metadata={metadata}>
-  <Hero
-    tagline="词元交易所 · 航道"
+  <EditorialHero
+    eyebrow="泊位 02 · 航道 — 词元交易所"
+    title="你要的模型，全在一条航道里。一个 key。"
+    subtitle="交易所把视频、图像、语言、语音模型装到同一个兼容 OpenAI 的端点后面。你只对接一次；航道由我们守着，计量诚实，费率在你第一次调用之前就写成文字。"
     actions={[
-      { variant: 'primary', text: '申请开户', href: '/zh/contact', icon: 'tabler:key' },
+      { variant: 'primary', text: '申请开户', href: '/zh/contact' },
       { text: '计费怎么算', href: '#billing' },
     ]}
   >
-    <Fragment slot="title">
-      一个 key，<span class="text-accent dark:text-white">调全部主流模型。</span>
-    </Fragment>
-    <Fragment slot="subtitle">
-      OpenAI 兼容端点，改一行地址，就能用一个 key 调全部主流模型。按量计费，用多少算多少。
-      我们的获客系统出厂就跑在这条通道上——自用验证过的，才卖给你。
-    </Fragment>
-  </Hero>
+    <div slot="below" class="rv mt-9" style="--d:.3s">
+      <span
+        class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--port-line)] bg-[var(--port-card)] px-4 py-2 font-mono text-[13px] text-muted"
+      >
+        <span class="live-dot"></span>
+        <span class="truncate">api.aaronalphax.com/v1</span>
+        <span class="hidden flex-none opacity-60 sm:inline">| 兼容 OpenAI</span>
+      </span>
+    </div>
+  </EditorialHero>
 
-  <Stats
-    stats={[
-      { amount: 10, title: '个模型，一个端点可达' },
-      { amount: 1, title: '家模型厂商聚合' },
-      { amount: '24/7', title: '自家系统天天跑的同一条通道' },
-    ]}
-  />
-
-  <Features
+  <RulesGrid
     id="rules"
-    tagline="先讲规矩"
-    title="规矩放前面，先说清再往下看"
-    subtitle="港的规矩写在港门口。这三条管所有通道账号——细则在下面的计费问答里，一处维护。"
-    columns={3}
+    flushTop
+    eyebrow="港的规矩 · 先看这里"
+    title="这条航道的规矩"
+    subtitle="手续没办完，不开船。这四条就是整份合同的大白话版本——故意放在这一页所有内容的前面。"
     items={[
       {
-        title: '只按量收费，没别的',
-        description: '没有订阅、没有席位费、没有最低档位。不调用，就不付钱。',
-        icon: 'tabler:receipt',
+        title: '只按量，永不订阅',
+        description: '你只为真正用掉的 token 付钱。没有月费人头费，没有最低消费，没有任何自动续费。',
       },
       {
         title: '我方失败，不计费',
-        description: '在我们这边失败的调用，不按成功用量计量。你的用量视图里只有真实交付的。',
-        icon: 'tabler:shield-check',
+        description: '失败发生在我方——路由、网关、上游故障——不计费。你的 bug 归你，我们的归我们。',
       },
       {
-        title: '费率先书面确认，再开始调用',
-        description: '费率在开户时按上游模型价格书面确认——不会等到账单来了才知道。',
-        icon: 'tabler:file-check',
-      },
-    ]}
-  />
-
-  <Features
-    id="pains"
-    tagline="问题"
-    title="难的不是模型本身"
-    subtitle="供给变了，用量变了，规则变了。模型越来越多，能稳定、合规、划算地用起来的企业却不多。"
-    columns={3}
-    items={[
-      {
-        title: '接入分散',
-        description: '多供应商、多账号、多套凭证，每接一个模型，集成与维护成本就高一分。',
-        icon: 'tabler:apps',
-      },
-      {
-        title: '选型困难',
-        description: '模型迭代快，推理型与生成型能力差异大，按任务匹配全凭猜测。',
-        icon: 'tabler:search',
-      },
-      {
-        title: '合规不清',
-        description: '跨境数据传输、结算与本地化部署没有明确路径，大买家因此却步。',
-        icon: 'tabler:scale',
-      },
-      {
-        title: '成本与账单不透明',
-        description: '用量、价格与账单归属跨供应商、跨币种、跨账期，难以追溯。',
-        icon: 'tabler:receipt',
-      },
-      {
-        title: '渠道风险',
-        description: '非正规转售、二手额度与账号风控——企业不敢把生产业务交出去。',
-        icon: 'tabler:alert-triangle',
-      },
-    ]}
-  />
-
-  <Features
-    id="mechanism"
-    tagline="通道机制"
-    title="一条通道，三重保证"
-    columns={3}
-    items={[
-      {
-        title: '聚合路由',
-        description: '一个 key 调全部主流模型家族。换模型只改名字，不用每换一家厂商就重接一套 API。',
-        icon: 'tabler:route',
-      },
-      {
-        title: '多供应商冗余',
-        description: '通道背后是多家上游供应商，单家出故障不拖停你的产品。同一套配置每天扛着我们自家生产系统在跑。',
-        icon: 'tabler:shield-check',
+        title: '费率先写下来',
+        description: '你的费率表在开户前书面确认。不会月中悄悄变；要变，是发一份新报价，不是塞一张惊喜账单。',
       },
       {
         title: '用量看得见',
-        description: '调用与花费按 key 计量。流过港的每一笔都清楚——没有席位捆绑，没有不透明的档位。',
-        icon: 'tabler:chart-bar',
+        description: '每个 key 独立计量——模型、token、费用——控制台随时可查。账单不需要靠信任。',
       },
     ]}
   />
 
-  <Features
-    id="lineup"
-    tagline="模型目录"
-    title="航道里跑什么"
-    subtitle="10 个模型——经过筛选，有序进场：模型按客户需求逐单开通，测试先行。目录按活儿分，不按厂商分。"
-    columns={3}
+  <div class="pb-[76px] lg:pb-[112px]">
+    <DraftWall
+      stats={[
+        { value: 10, label: '通道上今天在跑的模型' },
+        { value: 1, label: '背后的厂商——一次对接，一张账单' },
+        { value: 24, suffix: '/7', label: '航道有人守——路由与回退不睡觉' },
+      ]}
+    />
+  </div>
+
+  <StoryBeats
+    id="pains"
+    flushTop
+    eyebrow="为什么换过来"
+    title="难的从来不是模型本身。"
+    subtitle="每个落到这里的开发者，都在别处对接过模型 API。他们换过来，是因为调用之外的那些事——账号、账单、凌晨三点的故障。五个痛点，按我们听到的顺序。"
     items={[
+      {
+        title: '五个厂商，五个后台',
+        description: '视频一家、图像一家、对话一家、语音一家——五个 key、五次充值、月底五张账单要对。',
+      },
+      {
+        title: '余额断了，功能就死在生产环境',
+        description: '预付余额在活动中途见底，功能当场下线。总得有人像盯鹰一样盯着余额，永远。',
+      },
+      {
+        title: '价格悄悄地动',
+        description: '费率变了、档位改名了、「临时」附加费变永久了——你是从账单上知道的，不是从通知里。',
+      },
+      {
+        title: '一家宕机，没有回退',
+        description: '你唯一的供应商倒下，你的产品跟着倒。在火里重写对接，是学冗余最贵的方式。',
+      },
+      {
+        title: '客服只会回模板',
+        description: '账单不对，你拿到的是工单号和话术。金额小到不值得吵，又烦到每个月都忘不掉。',
+      },
+    ]}
+  />
+
+  <CardsGrid
+    id="mechanism"
+    flushTop
+    columns={3}
+    eyebrow="航道怎么跑"
+    title="三重保证，做进机制里"
+    items={[
+      {
+        kicker: '01',
+        title: '一个 key，全部模型',
+        description: '整个货架共用一个兼容 OpenAI 的端点和 key。加一个模型是改参数，不是立一个新对接项目。',
+      },
+      {
+        kicker: '02',
+        title: '计量可审计',
+        description: '用量按 key、按模型计量，我方失败的调用在计费前就被过滤——保证在代码路径里，不在退款政策里。',
+      },
+      {
+        kicker: '03',
+        title: '岸上有真人',
+        description: '计费问题直接找到经营交易所的人——WhatsApp、大白话、双方对着同一份用量记录说话。',
+      },
+    ]}
+  />
+
+  <CardsGrid
+    id="lineup"
+    flushTop
+    eyebrow="货架"
+    title="通道上有什么"
+    subtitle="按活儿分，不按厂商分。今天货架背后是一家厂商、10 个模型在跑——货架按任务长，不按新闻稿长。"
+    items={[
+      {
+        kicker: 'VIDEO',
+        title: '视频生成',
+        description: '文生视频与图生视频，做产品片、广告与社交短片——你自己的 GPU 角落跑不动的重活。',
+      },
+      {
+        kicker: 'LANGUAGE',
+        title: '语言与推理',
+        description: '对话、推理与长文本生成，喂智能体、客服台与内容管线——日常的主力货架。',
+      },
+      {
+        kicker: 'IMAGE',
+        title: '图像生成',
+        description: '电商与campaign用的静图——产品场景、封面、变体——和其它一切共用同一个 key。',
+      },
+      {
+        kicker: 'SPEECH',
+        title: '语音',
+        description: '合成与转写，服务语音产品、旁白与会议管线。',
+      },
+      {
+        kicker: 'EMBEDDINGS',
+        title: '向量与重排',
+        description: '检索背后的安静基础设施——向量与重排，和你的对话调用共用同一个端点。',
+      },
+      {
+        kicker: 'BY TASK',
+        title: '按任务开通',
+        description: '把活儿告诉我们——一条管线、一个产品功能、一场活动——账号只开这个任务需要的模型，费率按这个用量报。',
+      },
+    ]}
+  />
+
+  <RulesGrid
+    id="architecture"
+    flushTop
+    eyebrow="码头之下"
+    title="你和模型之间的四层"
+    items={[
+      {
+        title: '网关',
+        description: '一个兼容 OpenAI 的端点吸收每个模型的脾气——你的代码永远只说一种方言。',
+      },
+      {
+        title: '路由与回退',
+        description: '请求按模型路由并做健康检查；生病的线路在你的用户察觉之前就被抽干。',
+      },
+      {
+        title: '计量与计费',
+        description: '按 key、按模型计量，失败过滤在线内完成——你看到的那份记录，就是你被计费的那份。',
+      },
+      {
+        title: '控制台',
+        description: 'Key、用量、余额在一处——港务办公室的窗，全天候开着。',
+      },
+    ]}
+  />
+
+  <CardsGrid
+    id="deploy"
+    flushTop
+    columns={3}
+    eyebrow="三种靠岸方式"
+    title="按你团队干活的方式用这条航道"
+    items={[
+      {
+        kicker: 'CLOUD',
+        title: '托管通道',
+        description: '直接用我们的端点和控制台。你那边零基础设施——申请、拿 key、调用。',
+      },
+      {
+        kicker: 'GATEWAY',
+        title: '你自己的网关',
+        description: '你的域名、你的品牌、底下是我们的通道——适合转售能力或服务自己客户的团队。',
+      },
+      {
+        kicker: 'ON-PREM',
+        title: '部署进你的墙内',
+        description: '整套部署进你的基础设施，为合规或为体量——按项目定范围、报价。',
+      },
+    ]}
+  />
+
+  <RulesGrid
+    id="steps"
+    flushTop
+    eyebrow="靠岸手续"
+    title="三步到第一次调用"
+    items={[
+      {
+        title: '申请',
+        description: '一次 WhatsApp 对话：你在做什么、要哪些模型、大概什么量。没有表单，没有销售漏斗。',
+      },
+      {
+        title: '拿 key',
+        description: '费率书面确认，账号人工开好，key 连同你的计量控制台一起发出。',
+      },
+      {
+        title: '调用',
+        description: '把 SDK 指向端点就能发。用量从第一个请求起出现在你的控制台。',
+      },
+    ]}
+  />
+
+  <Pricing
+    currency="¥"
+    id="billing"
+    classes={{ container: 'pt-0 lg:pt-0' }}
+    tagline="计费"
+    title="按量。书面。无惊喜。"
+    subtitle="常驻模型按下面费率表逐次计费。项目与大用量按任务报价——书面确认的数字，就是账单上的数字。"
+    prices={[
       {
         title: '视频生成',
-        description: '文生视频、图生视频——企业级调用里增长最快的工作负载，从产品片到批量短视频内容，按生产规模交付。',
-        icon: 'tabler:video',
+        subtitle: '按条计费，看时长',
+        price: 30,
+        currency: '¥',
+        period: '每条 · 5 秒',
+        items: [
+          { description: '10 秒视频——¥50 每条' },
+          { description: '文生视频与图生视频' },
+          { description: '我方失败的调用不计费' },
+        ],
+        callToAction: { text: '申请开户', href: '/zh/contact' },
       },
       {
-        title: '文本与推理',
-        description: '前沿推理与长上下文语言模型，覆盖对话、智能体、代码与长文档；简单任务走轻量模型，复杂任务走旗舰模型。',
-        icon: 'tabler:messages',
+        title: '语言模型',
+        subtitle: '每百万 token，入 / 出',
+        price: 1,
+        currency: '¥',
+        period: '每百万 token · 起',
+        items: [
+          { description: 'DeepSeek V3.2 — 入 ¥1 / 出 ¥1.5' },
+          { description: 'DeepSeek R1 — 入 ¥2 / 出 ¥8' },
+          { description: 'Qwen3 235B — 入 ¥1.5 / 出 ¥6' },
+          { description: 'Kimi K2 — 入 ¥2 / 出 ¥8' },
+          { description: 'GLM-4.6 — 入 ¥2 / 出 ¥8' },
+          { description: 'MiniMax M2 — 入 ¥2 / 出 ¥8' },
+          { description: 'Doubao Seed 1.6 — 入 ¥0.4 / 出 ¥4' },
+          { description: 'Hunyuan — 入 ¥1 / 出 ¥4' },
+        ],
+        callToAction: { text: '申请开户', href: '/zh/contact' },
       },
       {
-        title: '图片生成',
-        description: '图片生成与编辑模型，服务产品视觉、营销素材与设计工作，按任务开通。',
-        icon: 'tabler:photo',
-      },
-      {
-        title: '语音',
-        description: '语音识别与合成，服务语音产品、通话流程与多语言内容。',
-        icon: 'tabler:microphone',
-      },
-      {
-        title: '向量与重排',
-        description: '向量与重排模型，撑起搜索、检索增强（RAG）与推荐流水线。',
-        icon: 'tabler:database',
-      },
-    ]}
-  />
-
-  <Features
-    id="architecture"
-    tagline="甲板之下"
-    title="你和模型之间的四层"
-    columns={2}
-    items={[
-      {
-        title: '接入层',
-        description: '统一模型接入、协议兼容、统一鉴权。Key 按团队与业务线管理，带费用上限与模型权限。',
-        icon: 'tabler:api',
-      },
-      {
-        title: '调度层',
-        description: '智能模型路由、负载均衡、失败重试。每次调用按可用性、延迟、错误率与成本，自动选最优通道。',
-        icon: 'tabler:route',
-      },
-      {
-        title: '治理层',
-        description: '用量计量、费用结算、全链路可观测。用量可按用户、日期、模型与子账户拆分；反复使用的资料沉淀为缓存，不再重复计费。',
-        icon: 'tabler:chart-bar',
-      },
-      {
-        title: '网络层',
-        description: '全球加速、就近接入、跨区域冗余——用户在哪，通道都像在本地。',
-        icon: 'tabler:world',
-      },
-    ]}
-  />
-
-  <Features
-    id="deploy"
-    tagline="部署"
-    title="三种靠岸方式"
-    subtitle="同一条航道，三种深度——按场景与合规要求定。"
-    columns={3}
-    items={[
-      {
-        title: '云端直接调用',
-        description: '最快上线、按量付费、弹性扩容，无需自建机房与运维团队。适合绝大多数企业客户。',
-        icon: 'tabler:cloud',
-      },
-      {
-        title: '专属网关',
-        description: '统一入口管理多家模型，自带用量统计、账单拆分与权限管理。适合多部门、多项目的大客户。',
-        icon: 'tabler:server',
-      },
-      {
-        title: '私有化部署',
-        description: '开源模型部署于你自有服务器，数据不出门。适合高校、机构与数据敏感行业。',
-        icon: 'tabler:building',
-      },
-    ]}
-  />
-
-  <Steps
-    title="开通三步"
-    subtitle="目前账号人工开通，暂未开放自助注册。这是有意的：额度和路由按你的用途设，不套通用档位。"
-    items={[
-      {
-        title: '第一步：<span class="font-medium">联系申请</span>',
-        description: '告诉我们你在做什么、预计调哪些模型。',
-        icon: 'tabler:message-circle',
-      },
-      {
-        title: '第二步：<span class="font-medium">拿 key</span>',
-        description: '我们给你开户、发 API key，额度按你的负载设好。',
-        icon: 'tabler:key',
-      },
-      {
-        title: '第三步：<span class="font-medium">改一行接入</span>',
-        description: '把 OpenAI 兼容客户端的 base URL 指过来，代码不动，开始调用。',
-        icon: 'tabler:code',
+        title: '图像与语音',
+        subtitle: '按次，一口价',
+        price: 0.2,
+        currency: '¥',
+        period: '每张图 · 起',
+        items: [
+          { description: 'Seedream 4.0 图像——¥0.2 每张' },
+          { description: 'Doubao 语音合成——¥0.2 每次' },
+          { description: '同一条失败规则：我方失败，你不付钱' },
+        ],
+        callToAction: { text: '申请开户', href: '/zh/contact' },
       },
     ]}
   />
 
   <FAQs
-    id="billing"
-    tagline="计费，明码"
-    title="计费怎么算"
-    subtitle="token 生意靠计费透明立身。以下是我们的计费原则；具体费率在开户报价时书面确认，你再开始调用。"
+    id="billing-faq"
+    classes={{ container: 'pt-0 lg:pt-0' }}
+    tagline="计费问答"
+    title="钱的问题，直说"
     items={[
       {
-        title: '怎么收费？',
-        description: '按量：按你 key 实际消耗的 token 逐次计量。没有订阅费、没有席位费——不调用，不花钱。',
+        title: '到底怎么计费？',
+        description:
+          '按成功调用或按 token，由你的 key 计量，按开户前书面确认的费率表。用量在控制台随时可查——账单就是那份记录加个总。',
       },
       {
-        title: '平台的钱赚在哪？',
-        description: '赚在通道本身：报价上的费率就是你付的费率，对着上游模型价格定。数字在第一次调用之前就谈定，不会出现在账单上才发现。',
+        title: '什么算「我方失败」？',
+        description:
+          '路由错误、网关错误、上游故障——请求到达我们之后、有效响应产生之前发生的一切失败。你那边的请求格式错误与额度停用照常计费；计量记录里写得清是哪一种。',
       },
       {
-        title: '失败的请求计费吗？',
-        description: '我们这边失败的调用不按成功用量计量。你的用量视图里只有真正交付成功的部分。',
+        title: '费率会变吗？',
+        description:
+          '不会悄悄变。费率调整以书面通知加生效日期送达；日期之前调的，按旧费率计。新费率不合适，你可以停——没有任何合同期把你的余额扣作人质。',
+      },
+      {
+        title: '有最低消费或订阅吗？',
+        description: '都没有。账号走申请制是为了让航道干净；开好之后，你只为用量付钱。',
       },
       {
         title: '怎么付款？',
-        description: '付款方式在开户时确认，统一以联系页口径为准——全站收款口径只在那一页维护。',
-      },
-      {
-        title: '能开票吗？',
-        description: '开户时提出——开票方式取决于你的主体，开通前书面确认。',
-      },
-      {
-        title: '服务标准是什么？',
-        description:
-          '两档明码：企业级 7×24 支持、15 分钟首响；标准级 5×8 支持、2 小时首响。测试阶段如有需要，厂商产品专家可以进群一起测。',
-      },
-      {
-        title: '有自助控制台吗？',
-        description:
-          '控制台在平台子域名上、正在恢复上线；恢复前开户与账户变更都直接找我们办。下面按钮是去申请开户——不会把你带到一个打不开的页面。',
+        description: '条款在你申请时的同一场 WhatsApp 对话里确认——收款口径见联系页。这个网站永远不收卡。',
       },
     ]}
   />
 
-  <CallToAction
-    title="离全部模型，只差一个 key。"
-    subtitle="控制台恢复中——眼下账号人工开通，一般一个工作日内办好。"
-    actions={[
-      { variant: 'primary', text: '申请开户', href: '/zh/contact', icon: 'tabler:arrow-right' },
-      { text: '做工厂的？看获客系统', href: '/zh/systems' },
-    ]}
-  />
+  <WhatsAppQR id="whatsapp" lang="zh" />
 </Layout>

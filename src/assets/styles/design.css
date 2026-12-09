@@ -1,0 +1,184 @@
+/* ---------------------------------------------------------------------------
+   Nanhai Data Port — design system layer.
+   Ported 2026-12-09 from the owner's design draft (upload.html): editorial
+   serif type (Newsreader) + Inter, zinc neutrals, one port-blue accent with
+   glow, 1120px container, 112px section rhythm, pill buttons, quiet motion.
+--------------------------------------------------------------------------- */
+
+/* Headings speak serif everywhere, at the draft's weight and measure. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-newsreader), 'Songti SC', 'Noto Serif SC', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+/* Eyebrow: the small blue label above section titles. */
+.port-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aw-color-accent);
+  font-weight: 500;
+}
+
+/* --- Reveal (draft spec) ---------------------------------------------------
+   Hidden only once the motion script arms the page (html.motion-armed);
+   .in is added by IntersectionObserver in PortMotion.astro. */
+html.motion-armed .rv {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.rv {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+html.motion-armed .rv.in,
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Hero atmosphere: drifting blue glow blobs (draft spec) --------------- */
+.port-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  background: var(--aw-color-accent);
+  animation: drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes drift {
+  to {
+    transform: translate(80px, 50px) scale(1.15);
+  }
+}
+
+/* Live dot (console header, case tag). */
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: livePulse 1.6s infinite;
+  flex: none;
+}
+@keyframes livePulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Case funnel bars: width animates when the case card reveals. */
+.port-bar {
+  flex: 1;
+  height: 30px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--aw-color-accent) 14%, transparent);
+  overflow: hidden;
+}
+.port-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--aw-color-accent);
+  border-radius: 8px;
+  transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: #fff;
+  font: 500 12px/30px var(--aw-font-sans);
+  font-style: normal;
+  padding-left: 10px;
+  white-space: nowrap;
+}
+.dark .port-bar i {
+  color: #04121c;
+}
+.in .port-bar i {
+  width: var(--w);
+}
+
+/* Number wall grid: bordered cells, 2-up on mobile, one row on desktop. */
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.wall-grid > div {
+  padding: 34px 26px;
+  border-top: 1px solid var(--port-line);
+}
+.wall-grid > div:nth-child(-n + 2) {
+  border-top: 0;
+}
+.wall-grid > div:nth-child(even) {
+  border-left: 1px solid var(--port-line);
+}
+@media (min-width: 1024px) {
+  .wall-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .wall-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .wall-grid > div {
+    border-top: 0;
+    border-left: 1px solid var(--port-line);
+  }
+  .wall-grid > div:first-child {
+    border-left: 0;
+  }
+}
+
+/* Berth-card bullet lists: short blue dash markers (draft spec). */
+.dash-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.dash-list li {
+  position: relative;
+  padding-left: 22px;
+}
+.dash-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 10px;
+  height: 1px;
+  background: var(--aw-color-accent);
+}
+
+/* Primary buttons lift on hover (draft spec). */
+.btn-primary {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.motion-armed .rv {
+    opacity: 1;
+    transform: none;
+  }
+  .in .port-bar i,
+  .port-bar i {
+    width: var(--w);
+  }
+}

@@ -1,0 +1,74 @@
+---
+export interface CaseResult {
+  amount: string;
+  label: string;
+}
+export interface CaseBar {
+  label: string;
+  pct: number;
+  display: string;
+}
+
+export interface Props {
+  tag: string;
+  title: string;
+  results: CaseResult[];
+  vizTitle: string;
+  bars: CaseBar[];
+  linkText?: string;
+  linkHref?: string;
+}
+
+const { tag, title, results, vizTitle, bars, linkText, linkHref } = Astro.props;
+---
+
+<div class="mx-auto max-w-[1120px] px-[22px]">
+  <div class="rv grid overflow-hidden rounded-[24px] border border-[var(--port-line)] bg-[var(--port-card)] lg:grid-cols-2">
+    <div class="p-[30px_24px] lg:p-11">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-[var(--port-line)] px-3 py-1 text-xs text-accent"
+      >
+        <span class="live-dot"></span>
+        {tag}
+      </span>
+      <h2 class="mt-5 text-[clamp(1.75rem,3.6vw,2.625rem)] text-heading">{title}</h2>
+      <div class="mt-4 text-muted">
+        <slot />
+      </div>
+      <div class="mt-[30px] grid grid-cols-3 gap-3.5">
+        {
+          results.map((r) => (
+            <div>
+              <span class="block font-heading text-[34px] leading-none text-accent">{r.amount}</span>
+              <p class="mt-1.5 text-[13px] text-muted">{r.label}</p>
+            </div>
+          ))
+        }
+      </div>
+      {
+        linkText && linkHref && (
+          <a href={linkHref} class="btn mt-8 !h-[34px] !px-4 !text-[13px]">
+            {linkText} →
+          </a>
+        )
+      }
+    </div>
+    <div
+      class="flex flex-col justify-center gap-3 border-t border-[var(--port-line)] p-10 lg:border-t-0 lg:border-l"
+      style="background: linear-gradient(160deg, var(--port-glow), transparent 70%)"
+    >
+      <span class="text-xs tracking-[0.06em] text-muted">{vizTitle}</span>
+      {
+        bars.map((b) => (
+          <div class="flex items-center gap-3 text-[13px]">
+            <span class="w-[106px] flex-none text-muted">{b.label}</span>
+            <div class="port-bar">
+              <i style={`--w:${b.pct}%`}>{b.display}</i>
+            </div>
+          </div>
+        ))
+      }
+      <slot name="viz" />
+    </div>
+  </div>
+</div>

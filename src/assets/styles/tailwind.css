@@ -5,6 +5,9 @@
 /* shadcn/ui-compatible tokens derived from the --aw-* variables. */
 @import './shadcn.css';
 
+/* Port design-system layer: tokens, aurora, marquee, motion gating. */
+@import './design.css';
+
 @variant dark (&:where(.dark, .dark *));
 
 @custom-variant intersect (&:not([no-intersect]));
@@ -25,6 +28,9 @@
   --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
 
   --animate-fade: fadeInUp 0.5s both;
+
+  /* One motion curve across the port design system. */
+  --ease-port: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   @keyframes fadeInUp {
     0% {
@@ -55,11 +61,11 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-lg border-gray-300 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3 px-6 ease-in duration-200 focus:ring-accent/50 focus:ring-2 focus:ring-offset-2 hover:bg-gray-50 hover:border-gray-400 dark:text-zinc-300 dark:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:border-zinc-600 cursor-pointer;
+  @apply inline-flex items-center justify-center rounded-full border-zinc-300 border bg-transparent font-medium text-center text-[15px] text-page leading-snug transition px-6 h-[46px] ease-in duration-200 focus:ring-accent/50 focus:ring-2 focus:ring-offset-2 hover:border-accent hover:text-accent dark:text-zinc-200 dark:border-zinc-700 dark:hover:border-accent dark:hover:text-accent cursor-pointer;
 }
 
 @utility btn-primary {
-  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+  @apply btn bg-primary text-white border-primary shadow-[0_8px_30px_-8px_var(--port-glow)] hover:bg-primary hover:border-primary hover:text-white dark:text-[#04121c] dark:bg-primary dark:border-primary dark:hover:bg-primary dark:hover:border-primary dark:hover:text-[#04121c];
 }
 
 @utility btn-secondary {

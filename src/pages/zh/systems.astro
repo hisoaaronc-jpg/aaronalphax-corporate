@@ -1,321 +1,309 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Features from '~/components/widgets/Features.astro';
+import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import CaseCard from '~/components/widgets/CaseCard.astro';
+import StoryBeats from '~/components/widgets/StoryBeats.astro';
 import Content from '~/components/widgets/Content.astro';
-import Pricing from '~/components/widgets/Pricing.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import ProductFilm from '~/components/widgets/ProductFilm.astro';
+import DraftWall from '~/components/widgets/DraftWall.astro';
+import CardsGrid from '~/components/widgets/CardsGrid.astro';
+import RulesGrid from '~/components/widgets/RulesGrid.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
+import { CONTACT } from '~/site-nav';
+import workbench from '~/assets/images/workbench.png';
 
 const metadata = {
-  title: 'AI 获客系统——潮信 TideSignal 与 TentReach',
+  title: 'AI 获客系统 — 潮信 TideSignal · 南海数港',
+  ignoreTitleTemplate: true,
   description:
-    '会自己找客户、自己聊客户的 AI 获客系统：找真实海外买家、24 小时聊与评级、转人工。买断部署在你自己服务器，名单是你的资产。',
+    '一套为工厂找真实海外买家的 AI 系统：自己开口聊、按你的规矩评级、把热线索交给业务员。买断制，部署在你自己的服务器上，几天上线。首个交付案例：帐篷工厂。',
 };
 ---
 
 <Layout metadata={metadata}>
-  <Hero
-    tagline="获客系统 · 码头"
+  <EditorialHero
+    eyebrow="泊位 01 · 码头 — AI 获客系统"
+    title="你的下一个海外买家已经在那儿了。这套系统去把他找出来。"
+    subtitle="潮信从公开记录里为你的工厂找真实买家，在 WhatsApp 上开口对话，按你的规矩给每条线索评级，再把热线索交到业务员手里。买断制，部署在你的服务器上，几天内第一批名单池上线——不是订阅，不是租来的名单。"
     actions={[
-      { variant: 'primary', text: '打开潮信工作台', href: 'https://go.aaronalphax.com', icon: 'tabler:radar' },
-      { text: '先联系我们', href: '/zh/contact' },
+      {
+        variant: 'primary',
+        text: '打开在线工作台',
+        href: 'https://go.aaronalphax.com',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      },
+      { text: '先找我们聊聊', href: CONTACT.whatsapp, target: '_blank', rel: 'noopener noreferrer' },
     ]}
-    image={{ src: '~/assets/images/workbench.png', alt: 'TentReach 工作台——AI 对话、评级与移交' }}
-  >
-    <Fragment slot="title">
-      会自己找客户、<span class="text-accent dark:text-white">自己聊客户</span>的 AI 获客系统。
-    </Fragment>
-    <Fragment slot="subtitle">
-      潮信 TideSignal 是通用版：行业配置一次，系统就从提单、企业注册库、地图与目录里拉真实买家——
-      然后 AI 24 小时接着聊、评级，把高意向的交到你团队手上。
-    </Fragment>
-  </Hero>
+    image={{
+      src: workbench,
+      alt: '潮信工作台——已交付的买家名单池，带来源链接与评级',
+      urlLabel: 'go.aaronalphax.com — 工作台 · 实时',
+    }}
+  />
 
-  <Features
-    id="case"
-    tagline="已交付案例 · TentReach"
-    title="案例：帐篷源头工厂，已交付、在运行"
-    subtitle="客户画像：一家做海外市场的帐篷户外源头工厂。交付物是 TentReach——按一个品类配置好、部署在客户自己这边的获客系统。我们的案例按品类呈现，不点客户名。目录条目——业务线：获客系统 · 品类：帐篷户外 · 交付形态：买断部署。新品类跑通一个、上架一个；宁可只摆一个真案例，不编十个。"
-    columns={2}
+  <div class="pb-[76px] lg:pb-[112px]">
+    <CaseCard
+      tag="已交付案例 · 泊位 01"
+      title="帐篷工厂：让海外询盘自己找上门。"
+      results={[
+        { amount: '3,149', label: '交付名单池的买家数' },
+        { amount: '93%', label: '带可查来源链接的记录' },
+        { amount: 'A·B·A', label: '首池评级构成' },
+      ]}
+      vizTitle="五问权重 · 按帐篷品类定死"
+      bars={[
+        { label: '月采购量', pct: 25, display: '25%' },
+        { label: '品类匹配', pct: 20, display: '20%' },
+        { label: '目标市场', pct: 20, display: '20%' },
+        { label: '认证门槛', pct: 18, display: '18%' },
+        { label: '交期', pct: 17, display: '17%' },
+      ]}
+    >
+      <p>
+        一家做户外帐篷出口的工厂，卖欧美市场——产品是真的、产能是真的、业务团队三个人。系统上线之前，新买家只来自一年两次的展会和平台分发的询盘。下面这个名单池，就是系统在他们服务器上建好、交付的成果。
+      </p>
+    </CaseCard>
+  </div>
+
+  <StoryBeats
+    id="case-pains"
+    flushTop
+    eyebrow="客户 · 之前"
+    title="每个外贸工厂都撞过的四堵墙。"
+    subtitle="一家做户外帐篷出口的工厂，卖欧美市场。产品是真的、产能是真的——增长卡在买家「找不着」上。当时是这四堵墙。"
     items={[
       {
-        title: '靠养业务员找客户，太贵',
-        description: '一个外贸业务员每月 ¥8,000–10,000，还没找到一个买家，工资先付了；而且只覆盖一个时区、一段上班时间。',
-        icon: 'tabler:users',
+        title: '展会：贵，而且一年只有两次',
+        description: '一年两场展会就是全部的管线。展会之间，一片空白——而一场展会的钱，比这套系统还贵。',
       },
       {
-        title: '租来的名单，同行也在用',
-        description: '从平台买名单，你买到的行，你的同行也买得到。工厂要的是一池别人租不到的名单。',
-        icon: 'tabler:files',
+        title: '平台等于租自己的客户',
+        description: '询盘从平台来，平台同时也服务你的竞争对手，按点击收费，钱一停人就没。',
       },
       {
-        title: '询盘回复慢，隔着时差',
-        description: '海外买家在我们的夜里问问题，第二天早上才回第一句——买家通常已经找下家了。',
-        icon: 'tabler:clock',
+        title: '买来的名单，到手就是死的',
+        description: '他们试过买数据：公司不对、邮箱是死的、来源说不清。从此对「线索名单」四个字零信任。',
       },
       {
-        title: '真买家埋在噪音里',
-        description: '目录和平台询盘里，真进口商、游客、中间商混在一起，团队没人手逐个验真假。',
-        icon: 'tabler:filter',
+        title: '三个业务员，时间全耗在找人上',
+        description: '每一小时花在挖买家上，就是一小时没花在成交上。找人这件事，必须从业务员身上卸下来。',
       },
     ]}
   />
 
   <Content
+    isAfterContent
     id="case-delivery"
-    tagline="交付了什么"
-    title="解法：一套在干活的闭环，不是一份名单"
+    title="工厂最后拿到了什么"
+    content="不是一份报告，也不是一个演示——是一套在他们自己服务器上跑着的系统，加上已经装好的第一批名单池。名单池只为他们这一个品类建：帐篷与户外装备的买家，从公开的贸易与注册记录里找出来，逐条验真、补全、评级之后，才交到人手里。业务员早上打开工作台，看到的是 A 级买家和评级的理由，要谈的对话，AI 已经先热过场了。"
     items={[
       {
-        title: '随系统交付 3,149 条品类名单池',
-        description: '来自提单、企业注册库、地图与目录，按帐篷户外品类组装；93% 的线索带可直达打开核查的来源链接。',
+        title: '一个 3,149 家的品类买家池',
+        description: '进口商、分销商、零售连锁和租赁运营商，覆盖他们的目标市场——不掺任何其他品类。',
       },
       {
-        title: '四层数据引擎',
-        description: '发现 → 验真（GLEIF / VIES 注册核验）→ 补全（用客户自己的 API key）→ 触达。付费源走客户的账，不经过我们。',
+        title: '93% 带可查来源',
+        description: '几乎每条记录都能点回它被找到的地方。剩下的被明确标出、不藏着——信不信，工厂自己决定。',
       },
       {
-        title: 'AI 客服：聊、评级、转人工',
-        description: '交付前用模拟买家对真实模型跑了三轮实测：意向评级 A／B／A，五件事全部问清，每轮都在该转人工时正确转人工。',
+        title: '按他们的规矩评 A / B / C',
+        description: '权重由下面五问定死。A 是「先打」，B 是「养着」，C 是「先放」——每条都写明理由。',
       },
       {
-        title: '部署在客户自己的服务器',
-        description: '系统和名单池都装在客户这边。名单是客户的资产，永不回流、永不转卖。',
+        title: 'WhatsApp 上的 AI 前台',
+        description: '全天候接第一轮询盘，在自然的聊天里把五问问清；该真人接管的那一刻，立刻交人。',
+      },
+      {
+        title: '系统本体，在他们的服务器上',
+        description: '买断。名单池、评级、每一次对话都归工厂——我们看不见、不汇总、不能转卖。',
       },
     ]}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">首单 ¥12,000，一次买断交付。</h3>
-      买断部署一次，之后它自己持续干活：新线索不断进来，AI 一直在聊，业务团队只把时间花在真正要下单的买家身上。
-    </Fragment>
-  </Content>
+    image={{
+      src: workbench,
+      alt: '名单池住的地方——业务员每天早上打开的工作台',
+    }}
+  />
 
   <ProductFilm lang="zh" />
 
-  <Features
-    id="case-depth"
-    tagline="品类深度 · 帐篷户外"
-    title="「做穿」在这个品类里长什么样"
-    subtitle="这些东西，通用数据库里一样都装不下。它们只存在于「一个品类被认真做完」之后——是交付里最难被抄走的部分。"
-    columns={2}
-    items={[
-      {
-        title: '看的是采购信号，不是关键词',
-        description: '帐篷品类的出货季节性、提单频次，在买家的询盘出现在任何地方之前，就先把「谁在备货」说出来了。',
-        icon: 'tabler:activity',
-      },
-      {
-        title: '用这个品类的行话',
-        description: '帐篷类型、面料、杆材、认证名称，都配进系统里——AI 开口像行内人，不像客服模板。',
-        icon: 'tabler:book',
-      },
-      {
-        title: '社群群组地图',
-        description: '这个品类的买家和代理商真正在聊天的 Facebook 群组，绘成地图作信号支线接入——活人需求，且如实标注它就是活人需求。',
-        icon: 'tabler:map',
-      },
-      {
-        title: '五问权重，按帐篷品类定死',
-        description: 'AI 问清五件事，权重按品类配：品类 20 · 数量 25 · 市场 20 · 认证 18 · 交期 17。权重随交付一起给，不是通用话术。',
-        icon: 'tabler:scale',
-      },
-    ]}
-  />
+  <div class="pb-[76px] lg:pb-[112px]">
+    <DraftWall
+      stats={[
+        { value: 3149, comma: true, label: '交付名单池的买家数' },
+        { value: 93, suffix: '%', label: '带可查来源链接的记录' },
+        { display: 'A·B·A', label: '首池评级构成——每个池都评级，不注水' },
+        { display: '¥12,000', label: '系统本体——买断，无订阅' },
+      ]}
+    />
+  </div>
 
-  <Stats
-    id="case-results"
-    tagline="已核实数字"
-    title="这次交付里到底有什么"
-    stats={[
-      { amount: '3,149', title: '随系统交付的品类线索' },
-      { amount: '93%', title: '线索带可直达核查的来源链接' },
-      { amount: 'A／B／A', title: '三轮模拟买家实测的意向评级' },
-      { amount: '¥12,000', title: '首单买断价，部署在客户服务器' },
-    ]}
-  />
-
-  <Features
+  <CardsGrid
     id="pillars"
-    tagline="三根支柱"
-    title="为真做外贸的人造，不是演示品"
+    flushTop
     columns={3}
+    eyebrow="为什么有效"
+    title="系统底下的三根支柱"
     items={[
       {
+        kicker: '01',
         title: '一个品类做穿',
-        description: '系统按你的品类配置——采购信号、行业术语、买家画像与认证要求——不是拿共享数据库全行业乱撒。',
-        icon: 'tabler:target-arrow',
+        description: '系统按品类调校——买家类型、行话、认证门槛——名单拿出来，像内行做的。',
       },
       {
-        title: 'AI 自己聊、评级、转人工',
-        description:
-          'AI 客服 24 小时在线：自然地聊，把五件事问清（品类、数量、市场、认证、交期），按 A/B/C 评级，意向一真立刻转人工。',
-        icon: 'tabler:messages',
+        kicker: '02',
+        title: '全闭环，一套系统',
+        description: '发现 → 验真 → 补全 → 对话 → 评级 → 转人工。多数工具只卖你其中一步；价值在环闭上。',
       },
       {
-        title: '名单是你的资产',
-        description: '买断、部署在你自己服务器。名单池是你的资产，永不回流、永不转卖给你的同行。',
-        icon: 'tabler:lock',
+        kicker: '03',
+        title: '部署在你的服务器',
+        description: '名单池是你的资产。永不进共享库，永不卖第二次——私有是架构，不是承诺。',
       },
     ]}
   />
 
-  <Features
+  <RulesGrid
     id="method"
-    tagline="方法"
-    title="真实客户是怎么来的"
-    subtitle="规矩不弯：只要真实数据——不编造线索、不猜联系方式，每条记录都可追溯到来源。"
-    columns={3}
+    flushTop
+    eyebrow="我们怎么做"
+    title="像建港一样建系统，不像打广告"
     items={[
       {
-        title: '从意向信号起步',
-        description: '近期真进口过你这个品类的买家，本身就在市场上。从海关提单里找他们——这是购买行为的硬证据，不是猜出来的名单。',
-        icon: 'tabler:radar',
+        title: '先定品类',
+        description: '从你的产品和买家出发——谁买这个、他们在哪登记、什么能证明他们是真的。',
       },
       {
-        title: '用官方来源验真',
-        description: '企业注册、增值税号查询与实时地图信息交叉核对，验不过的公司不进池子——验不明的买家，不当买家卖。',
-        icon: 'tabler:shield-check',
+        title: '找得宽，验得严',
+        description: '发现在公开来源上铺得宽；验真卡得严。小而真的池，胜过大而假的。',
       },
       {
-        title: '在买家会回复的地方触达',
-        description: '联系方式来自公开商业信息与官方来源——每条线索都留着来源链接，团队投入时间之前，一点就能复核。',
-        icon: 'tabler:send',
+        title: '按你的规矩评级',
+        description: '五问和权重按品类和你一起定。评级是你的判断力，被自动化了。',
+      },
+      {
+        title: '第一天起就是你的资产',
+        description: '一切落在你的服务器、你的账号名下。哪天我们不在了，你的系统照样跑。',
       },
     ]}
   />
 
   <Content
+    isAfterContent
     id="loop"
-    tagline="闭环"
-    title="从原始数据到评好级的买家，一套系统走完"
-    subtitle="发现（提单＋注册库＋地图＋目录，外加社群里的活人需求信号）→验真→补全→AI 对话→评级→转人工。社群信号是活人的真实需求、不是底册数据；它作为支线接入，碰不到验真过的核心池。"
+    title="一套系统，整个闭环"
+    content="大多数获客工具停在一张表格。潮信在你的服务器上把整个环跑完：从公开记录里发现买家，验真，补全决策人与联系方式，在 WhatsApp 上开口对话，按你的五问评级，再把热线索连同完整记录交到业务员手里。"
     items={[
-      { title: '来源真实可核', description: '每条线索都带来源链接，当场可查。' },
-      { title: '先验真再计数', description: '新批次自动跑注册库与税号核验（GLEIF / VIES）。' },
-      { title: '付费数据自备 key', description: '海关档案、联系人补全等付费源用你自己的 API key——费用走你的账，不经过我们。再说句实话：整条链里最便宜的一环恰恰是模型 token，花钱的是授权数据——那是固定成本，用得越多、每条线索摊得越薄。' },
+      { title: '发现', description: '贸易记录、注册库和地图持续扫描你的品类——不是一次性导出。' },
+      { title: '验真', description: '企业注册与税务数据库确认买家真实存在、在经营。死记录直接扔掉，不卖给你。' },
+      {
+        title: '补全',
+        description: '决策人、邮箱、电话从专业数据源补齐——查到才计费，账单永远不经我们的手。',
+      },
+      { title: '对话', description: 'AI 前台在 WhatsApp 上开口，在自然的聊天里把五问问清。' },
+      { title: '评级', description: '答案按你的权重打分——A、B、C，每条记录都写明理由。' },
+      { title: '转人工', description: 'A 级线索连同完整聊天记录交到业务员面前。人负责成交，系统负责跑腿。' },
     ]}
-    image={{ src: '~/assets/images/ai-brain.png', alt: 'AI 大脑三轮真实模型对话验证记录' }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">卖的不是名单，是整套在干活的闭环。</h3>
-      别人卖你一堆表格行。这套系统交付之后还在干活：新线索持续进来，AI 一直在聊，你的团队只花时间在真正要下单的买家身上。
-    </Fragment>
-  </Content>
+    image={{
+      src: workbench,
+      alt: '整个闭环装在一个工作台里——名单池、评级与对话同屏可见',
+    }}
+  />
 
-  <Pricing
-    id="pricing"
-    tagline="价格"
-    title="TentReach——帐篷户外版"
-    subtitle="第一个做穿的品类。买断价，部署在你的服务器。通用版潮信按行业配置报价，联系我们。"
-    prices={[
+  <CardsGrid
+    id="depth"
+    flushTop
+    eyebrow="品类深度"
+    title="为什么这份名单像内行做的"
+    subtitle="通用数据库卖给所有人同一批名字。这个池只为一个品类建——评级说的也是这个品类的话。"
+    items={[
       {
-        title: '首单',
-        subtitle: '首次部署，整套系统',
-        price: '¥12,000',
-        period: '一次性买断',
-        items: [
-          { description: '随系统交付 3,149 条品类现成名单池' },
-          { description: 'AI 客服：聊、评级、转人工，24 小时' },
-          { description: '部署在你的服务器，数据归你' },
-          { description: '团队共用一套，业务员协同跟进' },
-        ],
-        callToAction: { text: '从首单开始', href: '/zh/contact' },
+        title: '四类买家，分开评',
+        description: '进口商、分销商、零售连锁、租赁运营商分别标记、分别评级——租赁车队和零售连锁买帐篷的方式完全不同。',
       },
       {
-        title: '标准版',
-        subtitle: '买断，标准配置',
-        price: '¥19,800',
-        period: '一次性买断',
-        items: [
-          { description: '含首单全部内容' },
-          { description: '按你的工厂实际调品类配置' },
-          { description: '第三方数据层接好（用你的 key）' },
-          { description: '团队上手培训' },
-        ],
-        callToAction: { text: '选标准版', href: '/zh/contact' },
-        hasRibbon: true,
-        ribbonTitle: '标准',
+        title: '说行话，不堆关键词',
+        description: '搜索说的是品类自己的语言——glamping、探险、家庭露营、活动租赁——其他行业的形似者进不了池。',
       },
       {
-        title: '旗舰版',
-        subtitle: '买断，全配置',
-        price: '¥29,800',
-        period: '一次性买断',
-        items: [
-          { description: '含标准版全部内容' },
-          { description: '含社群活人信号支线' },
-          { description: '优先配置与培训' },
-          { description: '含首年服务费' },
-        ],
-        callToAction: { text: '选旗舰版', href: '/zh/contact' },
+        title: '认证门槛',
+        description: '阻燃与安全认证各市场不同。评级知道哪张证卡哪类买家，还会在聊天里问到。',
+      },
+      {
+        title: '季节性内置',
+        description: '户外采购看季节。触达节奏和评级权重跟着品类的采购日历走，不搞通用群发时间表。',
       },
     ]}
   />
 
-  <Features
-    id="extras"
-    title="同港其他泊位"
-    subtitle="同一套规矩：买断、部署在你这边。"
-    columns={2}
-    items={[
+  <Pricing
+    currency="¥"
+    id="pricing"
+    classes={{ container: 'pt-0 lg:pt-0' }}
+    tagline="价格"
+    title="一个价，买断。"
+    subtitle="没有订阅、没有按人头收租、没有续费绑架。系统买一次，跑在你自己的服务器上；它建起来的买家名单池，是你的资产。"
+    prices={[
       {
-        title: '制造业 AI 员工两件套——¥39,800',
-        description: '给制造工厂的 AI 员工系统（系统＋老板工作法手册），部署在你自己服务器，50/30/20 分期付款。样板部署 ¥29,800。',
-        icon: 'tabler:building-factory',
-      },
-      {
-        title: '泊位费——年服务费 ¥3,800／代运营 ¥1,800 每月',
-        description: '年服务费保系统更新；代运营是我们替你把整套循环跑起来。都是可选项，不买系统照样永久能用。',
-        icon: 'tabler:anchor',
+        title: '潮信系统',
+        subtitle: 'AI 获客 + AI 前台，部署在你的服务器',
+        price: '12,000',
+        currency: '¥',
+        period: '一次性',
+        items: [
+          { description: '整套系统部署在你自己的服务器上' },
+          { description: '首个品类买家池，建好并评级（交付案例 3,149 家）' },
+          { description: 'WhatsApp AI 前台——会聊、会评级、会转人工' },
+          { description: '业务团队用的工作台' },
+          { description: '数据源账号开在你名下（用量按成本直付）' },
+          { description: '付款前先给 3 天在线工作台试用' },
+        ],
+        callToAction: {
+          text: '先试用再说',
+          href: CONTACT.whatsapp,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+        },
       },
     ]}
   />
 
   <FAQs
-    id="trial"
-    tagline="试用"
-    title="先开工作台试试"
-    subtitle="试用走带密钥链接：从你首次打开起算 72 小时，按浏览器计。找我们拿密钥——已经有密钥的直接打开工作台。"
+    id="faq"
+    classes={{ container: 'pt-0 lg:pt-0' }}
+    tagline="常见问题"
+    title="工厂老板们问的"
     items={[
       {
-        title: '数据从哪来？',
+        title: '这不就是又一份卖给所有人的名单吗？',
         description:
-          '公开可查的来源：提单、企业注册库（GLEIF）、欧盟税号库（VIES）、地图与目录——支线再加社群里的活人需求帖。每条线索保留来源链接。',
+          '不是。系统部署在你的服务器上，名单池按你的品类建、开在你的账号名下。我们看不见你的池，更没法转卖——这是架构决定的，不是靠承诺。',
       },
       {
-        title: '名单归谁？',
-        description: '归你。系统买断、部署在你的服务器；名单池是你的资产，永不回流、不进任何共享库。',
+        title: '买家都是从哪来的？',
+        description: '公开来源：贸易与海关记录、企业注册库、地图与专业数据库。交付池里 93% 的记录带来源链接，你自己点开就能验。',
       },
       {
-        title: '真实获客为什么非得烧数据费和 token？',
+        title: '除了 ¥12,000，我还要付什么？',
         description:
-          '因为真实买家变不出来。任何号称「不接第三方数据、不烧 token 就能批量抓真实海外客户」的系统，只有两种：拿样例数据演示，或者违规爬取——后者封号、惹官司。真能交付的系统，为授权数据和算力付费，而且把账摆在明处给你看。',
+          '数据源的用量，直接付到你自己名下的账号、按成本计——只为真正查到的记录付费，账号在你名下。没有订阅，没有按人头收费。',
       },
       {
-        title: '要不要自己备 API key？',
-        description:
-          '付费第三方数据（海关档案、联系人补全）需要——你直接向服务商注册付费，费用和数据都在你的账户里。基础系统不依赖它们也能跑。',
+        title: '第一批名单池多久能上线？',
+        description: '以天计，不是以月计。交付案例的名单池——3,149 家评好级的买家——就是部署的一部分。你品类的时间线，付款前确认清楚。',
       },
       {
-        title: '在国内能打开吗？',
-        description: '试用版跑在海外托管，国内无合适网络可能打不开或很慢。付费部署装在你自己的服务器，不存在这个问题。',
+        title: '我的品类不是帐篷，行吗？',
+        description: '方法不挑品类，深度按品类建。来聊——做不了、做不好的品类，我们会在收钱之前直说。',
       },
       {
-        title: '交付后谁管售后？',
-        description: '我们管——年服务费 ¥3,800 保更新；代运营 ¥1,800/月是我们替你跑。买断本身永久有效。',
+        title: '能先试再买吗？',
+        description: '可以——在线工作台 3 天试用，从你第一次打开起算。名单池、评级、AI 对话都跑给你看，再决定付不付钱。',
       },
     ]}
   />
 
-  <CallToAction
-    title="你的买家已经在外面了。"
-    subtitle="告诉我们你的品类。系统按品类配置——第一批线索来自真实贸易数据，不是从别人手里租来的名单。"
-    actions={[
-      { variant: 'primary', text: '拿试用密钥', href: '/zh/contact', icon: 'tabler:key' },
-      { text: '打开工作台', href: 'https://go.aaronalphax.com' },
-    ]}
-  />
+  <WhatsAppQR id="whatsapp" lang="zh" />
 </Layout>

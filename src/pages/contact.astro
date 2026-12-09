@@ -1,87 +1,143 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Features from '~/components/widgets/Features.astro';
+import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import StoryBeats from '~/components/widgets/StoryBeats.astro';
+import CardsGrid from '~/components/widgets/CardsGrid.astro';
 import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import { CONTACT } from '~/site-nav';
 
 const metadata = {
-  title: 'Contact & Onboarding',
+  title: 'Contact & Onboarding — Nanhai Data Port',
   description:
-    'The single site-wide contact and payment reference for Nanhai Data Port · Token Exchange: systems trials, token accounts, and payment terms.',
+    'Talk to the owner directly: WhatsApp, phone or email. How onboarding works for the lead-gen system and the token channel, and the payment terms, in plain language.',
 };
+
+const channels = [
+  {
+    kicker: 'FASTEST',
+    title: 'WhatsApp',
+    description: 'The harbour office window. Messages reach the owner directly — usually answered within the day.',
+    cta: 'Open the chat',
+    href: CONTACT.whatsapp,
+    external: true,
+  },
+  {
+    kicker: 'VOICE',
+    title: 'Phone',
+    description: 'For anything easier said than typed. If we miss you, WhatsApp is the fastest way back.',
+    cta: 'Call now',
+    href: CONTACT.phoneHref,
+    external: false,
+  },
+  {
+    kicker: 'WRITTEN',
+    title: 'Email',
+    description: 'For documents, scopes and anything that needs a paper trail. Same inbox the owner reads.',
+    cta: 'Write to us',
+    href: `mailto:${CONTACT.email}`,
+    external: false,
+  },
+];
 ---
 
 <Layout metadata={metadata}>
-  <HeroText
-    tagline="Contact"
-    title="One port, one front desk"
-    subtitle="Every contact and payment detail for both lines lives on this page only — if it is not here, it is not official."
+  <EditorialHero
+    compact
+    eyebrow="Berthing office · Contact"
+    title="Talk to the person who runs the port."
+    subtitle="No sales team, no ticket system. Every channel below lands on the owner’s desk — pick the one that suits the conversation."
+    actions={[
+      {
+        variant: 'primary',
+        text: 'WhatsApp — fastest',
+        href: CONTACT.whatsapp,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      },
+      { text: 'Write an email', href: `mailto:${CONTACT.email}` },
+    ]}
   />
 
-  <Features2
-    title="Reach us"
-    columns={3}
+  <div class="mx-auto max-w-[1120px] px-[22px] pt-14">
+    <div class="grid gap-[18px] md:grid-cols-3">
+      {
+        channels.map((c, i) => (
+          <article
+            class="rv rounded-[20px] border border-[var(--port-line)] bg-[var(--port-card)] p-[34px] transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_30px_60px_-34px_var(--port-glow)]"
+            style={`--d:${(i * 0.08).toFixed(2)}s`}
+          >
+            <span class="text-xs tracking-[0.12em] text-accent">{c.kicker}</span>
+            <h3 class="mt-3 text-2xl text-heading">{c.title}</h3>
+            <p class="mt-2.5 mb-7 text-muted">{c.description}</p>
+            <a
+              href={c.href}
+              class="btn !h-[34px] !px-4 !text-[13px]"
+              {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {c.cta} →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <WhatsAppQR id="whatsapp" />
+
+  <StoryBeats
+    id="onboarding"
+    flushTop
+    eyebrow="How berthing works"
+    title="From first hello to live, in four steps."
+    subtitle="The same four steps for both berths. Nothing starts — and nothing is billed — before step three, where you confirm the scope and the price in writing."
     items={[
       {
-        title: 'WhatsApp',
-        description: 'Fastest for trials and onboarding — tap to chat.',
-        icon: 'tabler:brand-whatsapp',
-        callToAction: { text: 'Chat on WhatsApp', href: CONTACT.whatsapp, target: '_blank' },
+        title: 'Tell us the job',
+        description:
+          'One conversation: for the system, your product and your buyers; for the channel, what you are building and roughly what volume. Five minutes of questions, no forms.',
       },
       {
-        title: 'Phone',
-        description: 'Business hours, China time; WhatsApp reaches us outside them.',
-        icon: 'tabler:phone',
-        callToAction: { text: 'Call', href: CONTACT.phoneHref },
+        title: 'We scope it, in writing',
+        description:
+          'You get a written scope: what will be built or opened, what it costs, what (if anything) recurs, and the timeline. For systems, a 3-day trial on the live workbench comes before any of this binds.',
       },
       {
-        title: 'Email',
-        description: `${CONTACT.email} — for quotes, invoices and anything that needs a paper trail.`,
-        icon: 'tabler:mail',
-        callToAction: { text: 'Write to us', href: `mailto:${CONTACT.email}` },
+        title: 'You confirm, then we start',
+        description: 'Work begins only after your confirmation. This is the one step that needs you — everything after it is our job.',
+      },
+      {
+        title: 'Go live, with the owner on call',
+        description:
+          'The system is deployed on your server, or the key is issued with its console. Support afterwards is the same WhatsApp thread — the person who scoped it is the person who answers.',
       },
     ]}
   />
 
-  <WhatsAppQR id="whatsapp" lang="en" />
-
-  <Features
-    title="How onboarding works"
-    columns={2}
+  <CardsGrid
+    id="payment"
+    flushTop
+    eyebrow="Payment terms"
+    title="The money part, in plain language"
     items={[
       {
-        title: 'Systems — trial & deployment',
-        description:
-          'Tell us your category and factory basics. We issue a keyed trial link (72 hours from your first open), then deploy the bought-out system on your server once you confirm. First order ¥12,000; milestones 50/30/20 where they apply.',
-        icon: 'tabler:radar',
+        kicker: 'BERTH 01',
+        title: 'Systems — bought outright',
+        description: 'One price, agreed in writing before work starts. Paid against delivery milestones we confirm together in the onboarding conversation.',
+        list: [
+          '¥12,000 one-time for the TideSignal system — no subscription',
+          'Data-source usage bills to your own accounts, at cost',
+          'The 3-day trial comes first — payment follows proof',
+        ],
       },
       {
-        title: 'Token Exchange — account opening',
-        description:
-          'Tell us what you are building and which models you expect to call. We open the account manually, set your key and limits, and confirm rates in writing before your first call.',
-        icon: 'tabler:key',
-      },
-    ]}
-  />
-
-  <Features2
-    title="Payment terms"
-    subtitle="The site-wide reference. Details are confirmed on your quote or invoice — never pay to details from anywhere else."
-    columns={2}
-    items={[
-      {
-        title: 'China (CNY)',
-        description:
-          'WeChat Pay, Alipay or corporate bank transfer. Payment details are provided with your quote; system deployments follow the agreed milestone schedule.',
-        icon: 'tabler:building-bank',
-      },
-      {
-        title: 'International',
-        description:
-          'Available channels vary and are confirmed in writing at onboarding, before any payment. If a channel is not confirmed on your quote, do not use it.',
-        icon: 'tabler:world',
+        kicker: 'BERTH 02',
+        title: 'Token channel — metered',
+        description: 'Rates confirmed in writing before the account opens. You pay for successful usage only.',
+        list: [
+          'No minimum spend, no subscription, no card on file',
+          'Calls that fail on our side are not billed',
+          'Rate changes arrive as written notice, never as a surprise',
+        ],
       },
     ]}
   />

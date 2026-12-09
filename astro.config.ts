@@ -38,6 +38,22 @@ export default defineConfig({
   // consumed through the `--font-inter` CSS variable in CustomStyles.astro.
   fonts: [
     {
+      // Newsreader (variable serif, display optical size) — the editorial
+      // headline voice of the port design system. Self-hosted latin subset,
+      // downloaded from Google Fonts; CJK headings fall back to Songti /
+      // Noto Serif SC per the design stack.
+      provider: fontProviders.local(),
+      name: 'Newsreader',
+      cssVariable: '--font-newsreader',
+      fallbacks: ['Songti SC', 'Noto Serif SC', 'Georgia', 'serif'],
+      options: {
+        variants: [
+          { weight: 400, style: 'normal', src: ['./src/assets/fonts/newsreader-latin.woff2'] },
+          { weight: 500, style: 'normal', src: ['./src/assets/fonts/newsreader-latin.woff2'] },
+        ],
+      },
+    },
+    {
       // Self-hosted Inter (static weights bundled in src/assets/fonts) — no
       // build-time CDN fetch, per brand spec.
       provider: fontProviders.local(),

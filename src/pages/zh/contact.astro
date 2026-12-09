@@ -1,83 +1,133 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Features from '~/components/widgets/Features.astro';
+import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import StoryBeats from '~/components/widgets/StoryBeats.astro';
+import CardsGrid from '~/components/widgets/CardsGrid.astro';
 import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import { CONTACT } from '~/site-nav';
 
 const metadata = {
-  title: '联系与开通',
-  description: '南海数港 · 词元交易所全站唯一的联系与收款口径：系统试用、token 开户与付款方式都在这一页。',
+  title: '联系与开通 — 南海数港',
+  ignoreTitleTemplate: true,
+  description: '直接和港主谈：WhatsApp、电话或邮件。获客系统与 token 通道的开通流程，以及收款口径，全部大白话写清。',
 };
+
+const channels = [
+  {
+    kicker: 'FASTEST',
+    title: 'WhatsApp',
+    description: '港务办公室的窗。消息直达港主本人——通常当天回复。',
+    cta: '打开聊天',
+    href: CONTACT.whatsapp,
+    external: true,
+  },
+  {
+    kicker: 'VOICE',
+    title: '电话',
+    description: '适合说比打字快的事。没接到的话，WhatsApp 是找回来最快的方式。',
+    cta: '现在拨打',
+    href: CONTACT.phoneHref,
+    external: false,
+  },
+  {
+    kicker: 'WRITTEN',
+    title: '邮件',
+    description: '适合文件、范围说明和一切需要留痕的事。同一个收件箱，港主本人看。',
+    cta: '写邮件',
+    href: `mailto:${CONTACT.email}`,
+    external: false,
+  },
+];
 ---
 
 <Layout metadata={metadata}>
-  <HeroText
-    tagline="联系"
-    title="一个港，一个前台"
-    subtitle="两条线的联系方式与收款口径只在这一页维护——不在这页上的，就不是官方口径。"
-  />
-
-  <Features2
-    title="联系我们"
-    columns={3}
-    items={[
+  <EditorialHero
+    compact
+    eyebrow="靠岸办公室 · 联系"
+    title="直接和管这个港的人谈。"
+    subtitle="没有销售团队，没有工单系统。下面每个渠道都落到港主本人的桌上——挑顺手的那个就行。"
+    actions={[
       {
-        title: 'WhatsApp',
-        description: `试用与开通最快走这里，点开就聊。`,
-        icon: 'tabler:brand-whatsapp',
-        callToAction: { text: 'WhatsApp 聊', href: CONTACT.whatsapp, target: '_blank' },
+        variant: 'primary',
+        text: 'WhatsApp — 最快',
+        href: CONTACT.whatsapp,
+        target: '_blank',
+        rel: 'noopener noreferrer',
       },
-      {
-        title: '电话',
-        description: `工作时间内接听；其他时间请走 WhatsApp。`,
-        icon: 'tabler:phone',
-        callToAction: { text: '拨打', href: CONTACT.phoneHref },
-      },
-      {
-        title: '邮箱',
-        description: `${CONTACT.email}——报价、开票与需要留痕的事走这里。`,
-        icon: 'tabler:mail',
-        callToAction: { text: '写邮件', href: `mailto:${CONTACT.email}` },
-      },
+      { text: '写封邮件', href: `mailto:${CONTACT.email}` },
     ]}
   />
+
+  <div class="mx-auto max-w-[1120px] px-[22px] pt-14">
+    <div class="grid gap-[18px] md:grid-cols-3">
+      {
+        channels.map((c, i) => (
+          <article
+            class="rv rounded-[20px] border border-[var(--port-line)] bg-[var(--port-card)] p-[34px] transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_30px_60px_-34px_var(--port-glow)]"
+            style={`--d:${(i * 0.08).toFixed(2)}s`}
+          >
+            <span class="text-xs tracking-[0.12em] text-accent">{c.kicker}</span>
+            <h3 class="mt-3 text-2xl text-heading">{c.title}</h3>
+            <p class="mt-2.5 mb-7 text-muted">{c.description}</p>
+            <a
+              href={c.href}
+              class="btn !h-[34px] !px-4 !text-[13px]"
+              {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {c.cta} →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
 
   <WhatsAppQR id="whatsapp" lang="zh" />
 
-  <Features
-    title="开通怎么办"
-    columns={2}
+  <StoryBeats
+    id="onboarding"
+    flushTop
+    eyebrow="靠岸怎么办"
+    title="从打招呼到上线，四步。"
+    subtitle="两个泊位同一套四步。第三步之前什么都不启动、什么都不计费——第三步是你书面确认范围与价格的那一步。"
     items={[
       {
-        title: '获客系统——试用与部署',
-        description:
-          '告诉我们你的品类与工厂基本情况。我们发带密钥的试用链接（首次打开起算 72 小时），你确认后把买断系统部署到你的服务器。首单 ¥12,000；适用分期的按 50/30/20 走。',
-        icon: 'tabler:radar',
+        title: '把活儿告诉我们',
+        description: '一次对话：系统这边说你的产品和买家；通道这边说你在做什么、大概什么量。五分钟问答，没有表单。',
       },
       {
-        title: '词元交易所——开户',
-        description: '告诉我们你在做什么、预计调哪些模型。我们人工开户、设好 key 与额度，费率在第一次调用前书面确认。',
-        icon: 'tabler:key',
+        title: '我们出书面范围',
+        description:
+          '你会拿到一份写下来的范围：要建什么或开什么、多少钱、有没有持续费用、时间线。系统这边，3 天在线工作台试用在这一切生效之前。',
+      },
+      {
+        title: '你确认，然后我们开工',
+        description: '你的确认之后才动手。这是唯一需要你出手的一步——之后的都是我们的活。',
+      },
+      {
+        title: '上线，港主随叫随到',
+        description: '系统部署到你的服务器，或者 key 连同控制台一起发出。之后的售后还是同一条 WhatsApp 线程——当初谈范围的人，就是回你消息的人。',
       },
     ]}
   />
 
-  <Features2
-    title="收款口径"
-    subtitle="全站唯一出处。付款细节以你的报价单/账单为准——不要向其他任何地方出现的账号付款。"
-    columns={2}
+  <CardsGrid
+    id="payment"
+    flushTop
+    eyebrow="收款口径"
+    title="钱的部分，大白话"
     items={[
       {
-        title: '国内（人民币）',
-        description: '微信、支付宝或对公转账。付款细节随报价单一并发你；系统部署按约定节点付款。',
-        icon: 'tabler:building-bank',
+        kicker: 'BERTH 01',
+        title: '系统 — 买断',
+        description: '一个价，开工前书面确认。按我们在开通对话里共同确认的交付节点付款。',
+        list: ['潮信系统 ¥12,000 一次性——无订阅', '数据源用量付到你自己名下的账号，按成本', '先 3 天试用——付款在验证之后'],
       },
       {
-        title: '国际',
-        description: '可用通道时有变化，开户时书面确认后再付款。报价单上没确认的通道，不要用。',
-        icon: 'tabler:world',
+        kicker: 'BERTH 02',
+        title: 'Token 通道 — 按量',
+        description: '费率在开户前书面确认。你只为成功的用量付钱。',
+        list: ['无最低消费、无订阅、不留卡', '我方失败的调用不计费', '费率调整走书面通知，永不搞突然袭击'],
       },
     ]}
   />

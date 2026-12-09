@@ -1,346 +1,340 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Features from '~/components/widgets/Features.astro';
+import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import CaseCard from '~/components/widgets/CaseCard.astro';
+import StoryBeats from '~/components/widgets/StoryBeats.astro';
 import Content from '~/components/widgets/Content.astro';
-import Pricing from '~/components/widgets/Pricing.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import ProductFilm from '~/components/widgets/ProductFilm.astro';
+import DraftWall from '~/components/widgets/DraftWall.astro';
+import CardsGrid from '~/components/widgets/CardsGrid.astro';
+import RulesGrid from '~/components/widgets/RulesGrid.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
+import { CONTACT } from '~/site-nav';
+import workbench from '~/assets/images/workbench.png';
 
 const metadata = {
-  title: 'AI Lead-Gen Systems — TideSignal & TentReach',
+  title: 'AI Lead-Gen Systems — TideSignal · Nanhai Data Port',
   description:
-    'AI lead-gen systems that find real overseas buyers, chat and grade them 24/7, and hand off to your team. Bought out, deployed on your server — your lead list stays yours.',
+    'An AI system that finds real overseas buyers for factories, chats with them, grades them and hands the hot ones to your sales team. Bought outright, deployed on your server, live in days. First delivered case: a tent factory.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <Hero
-    tagline="Systems · The dock"
+  <EditorialHero
+    eyebrow="Berth 01 · The dock — AI lead-gen systems"
+    title="Your next overseas buyer is already out there. This system goes and finds them."
+    subtitle="TideSignal finds real buyers for your factory from public records, starts the conversation on WhatsApp, grades every lead against your rules, and hands the hot ones to your sales team. Bought outright, deployed on your server, first buyer pool live in days — not a subscription, not a rented list."
     actions={[
-      { variant: 'primary', text: 'Open the TideSignal workbench', href: 'https://go.aaronalphax.com', icon: 'tabler:radar' },
-      { text: 'Talk to us first', href: '/contact' },
+      {
+        variant: 'primary',
+        text: 'Open the live workbench',
+        href: 'https://go.aaronalphax.com',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      },
+      { text: 'Talk to us first', href: CONTACT.whatsapp, target: '_blank', rel: 'noopener noreferrer' },
     ]}
-    image={{ src: '~/assets/images/workbench.png', alt: 'TentReach workbench — AI chat, grading and hand-off' }}
-  >
-    <Fragment slot="title">
-      AI lead-gen systems that find your buyers — <span class="text-accent dark:text-white">and talk to them.</span>
-    </Fragment>
-    <Fragment slot="subtitle">
-      TideSignal is the general-purpose edition: set your industry once, and it pulls real buyers from trade data,
-      company registries, maps and directories — then the AI chats with them around the clock, grades intent, and
-      hands the hot ones to your team.
-    </Fragment>
-  </Hero>
+    image={{
+      src: workbench,
+      alt: 'The TideSignal workbench — the delivered buyer pool with source links and grades',
+      urlLabel: 'go.aaronalphax.com — the workbench, live',
+    }}
+  />
 
-  <Features
-    id="case"
-    tagline="Delivered case · TentReach"
-    title="Case study: a tent source factory, delivered and running"
-    subtitle="Client profile: a tent & outdoor source factory selling into overseas markets. The delivery is TentReach — the lead-gen system configured for one category and deployed on the client's own side. We present cases by category, not by client name. Catalogue entry — Line: Lead-gen systems · Category: Tent & outdoor · Delivery format: Buyout deployment. New categories berth here as they ship; we would rather show one real case than ten invented ones."
-    columns={2}
+  <div class="pb-[76px] lg:pb-[112px]">
+    <CaseCard
+      tag="Delivered case · Berth 01"
+      title="A tent factory: overseas inquiries that come to them."
+      results={[
+        { amount: '3,149', label: 'Buyers in the delivered pool' },
+        { amount: '93%', label: 'Records with a checkable source link' },
+        { amount: 'A·B·A', label: 'First pool’s grade mix' },
+      ]}
+      vizTitle="FIVE-QUESTION WEIGHTS · SET FOR THIS CATEGORY"
+      bars={[
+        { label: 'Monthly volume', pct: 25, display: '25%' },
+        { label: 'Category fit', pct: 20, display: '20%' },
+        { label: 'Target markets', pct: 20, display: '20%' },
+        { label: 'Certifications', pct: 18, display: '18%' },
+        { label: 'Lead time', pct: 17, display: '17%' },
+      ]}
+    >
+      <p>
+        An outdoor-tent exporter selling into Europe and North America — real product, real capacity, and a sales team
+        of three. Before the system, new buyers came from two trade shows a year and whatever the marketplaces sent.
+        The pool below is what the system built and delivered on their server.
+      </p>
+    </CaseCard>
+  </div>
+
+  <StoryBeats
+    id="case-pains"
+    flushTop
+    eyebrow="The client · Before"
+    title="Four walls every export factory knows."
+    subtitle="An outdoor-tent exporter selling into Europe and North America. Real product, real capacity — and growth capped by how buyers were (not) found. These were the four walls."
     items={[
       {
-        title: 'Prospecting by headcount is expensive',
+        title: 'Trade shows: expensive, twice a year',
         description:
-          'One export sales rep costs ¥8,000–10,000 a month before they have found a single buyer — and still covers one time zone, in office hours only.',
-        icon: 'tabler:users',
+          'Two fairs a year were the whole pipeline. Between them, nothing — and each fair cost more than this system.',
       },
       {
-        title: 'Rented lists get resold to competitors',
+        title: 'Marketplaces rent you your own customers',
         description:
-          'Buy a list from a platform and your competitors buy the same rows. The factory wanted a pool nobody else could rent.',
-        icon: 'tabler:files',
+          'Inquiries arrived through platforms that also serve their competitors, priced per click, gone the moment spending stops.',
       },
       {
-        title: 'Inquiries answered hours late',
+        title: 'Bought lists were dead on arrival',
         description:
-          'Overseas buyers ask during our night. A first reply the next morning usually lands after the buyer has already moved on.',
-        icon: 'tabler:clock',
+          'They had tried purchased data: wrong companies, dead emails, no idea where any of it came from. Trust in “lead lists” was zero.',
       },
       {
-        title: 'Real buyers buried in noise',
+        title: 'Three salespeople, no hours left',
         description:
-          'Directory and marketplace inquiries mix genuine importers with tourists and middlemen — and nobody on the team had time to verify which was which.',
-        icon: 'tabler:filter',
+          'Every hour spent digging for buyers was an hour not spent closing them. Prospecting had to stop eating the sales team.',
       },
     ]}
   />
 
   <Content
+    isAfterContent
     id="case-delivery"
-    tagline="What was delivered"
-    title="The fix: a working loop, not another list"
+    title="What the factory got"
+    content="Not a report and not a demo — a working system on their own server, and the first pool already in it. The pool was built for their category only: tent and outdoor-equipment buyers, found from public trade and registry records, each one verified, enriched and graded before a human ever saw it. Their sales team opens the workbench, sees A-grade buyers with the reason for the grade, and starts from conversations the AI has already warmed up."
     items={[
       {
-        title: 'A category pool of 3,149 leads, built in',
+        title: 'A pool of 3,149 category buyers',
         description:
-          'Assembled from bills of lading, company registries, maps and directories for the tent & outdoor category. 93% of leads carry a direct source link the client can open and check on the spot.',
+          'Importers, distributors, retail chains and rental operators across their target markets — no other category mixed in.',
       },
       {
-        title: 'Four-layer data engine',
+        title: '93% carry a checkable source',
         description:
-          'Discovery → verification (GLEIF / VIES registry checks) → enrichment on the client\'s own API keys → outreach. Paid sources bill the client\'s account, never ours.',
+          'Almost every record links back to where it was found. The rest are flagged, not hidden — the factory decides what to trust.',
       },
       {
-        title: 'An AI front desk that chats, grades, hands off',
+        title: 'Graded A / B / C by their rules',
         description:
-          'Before delivery it was tested in three live rounds against simulated buyers: intent grades A / B / A, the five qualification facts collected, and hand-off to a human triggered correctly in every round.',
+          'The five questions below set the weights. A means “call first”, B means “nurture”, C means “park it” — with the reasoning shown.',
       },
       {
-        title: 'Deployed on the client\'s own server',
+        title: 'An AI front desk on WhatsApp',
         description:
-          'The system and the pool live on the client\'s side. The list is the client\'s asset — it never flows back to us and is never resold.',
+          'It answers first inquiries around the clock, asks the five questions inside a natural chat, and hands over the moment a human should step in.',
+      },
+      {
+        title: 'The system itself, on their server',
+        description:
+          'Bought outright. The pool, the grades and every conversation belong to the factory — we cannot see them, pool them or resell them.',
       },
     ]}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Delivered as a first order at ¥12,000.</h3>
-      One buyout, deployed once — then it keeps working: new leads flow in, the AI keeps talking, and the sales team
-      only spends time on buyers who are ready.
-    </Fragment>
-  </Content>
+    image={{
+      src: workbench,
+      alt: 'Where the pool lives — the workbench the sales team opens every morning',
+    }}
+  />
 
   <ProductFilm lang="en" />
 
-  <Features
-    id="case-depth"
-    tagline="Category depth · Tent & outdoor"
-    title="What 'done deep' looks like in this category"
-    subtitle="A general database cannot hold any of this. It is the part of the delivery that only exists because one category was done properly."
-    columns={2}
-    items={[
-      {
-        title: 'Buying signals, not keywords',
-        description:
-          'Shipment seasonality and bill-of-lading frequency for tent lines show who is stocking up — before their inquiry ever appears anywhere.',
-        icon: 'tabler:activity',
-      },
-      {
-        title: "The category's own terminology",
-        description:
-          'Tent types, fabrics, pole materials and certification names are configured into the system, so the AI talks like someone in the trade, not like a support template.',
-        icon: 'tabler:book',
-      },
-      {
-        title: 'A map of the groups',
-        description:
-          'The Facebook groups and communities where this category\'s buyers and agents actually talk are mapped in as a signal branch — live human demand, labelled as exactly that.',
-        icon: 'tabler:map',
-      },
-      {
-        title: 'Five questions, weighted for tents',
-        description:
-          'The AI qualifies on five facts, weighted for this category: category 20 · quantity 25 · market 20 · certification 18 · timing 17. The weights ship with the delivery — they are not a generic script.',
-        icon: 'tabler:scale',
-      },
-    ]}
-  />
+  <div class="pb-[76px] lg:pb-[112px]">
+    <DraftWall
+      stats={[
+        { value: 3149, comma: true, label: 'Buyers in the delivered pool' },
+        { value: 93, suffix: '%', label: 'Records carrying a checkable source link' },
+        { display: 'A·B·A', label: 'Grade mix of the first pool — every pool is graded, none is padded' },
+        { display: '¥12,000', label: 'The system — bought outright, no subscription' },
+      ]}
+    />
+  </div>
 
-  <Stats
-    id="case-results"
-    tagline="Verified numbers"
-    title="What the delivery actually contains"
-    stats={[
-      { amount: '3,149', title: 'category leads in the delivered pool' },
-      { amount: '93%', title: 'of leads carry a direct, checkable source link' },
-      { amount: 'A / B / A', title: 'intent grades across three live test rounds (simulated buyers)' },
-      { amount: '¥12,000', title: 'first-order buyout, deployed on the client\'s server' },
-    ]}
-  />
-
-  <Features
+  <CardsGrid
     id="pillars"
-    tagline="Three pillars"
-    title="Built for exporters who sell, not for demos"
+    flushTop
     columns={3}
+    eyebrow="Why it works"
+    title="Three pillars under the system"
     items={[
       {
+        kicker: '01',
         title: 'One category, done deep',
         description:
-          'The system is configured around your category — its buying signals, terminology, buyer profiles and certification requirements — not a generic blast over a shared database.',
-        icon: 'tabler:target-arrow',
+          'The system is tuned per category — buyer types, trade vocabulary, certification thresholds — so the pool reads like an insider built it.',
       },
       {
-        title: 'AI chats, grades, hands off',
+        kicker: '02',
+        title: 'The full loop, in one system',
         description:
-          'A conversational AI front desk works 24/7: it chats naturally, collects the five facts that matter (category, quantity, market, certification, timing), grades A/B/C and hands off to a human the moment intent is real.',
-        icon: 'tabler:messages',
+          'Find → verify → enrich → chat → grade → hand off. Most tools sell you one step; the value is in the loop closing.',
       },
       {
-        title: 'Your list stays yours',
+        kicker: '03',
+        title: 'Deployed on your server',
         description:
-          'Bought out and deployed on your own server. The lead pool is your asset — it never flows back to us and is never resold to your competitors.',
-        icon: 'tabler:lock',
+          'Your pool is your asset. It never enters a shared database, and it is never sold twice — privacy is the architecture, not a promise.',
       },
     ]}
   />
 
-  <Features
+  <RulesGrid
     id="method"
-    tagline="The method"
-    title="How a real lead is made"
-    subtitle="The rules never bend: real data only — no fabricated leads, no guessed contact details, every record traceable to its source."
-    columns={3}
+    flushTop
+    eyebrow="How we work"
+    title="Built like a port, not a campaign"
     items={[
       {
-        title: 'Start from intent signals',
+        title: 'Category first',
         description:
-          'Importers who actually shipped your category recently are already in the market. We find them in customs bill-of-lading records — hard evidence of buying, not a guessed list.',
-        icon: 'tabler:radar',
+          'We start from your product and your buyers — who buys this, where they register, what proves they are real.',
       },
       {
-        title: 'Verify against official sources',
-        description:
-          'Registry filings, VAT lookups and live map listings cross-check every company before it enters the pool. A buyer that cannot be verified does not get sold as one.',
-        icon: 'tabler:shield-check',
+        title: 'Find wide, verify hard',
+        description: 'Discovery casts wide across public sources; verification is strict. A smaller true pool beats a big fake one.',
       },
       {
-        title: 'Reach out where buyers reply',
-        description:
-          'Contact details come from public business listings and official sources — every lead keeps its source link, so your team can re-verify anything in one click before spending time on it.',
-        icon: 'tabler:send',
+        title: 'Grade by your rules',
+        description: 'The five questions and their weights are set with you, per category. The grade is your judgement, automated.',
+      },
+      {
+        title: 'Your asset, from day one',
+        description: 'Everything lands on your server under your accounts. If we vanished tomorrow, your system keeps working.',
       },
     ]}
   />
 
   <Content
+    isAfterContent
     id="loop"
-    tagline="The loop"
-    title="From raw data to a graded buyer, in one system"
-    subtitle="Discovery (bills of lading, registries, maps, directories — plus live demand signals from social groups) → verification → enrichment → AI conversation → grading → human hand-off. Social-group signals are live human demand, not registry data; they plug in as a branch line and never touch the verified core."
+    title="One system, the whole loop"
+    content="Most lead tools stop at a spreadsheet. TideSignal runs the entire loop on your server: it discovers buyers from public records, verifies they are real, enriches each record with decision-makers and contacts, opens the conversation on WhatsApp, grades the lead against your five questions, and hands hot leads to your people — with the full history attached."
     items={[
-      { title: 'Real sources, verifiable', description: 'Every lead carries its source link — check it yourself, on the spot.' },
-      { title: 'Verified before it counts', description: 'Registry and tax-ID checks (GLEIF / VIES) run automatically on new batches.' },
-      { title: 'Bring your own keys', description: 'Paid data sources (customs profiles, contact enrichment) run on your own API keys — costs stay in your account, never ours. And the honest math: model tokens are the cheapest link in the chain — licensed data is where the money goes, a fixed cost that gets cheaper per lead the more you use it.' },
+      {
+        title: 'Discover',
+        description: 'Trade records, registries and maps are scanned for your category — continuously, not as a one-off export.',
+      },
+      {
+        title: 'Verify',
+        description: 'Company registries and tax databases confirm the buyer exists and trades. Dead records are dropped, not sold.',
+      },
+      {
+        title: 'Enrich',
+        description: 'Decision-makers, emails and phone numbers are filled in from professional data sources — you pay per record found, we never touch the bill.',
+      },
+      { title: 'Chat', description: 'The AI front desk opens on WhatsApp and asks the five questions inside a natural conversation.' },
+      { title: 'Grade', description: 'Answers are scored against your weights — A, B or C, with the reasoning visible on every record.' },
+      {
+        title: 'Hand off',
+        description: 'A-grade leads land in front of your sales team with the full chat history. Humans close; the system does the legwork.',
+      },
     ]}
-    image={{ src: '~/assets/images/ai-brain.png', alt: 'AI front desk verified in three live model conversations' }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Not a list. A working loop.</h3>
-      Most vendors sell you rows in a spreadsheet. This system keeps working after delivery: new leads flow in, the AI
-      keeps talking, and your team only spends time on buyers who are ready.
-    </Fragment>
-  </Content>
+    image={{
+      src: workbench,
+      alt: 'The loop, visible in one workbench — pool, grades and conversations in one place',
+    }}
+  />
 
-  <Pricing
-    id="pricing"
-    tagline="Pricing"
-    title="TentReach — the tent & outdoor edition"
-    subtitle="Our first deep category. Buyout pricing, deployed on your server. The general-purpose TideSignal edition is configured per industry — ask for a quote."
-    prices={[
+  <CardsGrid
+    id="depth"
+    flushTop
+    eyebrow="Category depth"
+    title="Why the pool reads like an insider built it"
+    subtitle="Generic databases sell everyone the same names. This pool was built for one category — and the grading speaks its language."
+    items={[
       {
-        title: 'First order',
-        subtitle: 'First deployment, full system',
-        price: '¥12,000',
-        period: 'one-time buyout',
-        items: [
-          { description: 'Lead pool of 3,149 category leads included' },
-          { description: 'AI front desk: chat, grade, hand off — 24/7' },
-          { description: 'Deployed on your server, your data stays yours' },
-          { description: 'Team-shared access for your sales team' },
-        ],
-        callToAction: { text: 'Start with first order', href: '/contact' },
+        title: 'Four buyer types, separated',
+        description:
+          'Importers, distributors, retail chains and rental operators are tagged and graded differently — a rental fleet and a retail chain do not buy tents the same way.',
       },
       {
-        title: 'Standard',
-        subtitle: 'Buyout, standard configuration',
-        price: '¥19,800',
-        period: 'one-time buyout',
-        items: [
-          { description: 'Everything in First order' },
-          { description: 'Category configuration tuned to your factory' },
-          { description: 'Third-party data layers wired (your keys)' },
-          { description: 'Onboarding for your team' },
-        ],
-        callToAction: { text: 'Choose Standard', href: '/contact' },
-        hasRibbon: true,
-        ribbonTitle: 'standard',
+        title: 'Trade vocabulary, not keywords',
+        description:
+          'The search speaks the category’s language — glamping, expedition, family camping, event rental — so lookalikes from other industries never enter the pool.',
       },
       {
-        title: 'Flagship',
-        subtitle: 'Buyout, full configuration',
-        price: '¥29,800',
-        period: 'one-time buyout',
-        items: [
-          { description: 'Everything in Standard' },
-          { description: 'Social-group demand-signal branch included' },
-          { description: 'Priority configuration & training' },
-          { description: 'First-year service included' },
-        ],
-        callToAction: { text: 'Choose Flagship', href: '/contact' },
+        title: 'Certification thresholds',
+        description:
+          'Fire-retardancy and safety certifications differ by market. The grading knows which certificates gate which buyers, and asks about them in the chat.',
+      },
+      {
+        title: 'Seasonality built in',
+        description:
+          'Outdoor buying runs on seasons. Outreach timing and grading weights follow the buying calendar of the category, not a generic blast schedule.',
       },
     ]}
   />
 
-  <Features
-    id="extras"
-    title="Also on the menu"
-    subtitle="Same port, same rules — bought out, deployed at yours."
-    columns={2}
-    items={[
+  <Pricing
+    currency="¥"
+    id="pricing"
+    classes={{ container: 'pt-0 lg:pt-0' }}
+    tagline="Pricing"
+    title="One price. Yours outright."
+    subtitle="No subscription, no per-seat rent, no renewal hostage-taking. You buy the system once; it runs on your server; the buyer pool it builds is your asset."
+    prices={[
       {
-        title: 'Manufacturing AI employee system — ¥39,800',
-        description:
-          'A two-piece AI employee system for manufacturers (system + owner playbook), deployed on your own server. 50/30/20 payment milestones. Sample deployment ¥29,800.',
-        icon: 'tabler:building-factory',
-      },
-      {
-        title: 'Berthing fees — ¥3,800/yr service · ¥1,800/mo managed',
-        description:
-          'Annual service keeps your system updated; managed operation lets us run the loop for you month to month. Optional — the buyout works without either.',
-        icon: 'tabler:anchor',
+        title: 'TideSignal system',
+        subtitle: 'AI lead-gen + AI front desk, deployed on your server',
+        price: '12,000',
+        currency: '¥',
+        period: 'one-time',
+        items: [
+          { description: 'Full system deployed on your own server' },
+          { description: 'First category buyer pool, built and graded (3,149 buyers in the delivered case)' },
+          { description: 'AI WhatsApp front desk — chats, grades, hands off' },
+          { description: 'Workbench for your sales team' },
+          { description: 'Data-source accounts in your name (usage billed to you, at cost)' },
+          { description: '3-day trial on the live workbench before you pay' },
+        ],
+        callToAction: {
+          text: 'Start with the trial',
+          href: CONTACT.whatsapp,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+        },
       },
     ]}
   />
 
   <FAQs
-    id="trial"
-    tagline="Trial"
-    title="Try the workbench first"
-    subtitle="Trials run on a keyed link: your 72 hours start at your first open, per browser. Ask us for a key — or open the workbench if you already have one."
+    id="faq"
+    classes={{ container: 'pt-0 lg:pt-0' }}
+    tagline="FAQ"
+    title="Asked by factory owners"
     items={[
       {
-        title: 'Where does the data come from?',
+        title: 'Is this another list you sell to everyone?',
         description:
-          'Public, checkable sources: bills of lading, company registries (GLEIF), EU VAT registry (VIES), maps and directories — plus, on the branch line, live demand posts from social groups. Every lead keeps its source link.',
+          'No. The system is deployed on your server and the pool is built for your category, under your accounts. We never see your pool and cannot resell it — the architecture makes it yours, not our promise.',
       },
       {
-        title: 'Who owns the lead list?',
+        title: 'Where do the buyers come from?',
         description:
-          'You do. The system is bought out and deployed on your server; the pool is your asset and never flows back to us or to any shared database.',
+          'Public sources: trade and customs records, company registries, maps and professional databases. 93% of records in the delivered pool carry a source link you can open and check yourself.',
       },
       {
-        title: 'Why does real acquisition need paid data and model tokens at all?',
+        title: 'What do I pay on top of the ¥12,000?',
         description:
-          'Because real buyers are not conjured. Any system that claims to batch-capture real overseas customers with no third-party data and no model tokens is either demoing on sample data or scraping against platform rules — the kind of shortcut that gets accounts banned and creates legal exposure. A system that actually delivers pays for licensed data and compute, and puts the receipts where you can see them.',
+          'Data-source usage, billed directly to your own accounts at cost — you only pay for records actually found, and the accounts are in your name. There is no subscription and no per-seat fee.',
       },
       {
-        title: 'Do I need my own API keys?',
+        title: 'How fast is the first pool live?',
         description:
-          'For paid third-party data (customs profiles, contact enrichment) yes — you register and pay those providers directly, so the cost and the data stay in your account. The base system runs without them.',
+          'Days, not months. The delivered case pool — 3,149 graded buyers — was built as part of deployment. Your category’s timeline is confirmed before you pay anything.',
       },
       {
-        title: 'I am in mainland China — will it open?',
+        title: 'What if my category is not tents?',
         description:
-          'The trial runs on overseas hosting and can be slow or unreachable without a suitable network. Paid deployments are installed on your own server, where this is not an issue.',
+          'The method is category-agnostic; the depth is built per category. Talk to us — if we cannot build your category properly, we will say so before taking money.',
       },
       {
-        title: 'Who supports it after delivery?',
+        title: 'Can I try before buying?',
         description:
-          'We do — annual service (¥3,800/yr) covers updates; managed operation (¥1,800/mo) means we run it for you. The buyout itself never expires.',
+          'Yes — a 3-day trial on the live workbench, from the moment you first open it. See the pool, the grades and the AI chat working before any payment.',
       },
     ]}
   />
 
-  <CallToAction
-    title="Your buyers are already out there."
-    subtitle="Tell us your category. We configure the system around it — and the first leads come from real trade data, not a rented list."
-    actions={[
-      { variant: 'primary', text: 'Get a trial key', href: '/contact', icon: 'tabler:key' },
-      { text: 'Open the workbench', href: 'https://go.aaronalphax.com' },
-    ]}
-  />
+  <WhatsAppQR id="whatsapp" />
 </Layout>

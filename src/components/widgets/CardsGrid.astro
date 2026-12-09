@@ -1,0 +1,48 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+
+export interface GridCard {
+  kicker?: string;
+  title: string;
+  description: string;
+  list?: string[];
+}
+
+export interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  items: GridCard[];
+  columns?: 2 | 3;
+  flushTop?: boolean;
+}
+
+const { id, eyebrow, title, subtitle, items, columns = 2, flushTop = false } = Astro.props;
+---
+
+<WidgetWrapper id={id} containerClass={flushTop ? 'pt-0 lg:pt-0' : ''}>
+  <Headline tagline={eyebrow} title={title} subtitle={subtitle} />
+  <div class:list={['grid gap-[18px] md:grid-cols-2', { 'lg:grid-cols-3': columns === 3 }]}>
+    {
+      items.map((item, i) => (
+        <article
+          class="rv relative overflow-hidden rounded-[20px] border border-[var(--port-line)] bg-[var(--port-card)] p-[34px] transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_30px_60px_-34px_var(--port-glow)]"
+          style={`--d:${(i * 0.08).toFixed(2)}s`}
+        >
+          {item.kicker && <span class="text-xs tracking-[0.12em] text-accent">{item.kicker}</span>}
+          <h3 class="mt-3 text-2xl text-heading">{item.title}</h3>
+          <p class="mt-2.5 text-muted" set:html={item.description} />
+          {item.list && (
+            <ul class="dash-list mt-5 text-[15px]">
+              {item.list.map((li) => (
+                <li set:html={li} />
+              ))}
+            </ul>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</WidgetWrapper>

@@ -1,162 +1,165 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Features from '~/components/widgets/Features.astro';
-import Steps from '~/components/widgets/Steps.astro';
+import EditorialHero from '~/components/widgets/EditorialHero.astro';
+import DraftWall from '~/components/widgets/DraftWall.astro';
+import StoryBeats from '~/components/widgets/StoryBeats.astro';
+import BerthCards from '~/components/widgets/BerthCards.astro';
+import CaseCard from '~/components/widgets/CaseCard.astro';
+import RulesGrid from '~/components/widgets/RulesGrid.astro';
 import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import { CONTACT } from '~/site-nav';
+import workbench from '~/assets/images/workbench.png';
 
 const metadata = {
-  title: '南海数港 · 词元交易所——一个港，管获客，也管算力',
+  title: '南海数港 · 词元交易所 — AI 获客系统与模型 token 通道',
   ignoreTitleTemplate: true,
   description:
-    '南海数港 · 词元交易所，一个品牌两条线：AI 获客系统帮你把客户带进来，词元交易所供你的 AI 天天干活。',
+    '一个港，港主亲自经营：一套为工厂找海外买家的 AI 获客系统，一条把多个 AI 模型装进一个 key 的 token 通道。建港的、卖港的、守港的，是同一个人。',
 };
 ---
 
 <Layout metadata={metadata}>
-  <Hero
-    tagline="南海数港 · 词元交易所"
+  <EditorialHero
+    eyebrow="进港 · 南海数港 · 词元交易所"
+    title="一个港，<br />管获客，也管算力。"
+    subtitle="港主亲自守港：码头把线索卸下来，航道把词元送出去。一个泊位是为工厂找海外买家的 AI 获客系统，另一个泊位是把多个 AI 模型装进一个 key 的 token 通道。两条线背后，是同一个说得上话的真人。"
     actions={[
-      { variant: 'primary', text: '看获客系统', href: '/zh/systems', icon: 'tabler:radar' },
-      { text: '看词元交易所', href: '/zh/token', icon: 'tabler:route' },
+      {
+        variant: 'primary',
+        text: '扫码找真人',
+        href: CONTACT.whatsapp,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      },
+      { text: '看两个泊位', href: '#berths' },
     ]}
-    image={{ src: '~/assets/images/workbench.png', alt: '码头在干活——获客工作台：找客户、AI 对话、评级、转人工' }}
-  >
-    <Fragment slot="title">
-      一个港，管<span class="text-accent dark:text-white">获客</span>，也管算力。
-    </Fragment>
-    <Fragment slot="subtitle">
-      进港一站办三件事：买系统找客户、买 token 烧算力、扫码找真人谈。两条线可以单用，更可以组合：我们交付的每一套系统，
-      出厂就跑在自家的 token 通道上。
-    </Fragment>
-  </Hero>
+    image={{
+      src: workbench,
+      alt: '潮信工作台实景——品类买家名单池，带来源链接与 A/B/C 评级',
+      urlLabel: 'go.aaronalphax.com — 工作台 · 实时',
+    }}
+  />
 
-  <Stats
-    countUp
+  <DraftWall
     stats={[
-      { amount: 10, title: '个模型，一个端点全调通' },
-      { amount: 1, title: '家模型厂商聚合接入' },
-      { amount: 3149, title: '条首个品类现成名单池，随系统交付' },
-      { amount: '24/7', title: 'AI 客服在线：聊、评级、转人工' },
+      { value: 10, label: '通道上在跑的 AI 模型' },
+      { value: 1, label: '背后的厂商——一个 key、一张账单' },
+      { value: 3149, comma: true, label: '首个品类名单池的买家数，随系统交付' },
+      { value: 24, suffix: '/7', label: 'AI 前台在岗——通道永不打烊' },
     ]}
   />
 
-  <Features
+  <StoryBeats
     id="about"
-    isDark
-    tagline="关于这个港"
-    title="谁在经营这个港"
-    subtitle="交易所、系统与使命——都在这里，出自建港的人之手。"
-    columns={2}
+    eyebrow="港主叙事 · 关于我们"
+    title="为什么是「港」，而不是又一个平台。"
+    subtitle="平台让你自己摸索，港有人在岸上。我们把获客和算力放进同一个港，因为生意的两头本来就连着——也因为两条线由同一个人经营：创始人本人。"
     items={[
-      {
-        title: '我们是什么',
-        description:
-          '南海数港是全球模型与 Token 的企业级交易所，也是隔壁泊位那套 AI 获客系统的建造者。三根支柱：词元出海、AI 开发、算力基础设施。我们卖的不是 Token，是企业级模型服务能力。',
-        icon: 'tabler:compass',
-      },
       {
         title: '创始人',
         description:
-          '这个港由 Aaron Huang 创办——泰华潮商，家族几代人从暹罗出海做生意。港的经营方式就是它的卖法：船主的公司，用 AI 放大。扫这个站上的码，你找到的是创始人本人，不是工单队列。',
-        icon: 'tabler:user',
+          '南海数港由 Aaron Huang 创办并经营——战略、系统设计、开发与交付，出自同一双手。这个港刻意做成一人公司：卖你系统的人，就是建系统的人，也是出了问题你打电话找的人。层级少、不转手、决定在一场对话里做完，不用开三场会。',
       },
       {
-        title: '团队力量',
+        title: '小团队，重装备',
         description:
-          '核心小而精，后备能打：算力基础设施运营、云架构、跨境合规等方面的专业力量，分布在中国与泰国，按项目集结。不借别人的名字装门面——能力体现在活儿上。',
-        icon: 'tabler:users',
+          '杠杆是 AI。一支 AI 智能体队伍是这个港的船员——调研、开发、测试、一线支持——由创始人调度指挥。一家公司能交付企业级的获客系统、守住一条模型通道的稳定，还能亲自回你的消息，靠的就是这套配置。你得到的是大公司的产出，加上一个有名有姓的负责人。',
       },
       {
         title: '使命',
         description:
-          '让每一个有想法的人，都能用上世界最好的模型。我们建南海数港，不是为了一笔交易，是为了建一个能持续几十年的通道——中国 AI 资源出海的通道。让机器去做重复的事，让双手回到创造本身。',
-        icon: 'tabler:flag',
+          '把企业级的 AI，递到从来不是大厂优先级的生意手里——想拥有自己海外买家的工厂，想用上前沿模型又不想走企业采购流程的团队。大能力、小公司的直接、价格摆在明面上谈。这就是这个港全部的商业模式。',
       },
     ]}
   />
 
-  <Features2
-    id="doors"
-    tagline="第一步 · 选泊位"
-    title="一个港，两个泊位"
-    subtitle="每条线都能独立成立。合在一起更顺：系统负责找客户、伺候客户，通道负责让 AI 一直跑——用量就从同一个港里过。"
-    columns={2}
+  <BerthCards
+    id="berths"
+    flushTop
+    eyebrow="双泊位"
+    title="两个泊位，一位港主。"
+    note="方案按需评估，欢迎直接沟通。"
     items={[
       {
+        no: 'BERTH 01',
         title: 'AI 获客系统',
-        description:
-          '会自己找客户、自己聊客户的 AI 获客系统。从提单、注册库与社群活人信号里找真实买家；AI 24 小时聊、评级、转人工。买断部署在你自己服务器，名单是你的资产。',
-        icon: 'tabler:radar',
-        callToAction: { text: '看系统与价格', href: '/zh/systems' },
+        description: '把陌生人变成对话，把对话变成订单。',
+        list: [
+          '从公开记录里找真实买家——不是倒卖的名单',
+          'AI 负责聊、评 A/B/C 级，热线索交到真人手里',
+          '部署在你的服务器上——名单归你，永不转卖',
+        ],
+        ctaText: '看系统',
+        ctaHref: '/zh/systems',
       },
       {
-        title: '词元交易所',
-        description:
-          '一个 key，调全部主流模型。OpenAI 兼容端点，改一行地址即接入；按量计费，用多少算多少。我们的获客系统出厂就跑在这条通道上——自用验证过的，才卖给你。',
-        icon: 'tabler:route',
-        callToAction: { text: '看通道与开通方式', href: '/zh/token' },
+        no: 'BERTH 02',
+        title: 'Token 通道',
+        description: '稳定、透明、可回退的词元供给。',
+        list: [
+          '一个 key 调全部模型——视频、图像、语言、语音',
+          '按量计费、无订阅；我方失败的调用不计费',
+          '费率在第一次调用前书面确认',
+        ],
+        ctaText: '看交易所',
+        ctaHref: '/zh/token',
       },
     ]}
   />
 
-  <Features
+  <div class="pb-[76px] lg:pb-[112px]">
+    <CaseCard
+      tag="已交付案例 · 泊位 01"
+      title="帐篷工厂：让海外询盘自己找上门。"
+      results={[
+        { amount: '3,149', label: '交付名单池的买家数' },
+        { amount: '93%', label: '带可查来源链接的记录' },
+        { amount: 'A·B·A', label: '首池评级构成' },
+      ]}
+      vizTitle="五问权重 · 按帐篷品类定死"
+      bars={[
+        { label: '月采购量', pct: 25, display: '25%' },
+        { label: '品类匹配', pct: 20, display: '20%' },
+        { label: '目标市场', pct: 20, display: '20%' },
+        { label: '认证门槛', pct: 18, display: '18%' },
+        { label: '交期', pct: 17, display: '17%' },
+      ]}
+      linkText="看完整案例"
+      linkHref="/zh/systems"
+    >
+      <p>
+        一家做户外帐篷的外贸工厂，过去靠展会和人工开发。接入获客系统后，找买家、首轮回复与分级都在他们自己的服务器上跑——业务员只跟 AI 已经评过级、值得谈的买家说话。
+      </p>
+    </CaseCard>
+  </div>
+
+  <RulesGrid
     id="moat"
-    tagline="港的规矩"
-    title="为什么是港，不是又一个 SaaS"
-    subtitle="港是我们建的，航道是我们开的。你把生意停进来——资产始终在你那边。"
-    columns={3}
+    flushTop
+    eyebrow="港的规矩"
+    title="先立规矩，再开航。"
     items={[
       {
         title: '数据私有，名单归你',
         description:
-          '系统买断、部署在你自己的服务器。名单是你的资产，不回流、不转卖给你的同行。大厂卖的是共享库，人人买到同一批名单；我们的结构决定了我们做不到这一点。',
-        icon: 'tabler:lock',
+          '系统买断、部署在你自己的服务器。它建起来的买家名单是你的资产——我们看不见、不汇总，更不会卖给隔壁工厂。',
       },
       {
         title: '一个品类做穿',
         description:
-          '不做全行业浅数据。一次做深一个品类——它的采购信号、术语、群组地图与认证门道——跑通了，再把打法复制到下一个品类。',
-        icon: 'tabler:target-arrow',
+          '一个品类做透，胜过五十个品类做浅：这个品类的买家类型、行话、认证门槛，都调进评级里——名单拿出来，像内行做的。',
       },
       {
         title: '全闭环，不只卖名单',
         description:
-          '发现→验真→补全→AI 对话→评级→转人工，整条闭环装进一个买断产品。同行大多只卖数据或只卖工具，我们卖的是能直接干活的整套。',
-        icon: 'tabler:refresh',
-      },
-    ]}
-  />
-
-  <Steps
-    title="先办手续，再出海跑"
-    items={[
-      {
-        title: '第一步：<span class="font-medium">联系我们</span>',
-        description: '一次沟通说清你要什么——获客系统、token 通道，还是两样都要。账号人工开通，配置从第一天就贴合你的生意。',
-        icon: 'tabler:message-circle',
+          '一张名字表格，是大多数工具的终点。这里是同一套系统：发现、验真、补全、对话、评级、转人工——环闭上，线索才变成对话。',
       },
       {
-        title: '第二步：<span class="font-medium">部署 / 开户</span>',
-        description: '系统按你的品类配置好、部署到你的服务器；token 账号开好 key 与额度。没有自助迷宫，没有隐藏档位。',
-        icon: 'tabler:anchor',
-      },
-      {
-        title: '第三步：<span class="font-medium">开始跑</span>',
-        description: '系统开始找客户、聊客户；key 开始调模型。用量按天计量，流过港的每一笔都看得见。',
-        icon: 'tabler:sailboat',
+        title: '过程留痕',
+        description: '每条记录都带来源链接——从哪来、什么时候找到的，随时可查。触达、调用、用量均有记录，不做黑箱。',
       },
     ]}
   />
 
   <WhatsAppQR id="whatsapp" lang="zh" />
-
-  <CallToAction
-    title="靠一次岸，天天跑。"
-    subtitle="告诉我们你要哪条线——系统、token，或者两样都要——我们给你开对门。"
-    actions={[{ variant: 'primary', text: '联系与开通', href: '/zh/contact', icon: 'tabler:arrow-right' }]}
-  />
 </Layout>
