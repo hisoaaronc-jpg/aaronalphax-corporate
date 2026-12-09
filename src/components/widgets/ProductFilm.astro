@@ -2,15 +2,12 @@
 /**
  * ProductFilm — prepared video slot for the /systems case area.
  *
- * STATUS: layout ready, NOT yet wired into any page.
- * The bilingual-subtitled cut must NOT be published (owner decision,
- * 2026-12-09). An all-English cut (English UI + voice + subtitles) is in
- * production. When it lands:
- *   1. drop the file at public/assets/tentreach-film-en.mp4 (+ poster jpg)
- *   2. add to src/pages/systems.astro (after the case-delivery Content):
- *        <ProductFilm lang="en" />
- *      and to src/pages/zh/systems.astro:
- *        <ProductFilm lang="zh" />
+ * STATUS: LIVE (wired 2026-12-09). The all-English cut (English UI +
+ * English voice, bilingual subtitles) is published at
+ * public/assets/tentreach-film-en.mp4 (+ poster jpg), referenced from
+ * src/pages/systems.astro and src/pages/zh/systems.astro after the
+ * case-delivery Content. The earlier bilingual-voice cut must NOT be
+ * published (owner decision, 2026-12-09).
  */
 interface Props {
   lang?: 'en' | 'zh';
@@ -30,7 +27,7 @@ const copy =
         tagline: '交付系统，影像版',
         title: '看 TentReach 怎么干活',
         subtitle:
-          '完整产品讲解：名单池怎么来、AI 客服怎么聊、意向怎么评级、什么时候转人工。全英文版：英文界面、英文配音、英文字幕。',
+          '完整产品讲解：名单池怎么来、AI 客服怎么聊、意向怎么评级、什么时候转人工。全英文版：英文界面、英文配音、中英双字幕。',
         caption: 'TentReach 产品讲解片（全英文版）',
       }
     : {
