@@ -19,7 +19,10 @@ const { eyebrow, title, subtitle, actions, image, compact = false } = Astro.prop
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
     <span class="port-blob" style="width:520px;height:520px;left:-120px;top:-160px;opacity:.2"></span>
     <span class="port-blob" style="width:420px;height:420px;right:-100px;top:80px;opacity:.14;animation-duration:24s"></span>
-    <span class="port-blob" style="width:360px;height:360px;left:35%;bottom:-200px;opacity:.12;animation-duration:30s"></span>
+    <span
+      class="port-blob port-blob-warm"
+      style="width:360px;height:360px;left:35%;bottom:-200px;opacity:.08;animation-duration:30s"
+    ></span>
   </div>
 
   <div class="relative mx-auto max-w-[1120px] px-[22px]">

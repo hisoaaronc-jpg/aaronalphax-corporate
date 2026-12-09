@@ -23,7 +23,11 @@ const { tag, title, results, vizTitle, bars, linkText, linkHref } = Astro.props;
 ---
 
 <div class="mx-auto max-w-[1120px] px-[22px]">
-  <div class="rv grid overflow-hidden rounded-[24px] border border-[var(--port-line)] bg-[var(--port-card)] lg:grid-cols-2">
+  <div
+    class="rv relative grid overflow-hidden rounded-[24px] border border-[var(--port-line)] bg-[var(--port-card)] lg:grid-cols-2"
+  >
+    {/* Earth landing line: the case settles on earth at the card's foot. */}
+    <span class="earth-line absolute inset-x-10 bottom-0 z-10" aria-hidden="true"></span>
     <div class="p-[30px_24px] lg:p-11">
       <span
         class="inline-flex items-center gap-2 rounded-full border border-[var(--port-line)] px-3 py-1 text-xs text-accent"

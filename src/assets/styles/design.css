@@ -24,6 +24,30 @@ h3 {
   font-weight: 500;
 }
 
+/* Earth variant: rules / closing sections wear the earth eyebrow. */
+.port-eyebrow.earth {
+  color: var(--earth);
+}
+
+/* Fire text: ignition points only (key money figures). */
+.text-fire {
+  color: var(--fire);
+}
+
+/* Earth base line: a quiet ochre rule that lets a block "land" —
+   used at the case card's foot and the very bottom of the footer. */
+.earth-line {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--earth) 22%,
+    var(--earth) 78%,
+    transparent 100%
+  );
+  opacity: 0.55;
+}
+
 /* --- Reveal (draft spec) ---------------------------------------------------
    Hidden only once the motion script arms the page (html.motion-armed);
    .in is added by IntersectionObserver in PortMotion.astro. */
@@ -56,6 +80,11 @@ html.motion-armed .rv.in,
   to {
     transform: translate(80px, 50px) scale(1.15);
   }
+}
+
+/* One warm ember in the hero atmosphere: fire, kept faint. */
+.port-blob-warm {
+  background: var(--fire);
 }
 
 /* Live dot (console header, case tag). */
@@ -153,7 +182,8 @@ html.motion-armed .rv.in,
   background: var(--aw-color-accent);
 }
 
-/* Primary buttons lift on hover (draft spec). */
+/* Primary buttons lift on hover (draft spec) and catch a warm fire glow —
+   the one place fire flares on interaction. */
 .btn-primary {
   transition:
     transform 0.25s ease,
@@ -163,6 +193,9 @@ html.motion-armed .rv.in,
 }
 .btn-primary:hover {
   transform: translateY(-2px);
+  box-shadow:
+    0 14px 38px -10px var(--fire-glow),
+    0 8px 30px -8px var(--port-glow);
 }
 
 @media (prefers-reduced-motion: reduce) {

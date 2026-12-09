@@ -2,6 +2,11 @@
 // Design tokens for the port design system (owner's design draft, ported
 // 2026-12-09): Newsreader serif headings + Inter body, zinc neutrals with a
 // single port-blue accent (#0A5C8F light / #3B9DDB dark) and its glow.
+// Five-element accents (owner, 2026-12-09): water = port blue (primary,
+// above); earth = rules / closing / settling, used sparingly on rules
+// sections, case landing and the footer base line; fire = ignition / money,
+// used only at ignition points (logo flame, CTA hover glow, key money
+// figures, one warm hero blob). Never a second primary.
 // Font families come from Astro's Fonts API (see `fonts` in astro.config.ts).
 ---
 
@@ -27,6 +32,11 @@
     --port-card: rgb(255 255 255);
     --port-line: rgb(228 228 231);
 
+    --earth: rgb(156 107 30);
+    --earth-soft: rgb(156 107 30 / 12%);
+    --fire: rgb(228 87 46);
+    --fire-glow: rgb(228 87 46 / 28%);
+
     ::selection {
       background-color: rgb(10 92 143 / 22%);
     }
@@ -50,6 +60,11 @@
     --port-glow: rgb(59 157 219 / 25%);
     --port-card: rgb(17 17 20);
     --port-line: rgb(39 39 42);
+
+    --earth: rgb(217 164 65);
+    --earth-soft: rgb(217 164 65 / 14%);
+    --fire: rgb(255 138 80);
+    --fire-glow: rgb(255 138 80 / 32%);
 
     ::selection {
       background-color: black;

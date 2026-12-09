@@ -13,13 +13,14 @@ const {
   container: containerClass = 'max-w-2xl',
   title: titleClass = 'text-[clamp(1.875rem,4.6vw,3.25rem)]',
   subtitle: subtitleClass = 'text-base md:text-lg leading-relaxed',
+  tagline: taglineClass = '',
 } = classes;
 ---
 
 {
   (title || subtitle || tagline) && (
     <div class={twMerge('mb-12 text-left', containerClass)}>
-      {tagline && <p class="port-eyebrow" set:html={tagline} />}
+      {tagline && <p class={twMerge('port-eyebrow', taglineClass)} set:html={tagline} />}
       {title && (
         <h2
           class={twMerge('mt-3.5 font-heading text-heading text-balance', titleClass)}

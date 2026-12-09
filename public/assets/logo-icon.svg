@@ -12,6 +12,14 @@
       <stop offset="0" stop-color="#14365C"/>
       <stop offset="1" stop-color="#0B2038"/>
     </linearGradient>
+    <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB03A"/>
+      <stop offset="1" stop-color="#E4572E"/>
+    </linearGradient>
+    <linearGradient id="earthGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C99B45"/>
+      <stop offset="1" stop-color="#9C6B1E"/>
+    </linearGradient>
     <clipPath id="sailClip">
       <path d="M120 24 C166 40 198 88 206 148 L50 148 C60 92 88 46 120 24 Z"/>
     </clipPath>
@@ -51,6 +59,8 @@
   <!-- sail outline -->
   <path d="M120 24 C166 40 198 88 206 148 L50 148 C60 92 88 46 120 24 Z" fill="none" stroke="#12212E" stroke-width="5" stroke-linejoin="round"/>
   <!-- mast -->
+  <!-- fire: flame at the masthead -->
+  <path d="M120 0.5c3.4 4 5.8 7.3 5.8 10.8a5.8 5.8 0 1 1-11.6 0c0-3.5 2.4-6.8 5.8-10.8z" fill="url(#flameGrad)"/>
   <rect x="117" y="16" width="6" height="134" rx="3" fill="#12212E"/>
 
   <!-- red bow / hull -->
@@ -62,4 +72,6 @@
     <path d="M44 200 Q120 218 196 200" stroke="#1D6FB8" stroke-width="5"/>
     <path d="M66 214 Q120 226 174 214" stroke="#3FE0FF" stroke-width="4" opacity="0.75"/>
   </g>
+  <!-- earth: the baseline the ship settles on -->
+  <rect x="56" y="231" width="128" height="5" rx="2.5" fill="url(#earthGrad)"/>
 </svg>
