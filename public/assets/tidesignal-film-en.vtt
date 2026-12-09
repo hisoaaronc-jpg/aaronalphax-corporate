@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00.000 --> 00:07.039
+This is TideSignal, a B2B lead engine built for one job: finding real overseas buyers for your products.
+
+00:07.039 --> 00:20.170
+It discovers them from live data, verifies them against official registries, lets an AI qualify them over WhatsApp, and then hands your sales team only the buyers who are actually worth calling.
+
+00:20.170 --> 00:27.480
+Everything you are about to see is a real system at work — real sources, real companies, real conversations.
+
+00:27.830 --> 00:29.469
+It starts with the data.
+
+00:29.469 --> 00:33.636
+Twelve core sources are organized into a four-layer pipeline.
+
+00:33.636 --> 00:41.970
+The discovery layer pulls customs bills of lading, map merchants, trade directories, exhibitor lists and company websites.
+
+00:41.970 --> 00:51.055
+The verification layer checks companies against official registries, including the global L E I database and the European VAT system.
+
+00:51.055 --> 00:56.997
+The enrichment layer adds the people: decision-makers, direct emails and phone numbers.
+
+00:56.997 --> 01:02.530
+And the outreach layer connects everything to WhatsApp and the AI service engine.
+
+01:02.530 --> 01:05.604
+You bring your own keys for the paid sources;
+
+01:05.604 --> 01:09.566
+the platform never touches your accounts or your payments.
+
+01:09.916 --> 01:18.052
+Acquisition is configured once — your industry keywords and target markets — and from then on, one click starts a live run.
+
+01:18.402 --> 01:19.583
+Watch the console.
+
+01:19.583 --> 01:32.445
+Every step is shown as it happens: connecting the data sources, scanning customs records and company websites, and sending a live request to the official map endpoint — which answers in real time.
+
+01:32.445 --> 01:38.942
+The first companies in the batch are then verified automatically against the global L E I registry.
+
+01:38.942 --> 01:46.226
+There is no staging and no demo data: each step reports exactly what the source returned, including the misses.
+
+01:46.226 --> 01:53.970
+When a source finds nothing, the console says so — because a pipeline you cannot audit is a pipeline you cannot trust.
+
+01:54.320 --> 01:57.634
+This run delivered a batch of fifty real buyers.
+
+01:57.634 --> 02:04.261
+Every row carries what a salesperson needs: phone, WhatsApp, email and website, where available.
+
+02:04.261 --> 02:15.444
+Behind the batch sits the pool — seventy-three verified leads in total, deduplicated by company and contact, so the same buyer is never pushed to your team twice.
+
+02:15.444 --> 02:17.929
+Yesterday's buyers stay in the pool;
+
+02:17.929 --> 02:20.552
+tomorrow's run adds fresh ones on top.
+
+02:20.902 --> 02:29.165
+Open any lead, and the full picture is on one card: who they are, where they are, how to reach them, and where the lead came from.
+
+02:29.165 --> 02:39.335
+One click re-verifies the company online — a layered email check, plus the official registries — and the outcome is written back onto the lead with a timestamp.
+
+02:39.335 --> 02:45.310
+If a company cannot be verified, the card says that too, and your team decides with open eyes.
+
+02:45.660 --> 02:47.736
+Step two: the AI takes over.
+
+02:47.736 --> 02:57.372
+Every buyer from the batch is already waiting in the intent list — no imports, no copy-pasting, no leads rotting in a spreadsheet.
+
+02:57.722 --> 03:07.383
+The conversation runs over WhatsApp, on a fixed five-question script: which product, what quantity, which market, what certification, and what timeline.
+
+03:07.383 --> 03:14.183
+The script never drifts and never sleeps — a buyer answering at midnight gets the next question in seconds.
+
+03:14.183 --> 03:24.098
+Every answer is scored the moment it arrives, against thresholds your team sets, and the intent grade on the right updates live as the conversation unfolds.
+
+03:24.448 --> 03:26.675
+Five answers: one hundred points.
+
+03:26.675 --> 03:29.171
+This buyer is graded A — high intent.
+
+03:29.171 --> 03:41.654
+The system compiles a structured brief — product, quantity, market, certification, timeline — and hands the conversation to a human rep, who follows up with a quote within five minutes.
+
+03:41.654 --> 03:50.560
+Buyers who are not ready are not dropped: the AI keeps nurturing them, and they only come back to your team when their intent rises.
+
+03:50.910 --> 03:56.402
+That is TideSignal: real buyers, discovered live and verified against official data;
+
+03:56.402 --> 03:59.867
+an AI that asks the right questions around the clock;
+
+03:59.867 --> 04:04.183
+and a sales team that spends its time only on people ready to buy.
+
+04:04.183 --> 04:08.694
+Configure it for your industry — and let the pipeline run, every day.

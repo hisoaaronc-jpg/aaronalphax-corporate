@@ -1,30 +1,32 @@
 ---
 /**
- * ProductFilm — prepared video slot for the /systems case area.
+ * ProductFilm — the /systems storefront film slot.
  *
- * STATUS: LIVE (wired 2026-12-09). The all-English cut (English UI +
- * English voice, bilingual subtitles) is published at
- * public/assets/tentreach-film-en.mp4 (+ poster jpg), referenced from
- * src/pages/systems.astro after the
- * case-delivery Content. The earlier bilingual-voice cut must NOT be
- * published (owner decision, 2026-12-09).
+ * STATUS: LIVE. Current film (swapped in 2026-12-09) is the TideSignal
+ * all-English cut — English UI, English voice, English subtitles burned
+ * in, plus a WebVTT English caption track — published at
+ * public/assets/tidesignal-film-en.mp4 (+ poster jpg + .vtt).
+ * The previous TentReach film (tentreach-film-en.mp4) is no longer
+ * embedded here; its assets stay in public/assets untouched.
  */
 interface Props {
   src?: string;
   poster?: string;
+  captions?: string;
 }
 
 const {
-  src = '/assets/tentreach-film-en.mp4',
-  poster = '/assets/tentreach-film-en-poster.jpg',
+  src = '/assets/tidesignal-film-en.mp4',
+  poster = '/assets/tidesignal-film-en-poster.jpg',
+  captions = '/assets/tidesignal-film-en.vtt',
 } = Astro.props;
 
 const copy = {
-        tagline: 'The delivered system, on film',
-        title: 'Watch TentReach work',
+        tagline: 'The system, on film',
+        title: 'Watch TideSignal work',
         subtitle:
-          'The full product walkthrough — where the pool comes from, how the AI front desk chats, how intent is graded, and when a human takes over.',
-        caption: 'TentReach product walkthrough (English edition)',
+          'The full product walkthrough — how the four-layer engine finds real buyers, how the AI front desk chats and qualifies them, how intent is graded, and when a human takes over.',
+        caption: 'TideSignal product walkthrough (English edition)',
   };
 ---
 
@@ -41,7 +43,9 @@ const copy = {
       preload="none"
       poster={poster}
       src={src}
-      aria-label={copy.caption}></video>
+      aria-label={copy.caption}>
+      {captions && <track kind="subtitles" src={captions} srclang="en" label="English" />}
+    </video>
     <p class="mt-3 text-center text-sm text-muted dark:text-slate-400">{copy.caption}</p>
   </div>
 </section>
