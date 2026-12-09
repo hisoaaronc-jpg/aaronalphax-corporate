@@ -2,10 +2,7 @@
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import { getHeaderData, CONTACT } from '~/site-nav';
 
-const { links } = getHeaderData(Astro.url.pathname);
-const zh = Astro.url.pathname === '/zh' || Astro.url.pathname.startsWith('/zh/');
-const navLinks = links.slice(0, 3);
-const langLink = links[links.length - 1];
+const { links: navLinks } = getHeaderData();
 ---
 
 <script is:inline>
@@ -20,7 +17,7 @@ const langLink = links[links.length - 1];
   style="background: color-mix(in srgb, var(--aw-color-bg-page) 78%, transparent)"
 >
   <div class="mx-auto flex h-[60px] max-w-[1120px] items-center justify-between gap-2.5 px-[22px]">
-    <a href={zh ? '/zh' : '/'} class="flex items-center gap-2.5 whitespace-nowrap" aria-label="Nanhai Data Port">
+    <a href="/" class="flex items-center gap-2.5 whitespace-nowrap" aria-label="Nanhai Data Port">
       <svg viewBox="0 0 24 24" fill="none" class="h-[22px] w-[22px]" aria-hidden="true">
         {/* Fire: a small flame at the masthead. */}
         <path
@@ -43,7 +40,7 @@ const langLink = links[links.length - 1];
         <path d="M4 22.4h16" stroke="var(--earth)" stroke-width="1.8" stroke-linecap="round"></path>
       </svg>
       <span class="hidden text-[15px] font-semibold text-heading sm:block">
-        {zh ? '南海数港 · 词元交易所' : 'Nanhai Data Port · Token Exchange'}
+        Nanhai Data Port · Token Exchange
       </span>
     </a>
 
@@ -58,12 +55,6 @@ const langLink = links[links.length - 1];
     </nav>
 
     <div class="flex items-center gap-2">
-      <a
-        href={langLink.href}
-        class="inline-flex h-[34px] items-center rounded-full border border-[var(--port-line)] px-3 text-[13px] font-medium text-default transition-colors hover:border-accent hover:text-accent"
-      >
-        {langLink.text}
-      </a>
       <ToggleTheme
         class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[var(--port-line)] text-muted transition-colors hover:border-accent hover:text-accent"
         iconClass="h-[17px] w-[17px]"

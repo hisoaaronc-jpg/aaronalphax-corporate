@@ -1,7 +1,7 @@
 ---
 import { getFooterData } from '~/site-nav';
 
-const { links, footNote } = getFooterData(Astro.url.pathname);
+const { links, footNote } = getFooterData();
 const flatLinks = links.flatMap((g) => g.links);
 ---
 

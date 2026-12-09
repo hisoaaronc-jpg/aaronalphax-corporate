@@ -5,38 +5,27 @@
  * STATUS: LIVE (wired 2026-12-09). The all-English cut (English UI +
  * English voice, bilingual subtitles) is published at
  * public/assets/tentreach-film-en.mp4 (+ poster jpg), referenced from
- * src/pages/systems.astro and src/pages/zh/systems.astro after the
+ * src/pages/systems.astro after the
  * case-delivery Content. The earlier bilingual-voice cut must NOT be
  * published (owner decision, 2026-12-09).
  */
 interface Props {
-  lang?: 'en' | 'zh';
   src?: string;
   poster?: string;
 }
 
 const {
-  lang = 'en',
   src = '/assets/tentreach-film-en.mp4',
   poster = '/assets/tentreach-film-en-poster.jpg',
 } = Astro.props;
 
-const copy =
-  lang === 'zh'
-    ? {
-        tagline: '交付系统，影像版',
-        title: '看 TentReach 怎么干活',
-        subtitle:
-          '完整产品讲解：名单池怎么来、AI 客服怎么聊、意向怎么评级、什么时候转人工。全英文版：英文界面、英文配音、中英双字幕。',
-        caption: 'TentReach 产品讲解片（全英文版）',
-      }
-    : {
+const copy = {
         tagline: 'The delivered system, on film',
         title: 'Watch TentReach work',
         subtitle:
           'The full product walkthrough — where the pool comes from, how the AI front desk chats, how intent is graded, and when a human takes over.',
         caption: 'TentReach product walkthrough (English edition)',
-      };
+  };
 ---
 
 <section id="film" class="relative scroll-mt-24 px-4 py-16 sm:px-6 md:py-20 lg:px-8">

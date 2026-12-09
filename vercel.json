@@ -11,5 +11,32 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/zh",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/zh/systems",
+      "destination": "/systems",
+      "permanent": true
+    },
+    {
+      "source": "/zh/token",
+      "destination": "/token",
+      "permanent": true
+    },
+    {
+      "source": "/zh/contact",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/zh/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    }
   ]
 }

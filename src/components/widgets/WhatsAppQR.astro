@@ -4,27 +4,16 @@ import { CONTACT } from '~/site-nav';
 import qrImage from '~/assets/images/whatsapp-qr.png';
 
 export interface Props {
-  lang?: 'en' | 'zh';
   id?: string;
 }
 
-const { lang = 'en', id } = Astro.props;
-const zh = lang === 'zh';
+const { id } = Astro.props;
 
 // The owner's real WhatsApp QR (points at CONTACT.whatsapp / wa.me number).
 // If the number ever changes, regenerate the code and replace
 // src/assets/images/whatsapp-qr.png — never edit the image by hand.
 // Draft-format contact block: centered, serif title, white QR card.
-const copy = zh
-  ? {
-      tagline: '扫码找真人',
-      title: '靠岸之前，先打个招呼。',
-      text: '手机对着码一扫，WhatsApp 聊天直接打开。试用、报价、开通，都从这一次对话开始。',
-      button: 'WhatsApp 直达聊天',
-      note: '号码不公开展示，扫码或点击直达聊天。',
-      alt: 'WhatsApp 二维码——扫码直达聊天',
-    }
-  : {
+const copy = {
       tagline: 'Scan to reach a person',
       title: 'Before you dock, say hello.',
       text: 'Point your camera at the code and the WhatsApp chat opens. Trials, quotes and onboarding all start with that one conversation.',
