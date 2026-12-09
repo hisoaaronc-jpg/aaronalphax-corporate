@@ -16,7 +16,7 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <Hero
-    tagline="词元交易所 · 门 A"
+    tagline="词元交易所 · 航道"
     actions={[
       { variant: 'primary', text: '申请开户', href: '/zh/contact', icon: 'tabler:key' },
       { text: '计费怎么算', href: '#billing' },
@@ -35,8 +35,32 @@ const metadata = {
     stats={[
       { amount: 10, title: '个模型，一个端点可达' },
       { amount: 1, title: '家模型厂商聚合' },
-      { amount: 1, title: '行代码切换——只改 base URL' },
       { amount: '24/7', title: '自家系统天天跑的同一条通道' },
+    ]}
+  />
+
+  <Features
+    id="rules"
+    tagline="先讲规矩"
+    title="规矩放前面，先说清再往下看"
+    subtitle="港的规矩写在港门口。这三条管所有通道账号——细则在下面的计费问答里，一处维护。"
+    columns={3}
+    items={[
+      {
+        title: '只按量收费，没别的',
+        description: '没有订阅、没有席位费、没有最低档位。不调用，就不付钱。',
+        icon: 'tabler:receipt',
+      },
+      {
+        title: '我方失败，不计费',
+        description: '在我们这边失败的调用，不按成功用量计量。你的用量视图里只有真实交付的。',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '费率先书面确认，再开始调用',
+        description: '费率在开户时按上游模型价格书面确认——不会等到账单来了才知道。',
+        icon: 'tabler:file-check',
+      },
     ]}
   />
 
@@ -71,31 +95,6 @@ const metadata = {
         title: '渠道风险',
         description: '非正规转售、二手额度与账号风控——企业不敢把生产业务交出去。',
         icon: 'tabler:alert-triangle',
-      },
-    ]}
-  />
-
-  <Features
-    id="rules"
-    tagline="先讲规矩"
-    title="规矩放前面，先说清再往下看"
-    subtitle="港的规矩写在港门口。这三条管所有通道账号——细则在下面的计费问答里，一处维护。"
-    columns={3}
-    items={[
-      {
-        title: '只按量收费，没别的',
-        description: '没有订阅、没有席位费、没有最低档位。不调用，就不付钱。',
-        icon: 'tabler:receipt',
-      },
-      {
-        title: '我方失败，不计费',
-        description: '在我们这边失败的调用，不按成功用量计量。你的用量视图里只有真实交付的。',
-        icon: 'tabler:shield-check',
-      },
-      {
-        title: '费率先书面确认，再开始调用',
-        description: '费率在开户时按上游模型价格书面确认——不会等到账单来了才知道。',
-        icon: 'tabler:file-check',
       },
     ]}
   />

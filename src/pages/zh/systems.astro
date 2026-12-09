@@ -18,9 +18,9 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <Hero
-    tagline="获客系统 · 门 B"
+    tagline="获客系统 · 码头"
     actions={[
-      { variant: 'primary', text: '打开潮信工作台', href: 'https://leadreach-roan.vercel.app', icon: 'tabler:radar' },
+      { variant: 'primary', text: '打开潮信工作台', href: 'https://go.aaronalphax.com', icon: 'tabler:radar' },
       { text: '先联系我们', href: '/zh/contact' },
     ]}
     image={{ src: '~/assets/images/workbench.png', alt: 'TentReach 工作台——AI 对话、评级与移交' }}
@@ -33,74 +33,6 @@ const metadata = {
       然后 AI 24 小时接着聊、评级，把高意向的交到你团队手上。
     </Fragment>
   </Hero>
-
-  <Features
-    id="pillars"
-    tagline="三根支柱"
-    title="为真做外贸的人造，不是演示品"
-    columns={3}
-    items={[
-      {
-        title: '一个品类做穿',
-        description: '系统按你的品类配置——采购信号、行业术语、买家画像与认证要求——不是拿共享数据库全行业乱撒。',
-        icon: 'tabler:target-arrow',
-      },
-      {
-        title: 'AI 自己聊、评级、转人工',
-        description:
-          'AI 客服 24 小时在线：自然地聊，把五件事问清（品类、数量、市场、认证、交期），按 A/B/C 评级，意向一真立刻转人工。',
-        icon: 'tabler:messages',
-      },
-      {
-        title: '名单是你的资产',
-        description: '买断、部署在你自己服务器。名单池是你的资产，永不回流、永不转卖给你的同行。',
-        icon: 'tabler:lock',
-      },
-    ]}
-  />
-
-  <Features
-    id="method"
-    tagline="方法"
-    title="真实客户是怎么来的"
-    subtitle="规矩不弯：只要真实数据——不编造线索、不猜联系方式，每条记录都可追溯到来源。"
-    columns={3}
-    items={[
-      {
-        title: '从意向信号起步',
-        description: '近期真进口过你这个品类的买家，本身就在市场上。从海关提单里找他们——这是购买行为的硬证据，不是猜出来的名单。',
-        icon: 'tabler:radar',
-      },
-      {
-        title: '用官方来源验真',
-        description: '企业注册、增值税号查询与实时地图信息交叉核对，验不过的公司不进池子——验不明的买家，不当买家卖。',
-        icon: 'tabler:shield-check',
-      },
-      {
-        title: '在买家会回复的地方触达',
-        description: '联系方式来自公开商业信息与官方来源——每条线索都留着来源链接，团队投入时间之前，一点就能复核。',
-        icon: 'tabler:send',
-      },
-    ]}
-  />
-
-  <Content
-    id="loop"
-    tagline="闭环"
-    title="从原始数据到评好级的买家，一套系统走完"
-    subtitle="发现（提单＋注册库＋地图＋目录，外加社群里的活人需求信号）→验真→补全→AI 对话→评级→转人工。社群信号是活人的真实需求、不是底册数据；它作为支线接入，碰不到验真过的核心池。"
-    items={[
-      { title: '来源真实可核', description: '每条线索都带来源链接，当场可查。' },
-      { title: '先验真再计数', description: '新批次自动跑注册库与税号核验（GLEIF / VIES）。' },
-      { title: '付费数据自备 key', description: '海关档案、联系人补全等付费源用你自己的 API key——费用走你的账，不经过我们。再说句实话：整条链里最便宜的一环恰恰是模型 token，花钱的是授权数据——那是固定成本，用得越多、每条线索摊得越薄。' },
-    ]}
-    image={{ src: '~/assets/images/ai-brain.png', alt: 'AI 大脑三轮真实模型对话验证记录' }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">卖的不是名单，是整套在干活的闭环。</h3>
-      别人卖你一堆表格行。这套系统交付之后还在干活：新线索持续进来，AI 一直在聊，你的团队只花时间在真正要下单的买家身上。
-    </Fragment>
-  </Content>
 
   <Features
     id="case"
@@ -204,6 +136,74 @@ const metadata = {
       { amount: '¥12,000', title: '首单买断价，部署在客户服务器' },
     ]}
   />
+
+  <Features
+    id="pillars"
+    tagline="三根支柱"
+    title="为真做外贸的人造，不是演示品"
+    columns={3}
+    items={[
+      {
+        title: '一个品类做穿',
+        description: '系统按你的品类配置——采购信号、行业术语、买家画像与认证要求——不是拿共享数据库全行业乱撒。',
+        icon: 'tabler:target-arrow',
+      },
+      {
+        title: 'AI 自己聊、评级、转人工',
+        description:
+          'AI 客服 24 小时在线：自然地聊，把五件事问清（品类、数量、市场、认证、交期），按 A/B/C 评级，意向一真立刻转人工。',
+        icon: 'tabler:messages',
+      },
+      {
+        title: '名单是你的资产',
+        description: '买断、部署在你自己服务器。名单池是你的资产，永不回流、永不转卖给你的同行。',
+        icon: 'tabler:lock',
+      },
+    ]}
+  />
+
+  <Features
+    id="method"
+    tagline="方法"
+    title="真实客户是怎么来的"
+    subtitle="规矩不弯：只要真实数据——不编造线索、不猜联系方式，每条记录都可追溯到来源。"
+    columns={3}
+    items={[
+      {
+        title: '从意向信号起步',
+        description: '近期真进口过你这个品类的买家，本身就在市场上。从海关提单里找他们——这是购买行为的硬证据，不是猜出来的名单。',
+        icon: 'tabler:radar',
+      },
+      {
+        title: '用官方来源验真',
+        description: '企业注册、增值税号查询与实时地图信息交叉核对，验不过的公司不进池子——验不明的买家，不当买家卖。',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '在买家会回复的地方触达',
+        description: '联系方式来自公开商业信息与官方来源——每条线索都留着来源链接，团队投入时间之前，一点就能复核。',
+        icon: 'tabler:send',
+      },
+    ]}
+  />
+
+  <Content
+    id="loop"
+    tagline="闭环"
+    title="从原始数据到评好级的买家，一套系统走完"
+    subtitle="发现（提单＋注册库＋地图＋目录，外加社群里的活人需求信号）→验真→补全→AI 对话→评级→转人工。社群信号是活人的真实需求、不是底册数据；它作为支线接入，碰不到验真过的核心池。"
+    items={[
+      { title: '来源真实可核', description: '每条线索都带来源链接，当场可查。' },
+      { title: '先验真再计数', description: '新批次自动跑注册库与税号核验（GLEIF / VIES）。' },
+      { title: '付费数据自备 key', description: '海关档案、联系人补全等付费源用你自己的 API key——费用走你的账，不经过我们。再说句实话：整条链里最便宜的一环恰恰是模型 token，花钱的是授权数据——那是固定成本，用得越多、每条线索摊得越薄。' },
+    ]}
+    image={{ src: '~/assets/images/ai-brain.png', alt: 'AI 大脑三轮真实模型对话验证记录' }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">卖的不是名单，是整套在干活的闭环。</h3>
+      别人卖你一堆表格行。这套系统交付之后还在干活：新线索持续进来，AI 一直在聊，你的团队只花时间在真正要下单的买家身上。
+    </Fragment>
+  </Content>
 
   <Pricing
     id="pricing"
@@ -315,7 +315,7 @@ const metadata = {
     subtitle="告诉我们你的品类。系统按品类配置——第一批线索来自真实贸易数据，不是从别人手里租来的名单。"
     actions={[
       { variant: 'primary', text: '拿试用密钥', href: '/zh/contact', icon: 'tabler:key' },
-      { text: '打开工作台', href: 'https://leadreach-roan.vercel.app' },
+      { text: '打开工作台', href: 'https://go.aaronalphax.com' },
     ]}
   />
 </Layout>

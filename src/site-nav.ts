@@ -65,15 +65,14 @@ export function getFooterData(pathname: string) {
       {
         title: zh ? '产品站' : 'Live products',
         links: [
-          { text: '潮信 TideSignal', href: 'https://leadreach-roan.vercel.app' },
-          { text: 'TentReach', href: 'https://tentreach-ahil.vercel.app' },
+          { text: '潮信 TideSignal', href: 'https://go.aaronalphax.com' },
+          { text: 'TentReach', href: 'https://tent.aaronalphax.com' },
         ],
       },
       {
         title: zh ? '联系（全站统一）' : 'Contact (site-wide)',
         links: [
-          { text: `WhatsApp ${CONTACT.phoneDisplay}`, href: CONTACT.whatsapp },
-          { text: CONTACT.phoneDisplay, href: CONTACT.phoneHref },
+          { text: 'WhatsApp', href: CONTACT.whatsapp },
           { text: CONTACT.email, href: `mailto:${CONTACT.email}` },
         ],
       },
