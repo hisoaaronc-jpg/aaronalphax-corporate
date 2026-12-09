@@ -1,7 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import EditorialHero from '~/components/widgets/EditorialHero.astro';
-import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 import CaseCard from '~/components/widgets/CaseCard.astro';
 import StoryBeats from '~/components/widgets/StoryBeats.astro';
 import Content from '~/components/widgets/Content.astro';
@@ -44,54 +43,6 @@ const metadata = {
       urlLabel: 'go.aaronalphax.com — the workbench, live',
     }}
   />
-
-  <div class="pb-[76px] lg:pb-[112px]">
-    <ProductShowcase
-      tag="Berth 01 · The system — TideSignal"
-      title="One system for any export category: it finds the buyers, opens the conversation, grades every lead."
-      layersTitle="HOW IT FINDS BUYERS · THE FOUR-LAYER ENGINE"
-      layers={[
-        {
-          no: '01',
-          title: 'Discover',
-          description:
-            'Trade and customs records, company registries, maps and directories are scanned for your category — continuously, not as a one-off export.',
-        },
-        {
-          no: '02',
-          title: 'Verify',
-          description:
-            'Official registries and tax databases confirm each buyer is real and trading. Dead records are dropped before they ever reach you.',
-        },
-        {
-          no: '03',
-          title: 'Enrich',
-          description:
-            'Decision-makers, emails and phone numbers are filled in from professional data sources — under your own accounts, billed at cost.',
-        },
-        {
-          no: '04',
-          title: 'Reach & grade',
-          description:
-            'The AI front desk opens the conversation on WhatsApp, asks your five questions in a natural chat, grades A / B / C, and hands hot leads to a human.',
-        },
-      ]}
-      loopLabel="THE LOOP"
-      loopSteps={['Discover', 'Verify', 'Enrich', 'Chat', 'Grade', 'Hand off']}
-      image={{
-        src: tidesignalWorkbench,
-        alt: 'Inside TideSignal — the acquisition dashboard, the four-layer data sources and the live buyer pool',
-        urlLabel: 'go.aaronalphax.com — live',
-      }}
-    >
-      <p>
-        TideSignal is the general-purpose acquisition system: point it at your product and your target markets, and it
-        builds a buyer pool for that category — then works the pool. It is not tied to one industry; the category
-        configuration — buyer types, trade vocabulary, certification thresholds, the five grading questions — is set
-        per deployment, on your server, under your accounts.
-      </p>
-    </ProductShowcase>
-  </div>
 
   <div class="pb-[76px] lg:pb-[112px]">
     <CaseCard
