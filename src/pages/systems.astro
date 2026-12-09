@@ -4,6 +4,7 @@ import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
 import Pricing from '~/components/widgets/Pricing.astro';
+import Stats from '~/components/widgets/Stats.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
@@ -78,6 +79,120 @@ const metadata = {
       keeps talking, and your team only spends time on buyers who are ready.
     </Fragment>
   </Content>
+
+  <Features
+    id="case"
+    tagline="Delivered case · TentReach"
+    title="Case study: a tent source factory, delivered and running"
+    subtitle="Client profile: a tent & outdoor source factory selling into overseas markets. The delivery is TentReach — the lead-gen system configured for one category and deployed on the client's own side. We present cases by category, not by client name. Catalogue entry — Line: Lead-gen systems · Category: Tent & outdoor · Delivery format: Buyout deployment. New categories berth here as they ship; we would rather show one real case than ten invented ones."
+    columns={2}
+    items={[
+      {
+        title: 'Prospecting by headcount is expensive',
+        description:
+          'One export sales rep costs ¥8,000–10,000 a month before they have found a single buyer — and still covers one time zone, in office hours only.',
+        icon: 'tabler:users',
+      },
+      {
+        title: 'Rented lists get resold to competitors',
+        description:
+          'Buy a list from a platform and your competitors buy the same rows. The factory wanted a pool nobody else could rent.',
+        icon: 'tabler:files',
+      },
+      {
+        title: 'Inquiries answered hours late',
+        description:
+          'Overseas buyers ask during our night. A first reply the next morning usually lands after the buyer has already moved on.',
+        icon: 'tabler:clock',
+      },
+      {
+        title: 'Real buyers buried in noise',
+        description:
+          'Directory and marketplace inquiries mix genuine importers with tourists and middlemen — and nobody on the team had time to verify which was which.',
+        icon: 'tabler:filter',
+      },
+    ]}
+  />
+
+  <Content
+    id="case-delivery"
+    tagline="What was delivered"
+    title="The fix: a working loop, not another list"
+    items={[
+      {
+        title: 'A category pool of 3,149 leads, built in',
+        description:
+          'Assembled from bills of lading, company registries, maps and directories for the tent & outdoor category. 93% of leads carry a direct source link the client can open and check on the spot.',
+      },
+      {
+        title: 'Four-layer data engine',
+        description:
+          'Discovery → verification (GLEIF / VIES registry checks) → enrichment on the client\'s own API keys → outreach. Paid sources bill the client\'s account, never ours.',
+      },
+      {
+        title: 'An AI front desk that chats, grades, hands off',
+        description:
+          'Before delivery it was tested in three live rounds against simulated buyers: intent grades A / B / A, the five qualification facts collected, and hand-off to a human triggered correctly in every round.',
+      },
+      {
+        title: 'Deployed on the client\'s own server',
+        description:
+          'The system and the pool live on the client\'s side. The list is the client\'s asset — it never flows back to us and is never resold.',
+      },
+    ]}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Delivered as a first order at ¥12,000.</h3>
+      One buyout, deployed once — then it keeps working: new leads flow in, the AI keeps talking, and the sales team
+      only spends time on buyers who are ready.
+    </Fragment>
+  </Content>
+
+  <Features
+    id="case-depth"
+    tagline="Category depth · Tent & outdoor"
+    title="What 'done deep' looks like in this category"
+    subtitle="A general database cannot hold any of this. It is the part of the delivery that only exists because one category was done properly."
+    columns={2}
+    items={[
+      {
+        title: 'Buying signals, not keywords',
+        description:
+          'Shipment seasonality and bill-of-lading frequency for tent lines show who is stocking up — before their inquiry ever appears anywhere.',
+        icon: 'tabler:activity',
+      },
+      {
+        title: "The category's own terminology",
+        description:
+          'Tent types, fabrics, pole materials and certification names are configured into the system, so the AI talks like someone in the trade, not like a support template.',
+        icon: 'tabler:book',
+      },
+      {
+        title: 'A map of the groups',
+        description:
+          'The Facebook groups and communities where this category\'s buyers and agents actually talk are mapped in as a signal branch — live human demand, labelled as exactly that.',
+        icon: 'tabler:map',
+      },
+      {
+        title: 'Five questions, weighted for tents',
+        description:
+          'The AI qualifies on five facts, weighted for this category: category 20 · quantity 25 · market 20 · certification 18 · timing 17. The weights ship with the delivery — they are not a generic script.',
+        icon: 'tabler:scale',
+      },
+    ]}
+  />
+
+  <Stats
+    id="case-results"
+    tagline="Verified numbers"
+    title="What the delivery actually contains"
+    stats={[
+      { amount: '3,149', title: 'category leads in the delivered pool' },
+      { amount: '93%', title: 'of leads carry a direct, checkable source link' },
+      { amount: 'A / B / A', title: 'intent grades across three live test rounds (simulated buyers)' },
+      { amount: '¥12,000', title: 'first-order buyout, deployed on the client\'s server' },
+    ]}
+  />
 
   <Pricing
     id="pricing"

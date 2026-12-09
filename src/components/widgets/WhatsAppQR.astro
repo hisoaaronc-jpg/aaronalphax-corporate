@@ -1,0 +1,69 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { Icon } from 'astro-icon/components';
+import { CONTACT } from '~/site-nav';
+import qrImage from '~/assets/images/whatsapp-qr.png';
+
+export interface Props {
+  lang?: 'en' | 'zh';
+  id?: string;
+}
+
+const { lang = 'en', id } = Astro.props;
+const zh = lang === 'zh';
+
+// The owner's real WhatsApp QR (points at CONTACT.whatsapp / wa.me number).
+// If the number ever changes, regenerate the code and replace
+// src/assets/images/whatsapp-qr.png — never edit the image by hand.
+const copy = zh
+  ? {
+      tagline: '找真人谈 · WhatsApp',
+      title: '扫码直达 WhatsApp，和真人谈',
+      text: '手机对着码一扫，WhatsApp 聊天直接打开——不用存号码、不用填表。试用、报价、开通，都从这一次对话开始。手边不方便扫码，点按钮一样直达。',
+      button: '在 WhatsApp 上开聊',
+      frameCaption: '扫码直达 WhatsApp 聊天',
+      alt: 'WhatsApp 二维码——扫码直达聊天',
+    }
+  : {
+      tagline: 'Talk to a human · WhatsApp',
+      title: 'Scan the code, talk to a human',
+      text: 'Point your camera at the code and the WhatsApp chat opens — no number to save, no form to fill. Trials, quotes and onboarding all start with that one conversation. No camera handy? The button lands in the same chat.',
+      button: 'Chat on WhatsApp',
+      frameCaption: 'Scan to open the WhatsApp chat',
+      alt: 'WhatsApp QR code — scan to open the chat',
+    };
+---
+
+<WidgetWrapper id={id} containerClass="max-w-6xl mx-auto">
+  <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+    <div class="text-center md:text-left">
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-accent">{copy.tagline}</p>
+      <h2 class="font-heading text-heading text-3xl font-bold tracking-tighter text-balance md:text-[2.6rem] md:leading-[1.08]">
+        {copy.title}
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-muted">{copy.text}</p>
+      <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row md:justify-start sm:justify-center">
+        <a href={CONTACT.whatsapp} target="_blank" rel="noopener" class="btn-primary whitespace-nowrap">
+          <Icon name="tabler:brand-whatsapp" class="mr-2 h-5 w-5" />
+          {copy.button}
+        </a>
+        <a href={CONTACT.phoneHref} class="text-base font-medium text-heading underline-offset-4 hover:underline">
+          {CONTACT.phoneDisplay}
+        </a>
+      </div>
+    </div>
+    <div class="mx-auto w-full max-w-[280px]">
+      <a
+        href={CONTACT.whatsapp}
+        target="_blank"
+        rel="noopener"
+        class="block rounded-2xl border border-zinc-200 bg-white p-4 transition hover:border-zinc-300 dark:border-zinc-800"
+        aria-label={copy.alt}
+      >
+        <img src={qrImage.src} alt={copy.alt} width={qrImage.width} height={qrImage.height} class="h-auto w-full" loading="lazy" />
+      </a>
+      <p class="mt-3 text-center text-sm font-medium text-muted">{copy.frameCaption}</p>
+      <p class="mt-1 text-center text-sm text-muted">WhatsApp · {CONTACT.phoneDisplay}</p>
+    </div>
+  </div>
+</WidgetWrapper>

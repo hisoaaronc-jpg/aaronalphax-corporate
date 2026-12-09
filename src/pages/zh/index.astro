@@ -5,6 +5,7 @@ import Stats from '~/components/widgets/Stats.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Features from '~/components/widgets/Features.astro';
 import Steps from '~/components/widgets/Steps.astro';
+import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
@@ -27,7 +28,7 @@ const metadata = {
       一个港，管<span class="text-accent dark:text-white">获客</span>，也管算力。
     </Fragment>
     <Fragment slot="subtitle">
-      系统帮你把客户带进来，token 供你的 AI 天天干活。两条线一个品牌——可以单用，更可以组合：我们交付的每一套系统，
+      进港一站办三件事：买系统找客户、买 token 烧算力、扫码找真人谈。两条线可以单用，更可以组合：我们交付的每一套系统，
       出厂就跑在自家的 token 通道上。
     </Fragment>
   </Hero>
@@ -43,8 +44,8 @@ const metadata = {
 
   <Features2
     id="doors"
-    tagline="两条线，一个港"
-    title="两扇门，单用组合都行"
+    tagline="第一步 · 选泊位"
+    title="一个港，两个泊位"
     subtitle="每条线都能独立成立。合在一起更顺：系统负责找客户、伺候客户，通道负责让 AI 一直跑——用量就从同一个港里过。"
     columns={2}
     items={[
@@ -67,7 +68,7 @@ const metadata = {
 
   <Features
     id="moat"
-    tagline="港主模式"
+    tagline="港的规矩"
     title="为什么是港，不是又一个 SaaS"
     subtitle="港是我们建的，航道是我们开的。你把生意停进来——资产始终在你那边。"
     columns={3}
@@ -94,7 +95,7 @@ const metadata = {
   />
 
   <Steps
-    title="靠岸三步"
+    title="先办手续，再出海跑"
     items={[
       {
         title: '第一步：<span class="font-medium">联系我们</span>',
@@ -113,6 +114,8 @@ const metadata = {
       },
     ]}
   />
+
+  <WhatsAppQR id="whatsapp" lang="zh" />
 
   <CallToAction
     title="靠一次岸，天天跑。"

@@ -3,6 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Features from '~/components/widgets/Features.astro';
+import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import { CONTACT } from '~/site-nav';
 
 const metadata = {
@@ -25,7 +26,7 @@ const metadata = {
     items={[
       {
         title: 'WhatsApp',
-        description: `Fastest for trials and onboarding. ${CONTACT.phoneDisplay} — scan or tap to chat.`,
+        description: `Fastest for trials and onboarding. ${CONTACT.phoneDisplay} — tap to chat.`,
         icon: 'tabler:brand-whatsapp',
         callToAction: { text: 'Chat on WhatsApp', href: CONTACT.whatsapp, target: '_blank' },
       },
@@ -43,6 +44,8 @@ const metadata = {
       },
     ]}
   />
+
+  <WhatsAppQR id="whatsapp" lang="en" />
 
   <Features
     title="How onboarding works"

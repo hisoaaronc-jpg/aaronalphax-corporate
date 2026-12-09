@@ -5,6 +5,7 @@ import Stats from '~/components/widgets/Stats.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Features from '~/components/widgets/Features.astro';
 import Steps from '~/components/widgets/Steps.astro';
+import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
@@ -27,8 +28,9 @@ const metadata = {
       One port for <span class="text-accent dark:text-white">AI customers</span> and AI compute.
     </Fragment>
     <Fragment slot="subtitle">
-      Systems that bring you buyers. Tokens that power the work. Two lines, one brand — use either, or berth them
-      together: every system we ship runs on our own token channel out of the box.
+      One port, three things done in a single stop: systems that bring you buyers, tokens that power the work, and a
+      real human one scan away. Use either line on its own — or berth them together: every system we ship runs on our
+      own token channel out of the box.
     </Fragment>
   </Hero>
 
@@ -43,8 +45,8 @@ const metadata = {
 
   <Features2
     id="doors"
-    tagline="Two lines, one port"
-    title="Pick a door — or use both"
+    tagline="Step one · Pick your berth"
+    title="Two berths in one port"
     subtitle="Each line stands on its own. Together they compound: the systems find and serve your customers, the channel keeps their AI running — and usage flows through the same port."
     columns={2}
     items={[
@@ -67,7 +69,7 @@ const metadata = {
 
   <Features
     id="moat"
-    tagline="The port model"
+    tagline="The port rules"
     title="Why a port, not another SaaS"
     subtitle="We build the port and run the channel. You berth your business here — and the assets stay on your side of the dock."
     columns={3}
@@ -94,7 +96,7 @@ const metadata = {
   />
 
   <Steps
-    title="Three steps to berth"
+    title="Paperwork first, then open water"
     items={[
       {
         title: 'Step 1: <span class="font-medium">Talk to us</span>',
@@ -116,6 +118,8 @@ const metadata = {
       },
     ]}
   />
+
+  <WhatsAppQR id="whatsapp" lang="en" />
 
   <CallToAction
     title="Berth once. Run every day."

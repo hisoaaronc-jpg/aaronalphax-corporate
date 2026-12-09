@@ -41,6 +41,31 @@ const metadata = {
   />
 
   <Features
+    id="rules"
+    tagline="Rules first"
+    title="The rules, before the tour"
+    subtitle="A port states its rules at the gate. These three govern every account on the channel — the billing FAQ below carries the detail."
+    columns={3}
+    items={[
+      {
+        title: 'Billed by usage, nothing else',
+        description: 'No subscription, no seat fee, no minimum tier. If you do not call, you do not pay.',
+        icon: 'tabler:receipt',
+      },
+      {
+        title: 'Failed on our side? Not billed',
+        description: 'Calls that fail on our side are not metered as successful usage. Your usage view shows what was actually delivered.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Rates agreed before your first call',
+        description: 'Your rate is confirmed in writing at onboarding, set against upstream model pricing — never discovered on an invoice.',
+        icon: 'tabler:file-check',
+      },
+    ]}
+  />
+
+  <Features
     id="mechanism"
     tagline="How the channel works"
     title="One channel, three guarantees"
