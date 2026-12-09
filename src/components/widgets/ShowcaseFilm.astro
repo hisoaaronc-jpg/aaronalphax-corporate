@@ -1,0 +1,58 @@
+---
+/**
+ * ShowcaseFilm — the TideSignal all-English product film in a browser-frame
+ * card, echoing the EditorialHero console card (three-dot bar, live label,
+ * gentle tilt, port glow). It sits where the storefront showcase used to
+ * hold a static workbench screenshot: the recording replaces the picture.
+ *
+ * This is the ONLY film slot on any page that uses it — do not add a
+ * second embed of the same film further down the page.
+ * Film: public/assets/tidesignal-film-en.mp4 (+ poster jpg + EN .vtt).
+ */
+interface Props {
+  src?: string;
+  poster?: string;
+  captions?: string;
+  urlLabel?: string;
+  caption?: string;
+}
+
+const {
+  src = '/assets/tidesignal-film-en.mp4',
+  poster = '/assets/tidesignal-film-en-poster.jpg',
+  captions = '/assets/tidesignal-film-en.vtt',
+  urlLabel = 'go.aaronalphax.com — the workbench, live',
+  caption = 'TideSignal product walkthrough (English edition) — sound on for the narration.',
+} = Astro.props;
+---
+
+<div class="mx-auto max-w-[1120px] px-[22px]">
+  <div
+    class="rv origin-top overflow-hidden rounded-[18px] border border-[var(--port-line)] bg-[var(--port-card)] shadow-[0_40px_90px_-40px_var(--port-glow)] lg:[transform:perspective(1400px)_rotateX(4deg)]"
+  >
+    <div class="flex items-center gap-[7px] border-b border-[var(--port-line)] px-4 py-3 text-xs text-muted">
+      <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]"></span>
+      <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]"></span>
+      <span class="h-[9px] w-[9px] rounded-full bg-[var(--port-line)]"></span>
+      <span class="ml-auto flex items-center gap-1.5">
+        <span class="live-dot"></span>
+        {urlLabel}
+      </span>
+    </div>
+    <video
+      class="block w-full"
+      src={src}
+      poster={poster}
+      controls
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="TideSignal product walkthrough (English edition)"
+    >
+      {captions && <track kind="subtitles" src={captions} srclang="en" label="English" />}
+    </video>
+  </div>
+  <p class="mt-4 text-center text-sm text-muted">{caption}</p>
+</div>

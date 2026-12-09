@@ -4,7 +4,7 @@ import EditorialHero from '~/components/widgets/EditorialHero.astro';
 import CaseCard from '~/components/widgets/CaseCard.astro';
 import StoryBeats from '~/components/widgets/StoryBeats.astro';
 import Content from '~/components/widgets/Content.astro';
-import ProductFilm from '~/components/widgets/ProductFilm.astro';
+import ShowcaseFilm from '~/components/widgets/ShowcaseFilm.astro';
 import DraftWall from '~/components/widgets/DraftWall.astro';
 import CardsGrid from '~/components/widgets/CardsGrid.astro';
 import RulesGrid from '~/components/widgets/RulesGrid.astro';
@@ -43,6 +43,10 @@ const metadata = {
       urlLabel: 'go.aaronalphax.com — the workbench, live',
     }}
   />
+
+  <div class="pb-[76px] lg:pb-[112px]">
+    <ShowcaseFilm />
+  </div>
 
   <div class="pb-[76px] lg:pb-[112px]">
     <CaseCard
@@ -137,8 +141,6 @@ const metadata = {
       alt: 'Where the pool lives — the workbench the sales team opens every morning',
     }}
   />
-
-  <ProductFilm />
 
   <div class="pb-[76px] lg:pb-[112px]">
     <DraftWall

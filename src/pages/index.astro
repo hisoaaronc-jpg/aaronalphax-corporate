@@ -5,6 +5,7 @@ import DraftWall from '~/components/widgets/DraftWall.astro';
 import StoryBeats from '~/components/widgets/StoryBeats.astro';
 import BerthCards from '~/components/widgets/BerthCards.astro';
 import CaseCard from '~/components/widgets/CaseCard.astro';
+import ShowcaseFilm from '~/components/widgets/ShowcaseFilm.astro';
 import RulesGrid from '~/components/widgets/RulesGrid.astro';
 import WhatsAppQR from '~/components/widgets/WhatsAppQR.astro';
 import { CONTACT } from '~/site-nav';
@@ -105,6 +106,10 @@ const metadata = {
       },
     ]}
   />
+
+  <div class="pb-[76px] lg:pb-[112px]">
+    <ShowcaseFilm />
+  </div>
 
   <div class="pb-[76px] lg:pb-[112px]">
     <CaseCard
